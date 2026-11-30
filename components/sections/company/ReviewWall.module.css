@@ -1,26 +1,26 @@
+.layout {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 48px);
+}
 .wall {
   margin: 0;
   padding: 0;
   list-style: none;
   columns: 1;
-  column-gap: 12px;
+  column-gap: 16px;
 }
 .item {
   break-inside: avoid;
-  margin-bottom: 12px;
+  padding-bottom: 16px;
 }
 .card {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
-  padding: 20px 18px;
-  border-radius: var(--radius-card);
-  background: var(--surface-light);
-}
-.stars {
-  font-size: var(--type-small);
-  letter-spacing: 0.1em;
-  color: var(--accent-on-light);
+  padding: 22px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
 }
 .quote {
   margin: 0;
@@ -29,17 +29,19 @@
   overflow-wrap: anywhere;
 }
 .author {
-  display: grid;
-  gap: 2px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-on-light);
-}
-.name {
-  font-size: var(--type-small);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-card);
+  font-size: var(--type-caption);
   font-weight: 600;
 }
+.g {
+  flex: none;
+}
 .source {
-  font-size: var(--type-caption);
+  font-weight: 400;
   color: var(--text-on-light-muted);
 }
 @media (min-width: 640px) {

@@ -1,0 +1,68 @@
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.quote {
+  margin: 0;
+}
+.large .quote {
+  max-width: 48ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.small .quote {
+  max-width: 56ch;
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+.author {
+  font-size: var(--type-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-on-light-muted);
+}
+.onDark .author {
+  color: var(--text-on-dark-muted);
+}
+
+.more {
+  display: none;
+}
+@media (max-width: 899px) {
+  .clamp .quote p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .clamp:has(.more[open]) .quote p {
+    display: block;
+  }
+  .clamp .more {
+    display: block;
+    order: 1;
+  }
+  .clamp .author {
+    order: 2;
+  }
+  .more summary {
+    display: inline-block;
+    font-size: var(--type-caption);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more[open] summary {
+    display: none;
+  }
+}

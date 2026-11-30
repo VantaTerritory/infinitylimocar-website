@@ -1,5 +1,5 @@
 import { COVERAGE } from "@/lib/data/coverage";
-import { STEPS_TRIP } from "./shared";
+import { STEPS_TRIP, photo } from "./shared";
 import type { ServiceContent } from "./types";
 
 const AREA_STEPS = {
@@ -12,28 +12,19 @@ const AREA_VEHICLES = ["mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-
 /** Areas hub, DC, Virginia, Baltimore, Maryland and nationwide/worldwide. */
 export const AREAS_CONTENT: Record<string, ServiceContent> = {
   "/areas": {
+    archetype: "index",
+    hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-dc-landmark-0022.webp", "Black Cadillac Escalade, front three-quarter view, in a parking lot under trees"),
+    quotePreset: {},
     lead:
-      "Direct car and limousine service across Washington DC, Northern Virginia and Maryland — and coordinated service nationwide and worldwide.",
-    image: {
-      src: "/images/photos/hero-fleet-dc-dusk.webp",
-      alt: "Infinity Limo Car fleet at dusk with the Washington skyline behind",
-    },
+      "Direct car and limousine service across Washington DC, Northern Virginia and Maryland, plus coordinated service nationwide and worldwide.",
     intro: {
-      eyebrow: "Service areas",
       title: "Transportation across the Washington region",
       body: [
         "We operate directly throughout Washington DC, Northern Virginia and Maryland, with DCA, IAD and BWI as the three core airport connections. Trips that cross jurisdictions are planned as one route.",
         "Beyond the region, service is coordinated through vetted affiliate providers with the same single point of contact.",
       ],
-      points: [
-        { title: "Washington DC", text: "Downtown, Capitol Hill, Georgetown, Dupont Circle, The Wharf, Navy Yard." },
-        { title: "Northern Virginia", text: "Arlington, Alexandria, Springfield, Fairfax, Tysons, Reston, Loudoun." },
-        { title: "Maryland", text: "Bethesda, Montgomery County, National Harbor, Annapolis, Baltimore." },
-        { title: "Three airports", text: "Reagan National (DCA), Dulles (IAD) and BWI." },
-      ],
     },
     children: {
-      eyebrow: "Where we serve",
       title: "Find your starting point",
       links: [
         { href: "/areas/limousine-and-car-services-in-washington-dc", text: "Hotels, offices, residences and venues across the District." },
@@ -43,7 +34,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
         { href: "/nationwide-worldwide-chauffeured-transportation", text: "U.S., Canada and worldwide through vetted affiliates." },
       ],
     },
-    steps: AREA_STEPS,
+    process: AREA_STEPS,
     vehicles: { title: "Vehicles for local and regional trips", slugs: AREA_VEHICLES },
     related: ["/airport-pick-and-drop-in-washington-dc", "/point-to-point-transportation", "/hourly-as-directed-chauffeur-service"],
     faqTitle: "Service Area Questions",
@@ -56,28 +47,19 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/areas/limousine-and-car-services-in-washington-dc": {
+    archetype: "index",
+    hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-0611.webp", "Black SUV in profile with the U.S. Capitol behind", { caption: "U.S. Capitol · SUV" }),
+    quotePreset: {},
     lead:
-      "Car service, black car service and limousine service across Washington DC — hotels, offices, residences, venues and the region's airports.",
-    image: {
-      src: "/images/photos/corporate-cadillac-capitol.webp",
-      alt: "Black Cadillac with a chauffeur near the U.S. Capitol in Washington DC",
-    },
+      "Car service, black car service and limousine service across Washington DC: hotels, offices, residences, venues and the region's airports.",
     intro: {
-      eyebrow: "Washington DC",
       title: "Car and limo service in the capital",
       body: [
-        "Washington travel brings together tight schedules, security-related street changes, airport arrivals, Union Station and venues with their own access rules. We plan each trip around the route, timing and destination instructions.",
-        "Individual travelers, executives, families, planners and groups — within the District or connecting with Virginia and Maryland.",
-      ],
-      points: [
-        { title: "Schedule coordination", text: "Pickups set against meetings, events and flights." },
-        { title: "Vehicle planning", text: "Sedans and SUVs to Sprinters and coaches." },
-        { title: "Airport connections", text: "DCA, IAD and BWI, plus Union Station." },
-        { title: "Local conditions", text: "Traffic, events and venue access built into the plan." },
+        "Washington travel brings together tight schedules, security-related street changes, airport arrivals, Union Station and venues with their own access rules. Each trip is set up with the route, the timing and the destination's own access instructions, and our chauffeurs know the security procedures at government buildings.",
+        "Individual travelers, executives, families, planners and groups, within the District or connecting with Virginia and Maryland.",
       ],
     },
-    useCases: {
-      eyebrow: "Neighborhoods",
+    trips: {
       title: "Where DC trips go",
       items: [
         { title: "Downtown & Dupont Circle", text: "Hotels, offices, dining and appointments in central Washington." },
@@ -88,7 +70,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
         { title: "Convention Center area", text: "Hotels and the Walter E. Washington Convention Center.", href: "/convention-transportation-washington-dc" },
       ],
     },
-    steps: AREA_STEPS,
+    process: AREA_STEPS,
     vehicles: { title: "Vehicles for DC travel", slugs: AREA_VEHICLES },
     related: ["/washington-union-station-car-service", "/dca-airport-limousine-car-service", "/washingtondc-city-tour-private"],
     faqTitle: "Washington DC Car Service Questions",
@@ -101,24 +83,19 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/areas/limousine-and-car-service-in-virginia": {
+    archetype: "index",
+    hero: photo("infinity-limo-luxury-suv-tall-0582-scaled-1.webp", "Black Cadillac Escalades parked at night, lights reflected on wet pavement"),
+    quotePreset: {},
     lead:
-      "Car service, black car service and limousine service across Northern Virginia — from Arlington and Alexandria to Tysons, Reston and Loudoun County.",
+      "Car service, black car service and limousine service across Northern Virginia, from Arlington and Alexandria to Tysons, Reston and Loudoun County.",
     intro: {
-      eyebrow: "Northern Virginia",
-      title: "Limo and car service planned around your route",
+      title: "Limo and car service across county lines",
       body: [
-        "Northern Virginia travel rarely stops at one city line: an Arlington pickup continues to Dulles, a meeting day moves between Tysons, Reston and DC. We plan around the actual addresses, timing, passengers and luggage.",
+        "Northern Virginia travel rarely stops at one city line: an Arlington pickup continues to Dulles, a meeting day moves between Tysons, Reston and DC. Each trip is planned from the actual addresses, timing, passengers and luggage.",
         "Infinity Limo Car is based in Springfield, Virginia.",
       ],
-      points: [
-        { title: "DCA & IAD transfers", text: "The two airports most Northern Virginia trips start or end at." },
-        { title: "Business & government travel", text: "Offices, hotels and meetings across the business corridors." },
-        { title: "Events & groups", text: "Weddings, conferences and private events." },
-        { title: "Local base", text: "Headquartered in Springfield, VA." },
-      ],
     },
-    useCases: {
-      eyebrow: "Communities",
+    trips: {
       title: "From Arlington to Loudoun County",
       items: [
         { title: "Arlington & Alexandria", text: "Close-in neighborhoods, Old Town and Crystal City." },
@@ -132,7 +109,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
         { title: "Falls Church", text: "Close-in residential and business pickups." },
       ],
     },
-    steps: AREA_STEPS,
+    process: AREA_STEPS,
     vehicles: { title: "Vehicles for Northern Virginia", slugs: AREA_VEHICLES },
     related: ["/iad-airport-limo-car-service", "/dca-airport-limousine-car-service", "/corporate-travel-services-in-washington-dc"],
     faqTitle: "Northern Virginia Questions",
@@ -145,24 +122,19 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/areas/limousine-and-car-services-in-baltimore": {
+    archetype: "index",
+    hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-0314.webp", "Black Cadillac Escalade parked before a large building mural"),
+    quotePreset: {},
     lead:
-      "Car and limousine service in Baltimore — BWI arrivals, Inner Harbor hotels, downtown offices and trips along the Baltimore–Washington corridor.",
+      "Car and limousine service in Baltimore: BWI arrivals, Inner Harbor hotels, downtown offices and trips along the Baltimore–Washington corridor.",
     intro: {
-      eyebrow: "Baltimore",
-      title: "Transportation built around Baltimore travel",
+      title: "Car service for Baltimore and the corridor",
       body: [
-        "Baltimore trips connect BWI, downtown hotels and offices, universities, medical campuses, the Convention Center and events — and often continue to Washington. We plan point-to-point, hourly, corporate and group service around the full itinerary.",
+        "Baltimore trips connect BWI, downtown hotels and offices, universities, medical campuses, the Convention Center and events, and often continue to Washington. Point-to-point, hourly, corporate and group service can all run on one itinerary.",
         "Baltimore–Washington trips are planned with realistic timing for the corridor.",
       ],
-      points: [
-        { title: "BWI connections", text: "Arrivals and departures with flight tracking." },
-        { title: "Corporate travel", text: "Executives, roadshows and multi-day programs." },
-        { title: "Events & groups", text: "Conferences, weddings and sports outings." },
-        { title: "Corridor trips", text: "Baltimore to DC, Annapolis and Northern Virginia." },
-      ],
     },
-    useCases: {
-      eyebrow: "Baltimore trips",
+    trips: {
       title: "Where Baltimore trips go",
       items: [
         { title: "Inner Harbor & downtown", text: "Hotels, offices and dining." },
@@ -173,7 +145,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
         { title: "Harford County & Bel Air", text: "Pickups north of the city." },
       ],
     },
-    steps: AREA_STEPS,
+    process: AREA_STEPS,
     vehicles: { title: "Vehicles for Baltimore trips", slugs: AREA_VEHICLES },
     related: ["/bwi-airport-limo-car-service", "/maryland-chauffeured-transportation", "/group-transportation-in-washington-dc"],
     faqTitle: "Baltimore Car Service Questions",
@@ -186,24 +158,19 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/maryland-chauffeured-transportation": {
+    archetype: "index",
+    hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-0227.webp", "Black GMC Yukon parked on snow beside concrete walls"),
+    quotePreset: {},
     lead:
-      "Car service, black car service and limousine service across Maryland — Bethesda, Montgomery County, National Harbor, Annapolis and Baltimore.",
+      "Car service, black car service and limousine service across Maryland: Bethesda, Montgomery County, National Harbor, Annapolis and Baltimore.",
     intro: {
-      eyebrow: "Maryland",
-      title: "Maryland travel, planned around your itinerary",
+      title: "Maryland travel, from Bethesda to Annapolis",
       body: [
         "Maryland trips connect local addresses with Washington DC, Northern Virginia and the region's three airports. Share the complete itinerary so routing, pickup and vehicle can be planned together.",
         "Montgomery and Prince George's counties, Annapolis and Baltimore are all served directly.",
       ],
-      points: [
-        { title: "Airport transfers", text: "BWI, DCA and IAD from any Maryland address." },
-        { title: "Business travel", text: "Bethesda, Rockville and the I-270 corridor." },
-        { title: "Events & venues", text: "National Harbor, Annapolis and Baltimore." },
-        { title: "Into DC", text: "Daily commutes, meetings and evenings in the city." },
-      ],
     },
-    useCases: {
-      eyebrow: "Communities",
+    trips: {
       title: "Maryland service areas",
       items: [
         { title: "Bethesda", text: "Offices, medical campuses and residences." },
@@ -215,7 +182,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
         { title: "Baltimore", text: "BWI, the Inner Harbor and downtown.", href: "/areas/limousine-and-car-services-in-baltimore" },
       ],
     },
-    steps: AREA_STEPS,
+    process: AREA_STEPS,
     vehicles: { title: "Vehicles for Maryland trips", slugs: AREA_VEHICLES },
     related: ["/bwi-airport-limo-car-service", "/areas/limousine-and-car-services-in-baltimore", "/areas/limousine-and-car-services-in-washington-dc"],
     faqTitle: "Maryland Questions",
@@ -228,28 +195,23 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/nationwide-worldwide-chauffeured-transportation": {
+    archetype: "index",
+    hero: photo("infinity-limo-washington-dc-luxury-vehicle-fleet-0667.webp", "Black Mercedes-Benz S-Class, Cadillac Escalade and Mercedes-Benz EQ SUV parked in a row under trees", { small: true }),
+    quotePreset: { service_type: "Point-to-Point" },
     lead:
-      "Direct service in the Washington region; coordinated chauffeured service across the U.S., Canada and worldwide through vetted affiliates — with one point of contact.",
+      "Direct service in the Washington region; coordinated chauffeured service across the U.S., Canada and worldwide through vetted affiliates, with one point of contact.",
     intro: {
-      eyebrow: "Nationwide & worldwide",
       title: "One request for the whole itinerary",
       body: [
         "In Washington DC, Northern Virginia and Maryland we operate our own service. Beyond the region, we coordinate each city with vetted local providers, so travelers and assistants deal with one team instead of a new company in every market.",
-        "Send the full itinerary — cities, dates, flights, passengers and preferred vehicles — and we confirm each segment before travel.",
-      ],
-      points: [
-        { title: "Multi-city business travel", text: "Airport transfers, meetings and evenings across cities." },
-        { title: "Events & group movements", text: "Conferences, roadshows and family programs." },
-        { title: "Airport continuity", text: "Commercial and private aviation arrivals, coordinated." },
-        { title: "One point of contact", text: "Changes and confirmations through our team." },
+        "Send the full itinerary (cities, dates, flights, passengers and preferred vehicles) and we confirm each segment before travel.",
       ],
     },
-    useCases: {
-      eyebrow: "Coverage",
+    trips: {
       title: "Where we coordinate service",
       items: COVERAGE.map((c) => ({ title: `${c.region} · ${c.mode}`, text: c.places })),
     },
-    steps: {
+    process: {
       title: "How coordinated service works",
       items: [
         { title: "Share the full itinerary", text: "Cities, dates, flight or rail details, passengers, luggage and vehicle preferences." },

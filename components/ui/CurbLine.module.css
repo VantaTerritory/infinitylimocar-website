@@ -1,0 +1,11 @@
+.line {
+  display: block;
+  width: 100%;
+  height: 0;
+  border-top: var(--curb-line);
+  color: var(--accent-on-dark);
+  transform-origin: left center;
+}
+.onLight {
+  color: var(--accent-on-light);
+}

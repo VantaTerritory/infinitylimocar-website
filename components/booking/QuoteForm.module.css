@@ -1,4 +1,5 @@
-/* Quote form (4 steps). Sits on a paper panel. Sizes follow QuoteWidget. */
+/* Quote form (4 steps), home v3 language: sits on a paper card; labels above
+   pill fields on ivory, gold pills for the active choice, gold submit. */
 
 .form {
   display: grid;
@@ -6,41 +7,55 @@
   color: var(--text-on-light);
 }
 
-/* ─── Progress ─── */
+/* ─── Progress: four pills (current onyx, done gold disc) ─── */
 .progress {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .progressItem {
-  border-top: 3px solid var(--border-on-light);
-  padding-top: 10px;
+  display: flex;
+  min-width: 0;
+  height: 44px;
+  padding: 4px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
   color: var(--text-on-light-muted);
   font-size: var(--type-caption);
+  font-weight: 600;
 }
 .progressDone {
-  border-top-color: var(--accent-on-light);
+  color: var(--text-on-light);
 }
 .progressCurrent {
-  border-top-color: var(--text-on-light);
-  color: var(--text-on-light);
-  font-weight: 600;
+  border-color: var(--color-onyx);
+  background: var(--color-onyx);
+  color: var(--color-ivory);
 }
 .progressBtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0 10px 0 0;
   border: 0;
+  border-radius: var(--radius-pill);
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
+  white-space: nowrap;
 }
-button.progressBtn:hover {
+.progressBtn > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+button.progressBtn:hover > span:last-child {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -48,25 +63,43 @@ button.progressBtn:hover {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-muted);
-  font-size: var(--type-eyebrow);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-round);
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--border-card);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
 }
 .progressCurrent .progressNum {
-  background: var(--color-onyx);
-  color: var(--color-ivory);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  box-shadow: none;
 }
 .progressDone .progressNum {
   background: var(--color-gold);
   color: var(--color-onyx);
+  box-shadow: none;
 }
-/* Mobile: numbers only, the step head names the step. */
+/* Mobile: numbers only, centred; the step head names the step. */
+.progressItem {
+  justify-content: center;
+}
+.progressBtn {
+  justify-content: center;
+  padding: 0;
+}
 .progressBtn > span:last-child {
   display: none;
 }
 @media (min-width: 760px) {
+  .progressItem {
+    justify-content: flex-start;
+  }
+  .progressBtn {
+    justify-content: flex-start;
+    padding-right: 10px;
+  }
   .progressBtn > span:last-child {
     display: inline;
   }
@@ -81,12 +114,54 @@ button.progressBtn:hover {
 .stepHead:focus:not(:focus-visible) {
   box-shadow: none;
 }
+.stepTitle {
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.1;
+}
 .stepCount {
-  font-size: var(--type-eyebrow);
+  font-size: var(--type-caption);
   font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-on-light);
+}
+
+/* ─── Common trips (spec §3.8) ─── */
+.trips {
+  display: grid;
+  gap: 10px;
+}
+.tripsTitle {
+  font-size: var(--type-caption);
+  font-weight: 600;
+  color: var(--text-on-light-muted);
+}
+.tripsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trip {
+  height: 38px;
+  padding-inline: 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.trip:hover {
+  border-color: var(--color-onyx);
+}
+.tripActive,
+.tripActive:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-onyx);
 }
 .lead {
   max-width: 62ch;
@@ -102,9 +177,10 @@ button.progressBtn:hover {
   display: grid;
   gap: 6px;
   padding: 14px 16px;
+  border: 1px solid var(--border-card);
   border-left: 3px solid var(--color-oxblood);
   border-radius: var(--radius-field);
-  background: var(--surface-muted);
+  background: var(--bg-page);
   font-size: var(--type-small);
 }
 .summary p {
@@ -143,8 +219,8 @@ button.progressBtn:hover {
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 16px;
-  border: 1px solid var(--border-on-light);
-  border-radius: var(--radius-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
 }
 @media (min-width: 640px) {
   .group {
@@ -157,10 +233,8 @@ button.progressBtn:hover {
 }
 .groupTitle {
   grid-column: 1 / -1;
-  font-size: var(--type-eyebrow);
+  font-size: var(--type-caption);
   font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
   color: var(--accent-on-light);
 }
 
@@ -177,7 +251,7 @@ button.progressBtn:hover {
   border: 0;
 }
 .label {
-  padding: 0;
+  padding: 0 0 0 4px;
   font-size: var(--type-caption);
   font-weight: 600;
   color: var(--text-on-light);
@@ -186,11 +260,13 @@ button.progressBtn:hover {
   color: var(--accent-on-light);
 }
 .help {
+  padding-left: 4px;
   font-size: var(--type-caption);
   line-height: 1.5;
   color: var(--text-on-light-muted);
 }
 .error {
+  padding-left: 4px;
   font-size: var(--type-caption);
   font-weight: 600;
   color: var(--color-oxblood);
@@ -198,11 +274,11 @@ button.progressBtn:hover {
 
 .control {
   width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-field);
-  background: var(--surface-muted);
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
   color: var(--text-on-light);
   font: inherit;
   font-size: var(--type-body); /* ≥16px: no zoom on iOS */
@@ -212,14 +288,13 @@ button.progressBtn:hover {
   color: var(--text-on-light-muted);
 }
 .control:hover {
-  border-color: var(--border-on-light);
+  border-color: var(--color-stone);
 }
 .control:focus,
 .control:focus-visible {
   outline: none;
   border-color: var(--color-gold-deep);
-  box-shadow: inset 0 0 0 0.5px var(--color-gold-deep);
-  border-radius: var(--radius-field);
+  box-shadow: inset 0 0 0 1px var(--color-gold-deep);
 }
 .invalid .control {
   border-color: var(--color-oxblood);
@@ -234,7 +309,8 @@ button.progressBtn:hover {
 }
 .textarea {
   min-height: 96px;
-  padding-block: 12px;
+  padding-block: 14px;
+  border-radius: var(--radius-card);
   line-height: 1.5;
   resize: vertical;
 }
@@ -245,8 +321,8 @@ button.progressBtn:hover {
     linear-gradient(45deg, transparent 50%, var(--text-on-light) 50%),
     linear-gradient(135deg, var(--text-on-light) 50%, transparent 50%);
   background-position:
-    calc(100% - 20px) 50%,
-    calc(100% - 15px) 50%;
+    calc(100% - 24px) 50%,
+    calc(100% - 19px) 50%;
   background-size: 5px 5px;
   background-repeat: no-repeat;
 }
@@ -257,8 +333,9 @@ button.progressBtn:hover {
   flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
-  border-radius: var(--radius-field);
-  background: var(--surface-muted);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
   width: fit-content;
   max-width: 100%;
 }
@@ -282,18 +359,19 @@ button.progressBtn:hover {
   align-items: center;
   min-height: 40px;
   padding-inline: 18px;
-  border-radius: calc(var(--radius-field) - 4px);
+  border-radius: var(--radius-pill);
   font-size: var(--type-small);
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 .segment:hover span {
-  background: var(--surface-light);
+  background: var(--hover-on-light);
 }
 .segment input:checked + span {
-  background: var(--color-onyx);
-  color: var(--color-ivory);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  font-weight: 600;
 }
 .segment input:focus-visible + span {
   box-shadow: inset 0 0 0 2px var(--color-gold-deep);
@@ -302,7 +380,7 @@ button.progressBtn:hover {
 /* ─── Counter ─── */
 .counter {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-template-columns: 50px minmax(0, 1fr) 50px;
   gap: 4px;
 }
 .counterInput {
@@ -316,16 +394,16 @@ button.progressBtn:hover {
   margin: 0;
 }
 .counterBtn {
-  height: 48px;
-  border: 1px solid var(--border-on-light);
-  border-radius: var(--radius-field);
-  background: transparent;
+  height: 50px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-round);
+  background: var(--surface-card);
   font-size: var(--type-lead);
   line-height: 1;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 .counterBtn:hover:not(:disabled) {
-  background: var(--surface-muted);
+  border-color: var(--color-onyx);
 }
 .counterBtn:disabled {
   opacity: 0.4;
@@ -363,9 +441,9 @@ button.progressBtn:hover {
 .vehicle {
   position: relative;
   display: flex;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
-  background: var(--surface-muted);
+  background: var(--bg-page);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -373,12 +451,13 @@ button.progressBtn:hover {
     color var(--duration-fast) var(--ease-out);
 }
 .vehicle:hover {
-  border-color: var(--border-on-light);
+  border-color: var(--color-stone);
 }
 .vehicle:has(input:focus-visible) {
   box-shadow: var(--focus-ring);
 }
 .vehicle:has(input:checked) {
+  border-color: var(--color-onyx);
   background: var(--color-onyx);
   color: var(--color-ivory);
 }
@@ -408,7 +487,8 @@ button.progressBtn:hover {
 .vehicleName {
   font-family: var(--font-display);
   font-size: var(--type-lead);
-  font-weight: 600;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
   line-height: 1.2;
 }
 .vehicleModels {
@@ -442,9 +522,10 @@ button.progressBtn:hover {
   display: grid;
   align-content: start;
   gap: 10px;
-  padding: 16px;
+  padding: 18px;
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
-  background: var(--surface-muted);
+  background: var(--bg-page);
   min-width: 0;
 }
 .reviewHead {
@@ -486,9 +567,10 @@ button.progressBtn:hover {
 /* ─── Actions ─── */
 .submitError {
   padding: 12px 16px;
+  border: 1px solid var(--border-card);
   border-left: 3px solid var(--color-oxblood);
   border-radius: var(--radius-field);
-  background: var(--surface-muted);
+  background: var(--bg-page);
   font-size: var(--type-small);
 }
 .submitError a {
@@ -499,7 +581,7 @@ button.progressBtn:hover {
   display: flex;
   gap: 10px;
   padding-top: 20px;
-  border-top: 1px solid var(--border-on-light);
+  border-top: 1px solid var(--border-card);
 }
 .next {
   flex: 1;

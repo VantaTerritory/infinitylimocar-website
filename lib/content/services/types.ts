@@ -1,15 +1,24 @@
+import type { QuotePreset } from "@/lib/data/quote";
+
 /**
  * Content model for the service / corporate / group / airport / area /
- * nationwide pages. One object per route; `components/sections/service/
- * ServicePage` renders every block that is present, in a fixed order, so the
- * 31 pages share one template and stay light.
+ * nationwide pages (spec v2 §6). One object per route. `ServicePage` renders
+ * by `archetype`, so pages of different kinds read and look different:
+ *
+ *  - arrival  : airports, FBO, Union Station. Where the chauffeur waits first.
+ *  - business : corporate and group programs. Process on a curb line, who books.
+ *  - occasion : weddings, prom, tours, wine, events. Photo-led, the day in order.
+ *  - quiet    : Arlington Cemetery and funerals. Minimal, phone first.
+ *  - index    : hubs and areas. Typographic index of children, coverage.
  *
  * Copy sources: the client's redesign (kinsta) for structure and facts, the
- * live site for FAQs. Rewritten tighter; nothing here is a price, a license
- * or a capacity that is not in lib/data or lib/site-config.
+ * live site for FAQs, the Intake (via the feedback) for meeting points. Nothing
+ * here is a price, policy, deadline, license or capacity that is not in
+ * lib/data or lib/site-config.
  */
 
-/** A titled card. With `href` it renders as a LinkCard. */
+export type Archetype = "arrival" | "business" | "occasion" | "quiet" | "index";
+
 export interface Item {
   title: string;
   text: string;
@@ -21,53 +30,76 @@ export interface FaqItem {
   answer: string;
 }
 
+/** A real session photo (public/images/photos/session/). The alt describes
+ *  what is visible, never a place the photo does not show. */
+export interface Photo {
+  src: string;
+  alt: string;
+  /** "Place · Vehicle", only for a visually verified place. */
+  caption?: string;
+  /** Color file shown B/W until converted in file (spec §2.4). */
+  bw?: boolean;
+  /** Crop key (object-position), resolved in ServicePage.module.css. */
+  crop?: "top" | "center" | "bottom" | "left" | "right";
+  /** Low-resolution source: shown framed at ≤ 480px, never bled (spec §6.4). */
+  small?: boolean;
+}
+
 export interface ServiceContent {
+  archetype: Archetype;
   /** Hero lead (1–2 sentences). The H1 always comes from lib/seo/pages.ts. */
   lead: string;
-  /** Hero eyebrow; defaults to siteConfig.serviceArea. */
+  /** Hero eyebrow (one of the page's two); defaults to siteConfig.serviceArea. */
   eyebrow?: string;
-  image?: { src: string; alt: string };
+  hero: Photo;
+  /** What the page already knows about the trip (spec §6.3). */
+  quotePreset: QuotePreset;
 
-  /** Lead paragraph(s) + 3–4 key points beside them. */
-  intro: {
-    eyebrow: string;
-    title: string;
-    body: readonly string[];
-    points: readonly Item[];
+  /** Short editorial text under the hero. No key-point cards. */
+  intro?: { title: string; body: readonly string[] };
+
+  /** Arrival: the meeting point of this place and what to send (spec §6.2 A.2). */
+  meetPoint?: {
+    code: string;
+    /** Where the chauffeur waits, in the Intake's words. */
+    where: string;
+    /** Dispatch facts: what to send, what we track, how to reach us. */
+    facts: readonly Item[];
   };
+  /** Arrival hub: the full board of meeting points (DCA, IAD, BWI, FBO, WAS). */
+  meetBoard?: boolean;
 
-  /** Hubs: the child pages, as LinkCards (title = registry label). */
+  /** Business: the company's own response story, set as a statement. */
+  statement?: boolean;
+  /** Business: who books and what they get, in two text columns. */
+  audiences?: { title: string; columns: readonly Item[] };
+  /** Business: three steps on a curb line with nodes (onyx band). */
+  process?: { title: string; items: readonly Item[]; note?: string };
+
+  /** Occasion: three real photos (one 4:5 + two 3:2), captions where verified. */
+  gallery?: readonly [Photo, Photo, Photo];
+  /** Occasion: the day in order, on the oxblood band. Quiet: what to expect. */
+  day?: { title: string; items: readonly Item[]; note?: string };
+
+  /** Typical trips / places, as ruled rows (no cards). Index: coverage columns. */
+  trips?: { title: string; lead?: string; items: readonly Item[] };
+
+  /** Hubs: child routes for the typographic index; name from the registry,
+   *  photo from the child's own hero. */
   children?: {
-    eyebrow: string;
     title: string;
     lead?: string;
     links: readonly { href: string; text: string }[];
   };
 
-  /** Use cases / what's included, as a card grid. */
-  useCases?: {
-    eyebrow: string;
-    title: string;
-    lead?: string;
-    items: readonly Item[];
-  };
+  /** A real Google review (lib/data/reviews.json) that names this place or
+   *  service. Chauffeur first names become "[our chauffeur]" (spec §10). */
+  review?: { author: string; excerpt?: string };
 
-  /** "How it works", numbered 01–04 on an onyx panel. */
-  steps?: {
-    title: string;
-    items: readonly Item[];
-    /** The page's single availability / scope note, if it needs one. */
-    note?: string;
-  };
+  /** Vehicles that fit, by FLEET slug (lib/data/fleet.ts). 3 photos (2 on quiet). */
+  vehicles?: { title: string; lead?: string; slugs: readonly string[] };
 
-  /** Vehicles that fit, by FLEET slug (lib/data/fleet.ts). */
-  vehicles?: {
-    title: string;
-    lead?: string;
-    slugs: readonly string[];
-  };
-
-  /** Related routes (registered paths). Title + line come from the registry. */
+  /** "Also useful" text links (registered paths); label from the registry. */
   related: readonly string[];
 
   faqTitle?: string;

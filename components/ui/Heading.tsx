@@ -23,16 +23,19 @@ export default function Heading({
   children,
   className,
   id,
+  "data-reveal": reveal,
 }: {
   level?: HeadingLevel;
   as?: ElementType;
   children: ReactNode;
   className?: string;
   id?: string;
+  /** Scroll reveal hook (components/effects/motion.ts). */
+  "data-reveal"?: string;
 }) {
   const Tag = as ?? defaultTag[level];
   return (
-    <Tag id={id} className={cn(styles.heading, styles[level], className)}>
+    <Tag id={id} className={cn(styles.heading, styles[level], className)} data-reveal={reveal}>
       {children}
     </Tag>
   );

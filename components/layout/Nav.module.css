@@ -2,9 +2,43 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  padding-top: var(--frame-gutter);
-  /* The linen strip behind the bar keeps panels from showing through the gap. */
-  background: linear-gradient(var(--bg-page) 70%, transparent);
+  height: var(--nav-h);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+/* Solid ivory bar (inner pages). */
+.light {
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-on-light);
+  color: var(--text-on-light);
+}
+/* Over the onyx hero: no space in the flow, transparent until scrolled. */
+.overlay {
+  margin-bottom: calc(-1 * var(--nav-h));
+}
+.dark {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  color: var(--text-on-dark);
+}
+.solid {
+  border-bottom-color: var(--border-on-dark);
+}
+/* Transparent → onyx 92%: an opacity fade on a layer behind the bar, not a
+   background swap, so the change eases in and out. */
+.overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(21, 18, 15, 0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+.overlay.solid::before {
+  opacity: 1;
 }
 
 .bar {
@@ -12,10 +46,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 61px;
-  padding: 0 10px 0 24px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-light);
+  height: var(--nav-h);
 }
 
 .brand {
@@ -30,41 +61,56 @@
   height: 52px;
 }
 
-/* ─── Segmented menu ─── */
+/* ─── Menu ─── */
 .menu {
   display: none;
 }
+/* The links float in one capsule. */
 .list {
   display: flex;
   gap: 2px;
   margin: 0;
   padding: 4px;
   list-style: none;
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-pill);
   background: var(--surface-muted);
+}
+.dark .list {
+  border-color: var(--glass-border);
+  background: var(--glass-onyx);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 var(--glass-border);
 }
 .item {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 33px;
-  padding-inline: 11px;
+  height: 36px;
+  padding-inline: 14px;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  font-size: var(--type-caption);
-  color: var(--text-on-light);
+  font-size: var(--type-small);
+  font-weight: 500;
+  color: inherit;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 .item:hover {
-  background: rgba(21, 18, 15, 0.06);
+  background: var(--hover-on-light);
+}
+.dark .item:hover {
+  background: var(--hover-on-dark);
 }
 .itemActive,
-.itemActive:hover {
-  background: var(--color-onyx);
-  color: var(--color-ivory);
+.itemActive:hover,
+.dark .itemActive,
+.dark .itemActive:hover {
+  background: var(--color-gold);
+  color: var(--color-onyx);
 }
 .caret {
   font-size: 9px;
@@ -78,8 +124,9 @@
 }
 .phone {
   display: none;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   margin-right: 8px;
 }
 .cta {
@@ -90,15 +137,21 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--color-onyx);
+  border-radius: var(--radius-round);
+  border: 1px solid currentColor;
   background: transparent;
+  color: inherit;
   font-size: 12px;
   font-weight: 500;
 }
 .burger {
+  border-color: transparent;
   background: var(--color-onyx);
   color: var(--color-ivory);
+}
+.dark .burger {
+  background: var(--color-ivory);
+  color: var(--color-onyx);
 }
 .burgerLines,
 .burgerLines::before {
@@ -128,16 +181,17 @@
 /* ─── Mega panel ───
    Overlay, never in flow: it floats over the page below the bar and must not
    change the header's height or push the content (Nico, nov-2026). */
-.header > :global(.frame) {
+.header > :global(.container) {
   position: relative;
 }
 .mega {
   position: absolute;
-  top: calc(100% + var(--frame-gap));
-  left: var(--frame-gutter);
-  right: var(--frame-gutter);
+  top: calc(100% + 8px);
+  left: var(--gutter);
+  right: var(--gutter);
   z-index: 1;
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-field);
+  color: var(--text-on-light);
   background: var(--surface-light);
   box-shadow: 0 18px 40px -24px rgba(21, 18, 15, 0.35);
 }
@@ -190,7 +244,8 @@
 /* ─── Mobile sheet ─── */
 .sheet {
   position: fixed;
-  inset: calc(61px + var(--frame-gutter) * 2) 0 0;
+  inset: var(--nav-h) 0 0;
+  color: var(--text-on-light);
   overflow-y: auto;
   padding-bottom: 32px;
   background: var(--bg-page);
@@ -199,7 +254,6 @@
   margin: 0;
   padding: 8px 0;
   list-style: none;
-  border-radius: var(--radius-panel);
   background: var(--surface-light);
 }
 .sheetItem + .sheetItem {
@@ -239,7 +293,7 @@
 .sheetActions {
   display: grid;
   gap: 10px;
-  margin-top: var(--frame-gap);
+  margin-top: 16px;
 }
 
 @media (min-width: 1100px) {
@@ -264,10 +318,5 @@
 @media (max-width: 1099px) {
   .mega {
     display: none;
-  }
-  .bar {
-    height: 56px;
-    padding-left: 18px;
-    padding-right: 8px;
   }
 }

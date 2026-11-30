@@ -8,5 +8,5 @@ import QuoteForm from "./QuoteForm";
  *  string. Must sit inside a <Suspense> boundary (useSearchParams). */
 export default function QuoteFormFromParams() {
   const params = useSearchParams();
-  return <QuoteForm initialValues={parsePrefill(params)} />;
+  return <QuoteForm initialValues={parsePrefill(params)} showTrips />;
 }

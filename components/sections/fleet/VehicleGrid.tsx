@@ -1,77 +1,138 @@
-import Image from "next/image";
+import BlockHead from "@/components/sections/company/BlockHead";
 import Button from "@/components/ui/Button";
-import Panel from "@/components/ui/Panel";
-import SectionHead from "@/components/ui/SectionHead";
-import { FLEET } from "@/lib/data/fleet";
+import Kicker from "@/components/ui/Kicker";
+import LineIcon from "@/components/ui/LineIcon";
+import Section from "@/components/ui/Section";
+import { OWN_FLEET, PARTNER_FLEET, type Vehicle } from "@/lib/data/fleet";
 import { prefillQuery } from "@/lib/data/quote";
-import { BagIcon, PassengerIcon } from "./FleetIcons";
+import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils/cn";
+import FleetPhoto from "./FleetPhoto";
+import { hasPhoto } from "./fleetPhotos";
 import styles from "./VehicleGrid.module.css";
 
 /**
- * The ten vehicle classes. Background-removed studio shots sit on the
- * ivory "vehicle stage" (--vehicle-stage) with object-fit: contain. Each card carries the vehicle slug
- * as its id (/fleet/#sedan) until /our-fleet/<slug> detail pages exist.
+ * /fleet in the home v3 language: the same card as the home FleetShowcase
+ * (paper card, dark tag, name in a notched tab cut into the photo, passengers
+ * and bags, full-width gold CTA), here with the models and the use line.
+ * Own vehicles on ivory, partner vehicles on onyx. Each card keeps the slug
+ * as its id (/fleet/#sedan), the anchor the nav and the home use.
  */
+function Card({ v }: { v: Vehicle }) {
+  // The no-photo card already prints the models inside the frame; skip a
+  // models line that only repeats the name.
+  const showModels = hasPhoto(v.image) && v.models !== v.name;
+  return (
+    <article id={v.slug} className={styles.card} aria-labelledby={`${v.slug}-name`}>
+      <div className={styles.media}>
+        <FleetPhoto
+          vehicle={v}
+          arrive
+          badge={false}
+          typeName={false}
+          sizes={v.partner ? "(min-width: 1100px) 320px, (min-width: 700px) 45vw, 100vw" : "(min-width: 1100px) 430px, (min-width: 700px) 48vw, 100vw"}
+        />
+        <span className={styles.tag}>{v.partner ? "Through a partner" : "Infinity fleet"}</span>
+        <h3 id={`${v.slug}-name`} className={styles.nameTab}>
+          {v.name}
+        </h3>
+      </div>
+      <div className={styles.body}>
+        {showModels ? <p className={styles.models}>{v.models}</p> : null}
+        <ul className={styles.specs}>
+          <li>
+            <LineIcon name="users" size={18} className={styles.specIcon} />
+            <span>
+              <b className="tabular">{v.passengers}</b> passengers
+            </span>
+          </li>
+          <li>
+            <LineIcon name="bag" size={18} className={styles.specIcon} />
+            <span>
+              <b className="tabular">{v.bags}</b> {v.bags === "1" ? "bag" : "bags"}
+            </span>
+          </li>
+        </ul>
+        <p className={styles.text}>{v.text}</p>
+      </div>
+      <Button
+        href={`/get-a-quote/?${prefillQuery({ vehicle_category: v.quoteCategory })}`}
+        variant="primary"
+        size="md"
+        block
+        className={styles.cta}
+      >
+        Request this vehicle<span className="srOnly">: {v.name}</span>
+      </Button>
+    </article>
+  );
+}
+
 export default function VehicleGrid() {
   return (
-    <Panel tone="sand" aria-labelledby="vehicles-title">
-      <SectionHead
-        id="vehicles-title"
-        eyebrow="Vehicle options"
-        title={
-          <>
-            Ten vehicle classes, <span className="strong">one standard</span>
-          </>
-        }
-        lead="Compare passengers and luggage, then tell us your preference. We confirm the exact model for your trip."
-      />
-      <ul className={styles.grid}>
-        {FLEET.map((v, i) => (
-          <li key={v.slug}>
-            <article id={v.slug} className={styles.card} aria-labelledby={`${v.slug}-name`}>
-              <div className={styles.media}>
-                <Image
-                  src={v.image}
-                  alt={`${v.name} — ${v.models}`}
-                  fill
-                  sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 100vw"
-                  className={styles.img}
-                />
-                <span className={styles.index} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <div className={styles.body}>
-                <h3 id={`${v.slug}-name`} className={styles.name}>
-                  {v.name}
-                </h3>
-                <p className={styles.models}>{v.models}</p>
-                <ul className={styles.specs} aria-label="Capacity">
-                  <li title="Passengers">
-                    <PassengerIcon className={styles.icon} />
-                    {v.passengers}
-                    <span className="srOnly"> passengers</span>
-                  </li>
-                  <li title="Bags">
-                    <BagIcon className={styles.icon} />
-                    {v.bags}
-                    <span className="srOnly">{v.bags === "1" ? " bag" : " bags"}</span>
-                  </li>
-                </ul>
-                <p className={styles.text}>{v.text}</p>
-                <Button
-                  href={`/get-a-quote?${prefillQuery({ vehicle_category: v.quoteCategory })}`}
-                  variant="outline"
-                  size="sm"
-                  className={styles.cta}
-                >
-                  Request this vehicle<span className="srOnly">: {v.name}</span>
-                </Button>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </Panel>
+    <>
+      <Section tone="ivory" aria-labelledby="own-title">
+        <div className={styles.layout}>
+          <BlockHead
+            id="own-title"
+            icon="car"
+            kicker="Infinity fleet"
+            title="Our own fleet"
+            lead="Driven by Infinity chauffeurs. Tell us your preference and we confirm the exact model for your date."
+          />
+          <ul className={cn(styles.grid, styles.own)}>
+            {OWN_FLEET.map((v) => (
+              <li key={v.slug} className={styles.slot}>
+                <Card v={v} />
+              </li>
+            ))}
+            <li className={styles.slot}>
+              <aside className={styles.help} aria-labelledby="fleet-help-title" data-tone="onyx">
+                <Kicker icon="route" tone="dark">
+                  Not sure which one?
+                </Kicker>
+                <p id="fleet-help-title" className={styles.helpTitle}>
+                  Tell us passengers, bags and the itinerary. Dispatch matches the vehicle.
+                </p>
+                <div className={styles.helpActions}>
+                  <Button href="/get-a-quote" variant="primary" size="lg" arrow block>
+                    {siteConfig.cta.quote}
+                  </Button>
+                  <a href={`tel:${siteConfig.phone.tel}`} className={styles.helpPhone}>
+                    <span className={styles.helpIcon} aria-hidden="true">
+                      <LineIcon name="phone" size={18} />
+                    </span>
+                    <span>
+                      <span className={styles.helpLabel}>24/7 office</span>
+                      <span className={styles.helpNumber}>{siteConfig.phone.display}</span>
+                    </span>
+                  </a>
+                </div>
+              </aside>
+            </li>
+          </ul>
+        </div>
+      </Section>
+
+      <Section tone="onyx" aria-labelledby="partner-title">
+        <div className={styles.layout}>
+          <BlockHead
+            id="partner-title"
+            icon="users"
+            kicker="Partner operators"
+            title="Through partner operators"
+            lead="For a Maybach, a stretch limousine or a group above 14, we book a partner operator and stay your single point of contact."
+            tone="dark"
+          />
+          <ul className={cn(styles.grid, styles.partner)}>
+            {PARTNER_FLEET.map((v) => (
+              <li key={v.slug} className={styles.slot}>
+                <Card v={v} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    </>
   );
 }

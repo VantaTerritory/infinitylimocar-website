@@ -1,0 +1,137 @@
+.layout {
+  display: grid;
+  gap: 28px;
+}
+.head {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.head {
+  justify-items: start;
+}
+.title {
+  max-width: 14ch;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+.cta {
+  margin-top: 6px;
+}
+.lead {
+  max-width: 46ch;
+  color: var(--text-on-dark-muted);
+}
+
+.board {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-on-dark);
+}
+.row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  isolation: isolate;
+  padding: 10px clamp(14px, 1.6vw, 24px);
+  border-bottom: 1px solid var(--border-on-dark);
+}
+/* Hover fill sits inside the row; the text and arrow are inset by the row padding. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-field);
+  background: rgba(243, 238, 228, 0.05);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.row:hover::before {
+  opacity: 1;
+}
+/* The row stays a divider line; focus rings its rounded hover layer. */
+.row:focus-visible {
+  box-shadow: none;
+}
+.row:focus-visible::before {
+  opacity: 1;
+  box-shadow: inset 0 0 0 2px var(--color-gold);
+}
+.code {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-on-dark);
+}
+.where {
+  display: grid;
+  gap: 2px;
+}
+.name {
+  font-size: var(--type-dispatch);
+  font-weight: 600;
+}
+.point {
+  font-size: var(--type-small);
+  color: var(--text-on-dark-muted);
+}
+.go {
+  font-size: var(--type-small);
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
+  }
+  .head {
+    grid-column: 1 / span 5;
+  }
+  .board {
+    grid-column: 6 / -1;
+  }
+  .row {
+    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    padding-block: 18px;
+  }
+  .where {
+    display: contents;
+  }
+  .code {
+    font-size: 3rem;
+  }
+  .name {
+    font-size: var(--type-lead);
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  .point {
+    font-size: var(--type-dispatch);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .head {
+    grid-row: 1;
+  }
+  .board {
+    grid-row: 1 / span 2;
+  }
+  .review {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+    align-self: end;
+  }
+  .review blockquote {
+    font-size: 1.375rem;
+  }
+}

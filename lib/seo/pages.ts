@@ -1,5 +1,5 @@
 /* ============================================================
-   PAGE REGISTRY — every route of the site, its SEO copy and where it
+   PAGE REGISTRY: every route of the site, its SEO copy and where it
    shows up (nav groups / footer columns / sitemap).
    Nav, footer, sitemap and per-page metadata all read from here, so adding
    a page = one entry + one app/<slug>/page.tsx.
@@ -46,7 +46,7 @@ type Entry = [path: string, label: string, h1: string, description: string, grou
 const ENTRIES: Entry[] = [
   // ─── Core ───
   ["/", "Home", "Luxury Car Service & Chauffeur Service",
-    "Luxury car service, airport transfers and group transportation in Washington DC, Virginia and Maryland — nationwide and worldwide through vetted affiliates.", "core",
+    "Luxury car service, airport transfers and group transportation in Washington DC, Virginia and Maryland, with a 24/7 office and nationwide service through vetted affiliates.", "core",
     { title: `Luxury Car Service & Chauffeur Service in Washington DC | ${brand}` }],
   ["/get-a-quote", "Get a Quote", "Request a Quote",
     "Request a quote for airport transfers, hourly chauffeur service, corporate and group transportation.", "core"],
@@ -72,6 +72,8 @@ const ENTRIES: Entry[] = [
     "Chauffeured wine tours to Virginia and Maryland wineries.", "services"],
   ["/arlington-cemetery-professional-funeral-transportation-in-washington-dc", "Funeral & Memorial", "Funeral & Memorial Transportation",
     "Respectful funeral and memorial transportation, including Arlington National Cemetery.", "services"],
+  ["/event-transportation-washington-dc", "Events & Sports", "Event Transportation in Washington DC",
+    "Chauffeured rides to Commanders and Ravens games, concerts, galas and holiday parties, with the return pickup planned before the event.", "services"],
 
   // ─── Corporate ───
   ["/corporate-travel-services-in-washington-dc", "Corporate", "Corporate Transportation in Washington DC",
@@ -98,13 +100,13 @@ const ENTRIES: Entry[] = [
     "Long-term contract shuttle service for campuses, companies and institutions.", "group"],
 
   // ─── Airports ───
-  ["/airport-pick-and-drop-in-washington-dc", "Airport", "Airport Car Service — DCA, IAD & BWI",
+  ["/airport-pick-and-drop-in-washington-dc", "Airport", "Airport Car Service at DCA, IAD & BWI",
     "Airport car service to and from Reagan National, Dulles and BWI, plus FBOs and Union Station.", "airports"],
-  ["/dca-airport-limousine-car-service", "DCA — Washington National", "DCA Airport Limo & Car Service",
+  ["/dca-airport-limousine-car-service", "DCA (Washington National)", "DCA Airport Limo & Car Service",
     "Chauffeured transfers to and from Ronald Reagan Washington National Airport (DCA).", "airports"],
-  ["/iad-airport-limo-car-service", "IAD — Washington Dulles", "IAD Airport Limo & Car Service",
+  ["/iad-airport-limo-car-service", "IAD (Washington Dulles)", "IAD Airport Limo & Car Service",
     "Chauffeured transfers to and from Washington Dulles International Airport (IAD).", "airports"],
-  ["/bwi-airport-limo-car-service", "BWI — Baltimore/Washington", "BWI Airport Limo & Car Service",
+  ["/bwi-airport-limo-car-service", "BWI (Baltimore/Washington)", "BWI Airport Limo & Car Service",
     "Chauffeured transfers to and from Baltimore/Washington International Airport (BWI).", "airports"],
   ["/private-aviation-fbo-transportation", "Private Aviation / FBO", "Private Aviation & FBO Transportation",
     "Planeside and FBO transfers for private aviation across the DC region.", "airports"],
@@ -129,16 +131,16 @@ const ENTRIES: Entry[] = [
 
   // ─── Fleet ───
   ["/fleet", "Fleet", "Our Fleet",
-    "Executive sedans, S-Class, SUVs, Cadillac Escalade IQ, Sprinters, limousines, minibuses and motor coaches.", "fleet",
-    { title: `Our Fleet — Sedans, SUVs, Sprinters & Coaches | ${brand}` }],
+    "Executive sedans, Mercedes-Benz S-Class, SUVs, the Cadillac Escalade IQL and Sprinters, plus Maybach, limousines, minibuses and motorcoaches through partners.", "fleet",
+    { title: `Our Fleet: Sedans, SUVs, Sprinters & Coaches | ${brand}` }],
 
   // ─── About ───
   ["/about-us", "About", "About Infinity Limo Car",
-    "Over a decade of chauffeured transportation in the Washington DC region.", "about"],
+    "A Springfield, VA chauffeured transportation company with a 24/7 office, serving Washington DC, Virginia and Maryland for over a decade.", "about"],
   ["/safety-professional-chauffeurs", "Safety & Chauffeurs", "Safety & Professional Chauffeurs",
-    "How we vet, train and support our professional chauffeurs.", "about"],
+    "Licensed, trained chauffeurs, many with six to eight years at Infinity, and the credentials behind our operation.", "about"],
   ["/memberships-affiliations", "Memberships", "Memberships & Affiliations",
-    "Industry associations, chambers and credentials.", "about"],
+    "Operating authority, professional associations, chambers of commerce and hospitality memberships.", "about"],
   ["/affiliate-program", "Affiliate Program", "Affiliate & Partner Program",
     "Partner with Infinity Limo Car: affiliate operators, travel advisors and planners.", "about"],
   ["/testimonials", "Testimonials", "Testimonials",

@@ -1,0 +1,4 @@
+/* No box of its own: <main> stays a direct layout child of <body>. */
+.scope {
+  display: contents;
+}

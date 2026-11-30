@@ -1,4 +1,22 @@
-import type { Item } from "./types";
+import { siteConfig } from "@/lib/site-config";
+import type { Item, Photo } from "./types";
+
+/** Real session photo (public/images/photos/session/). */
+export const photo = (file: string, alt: string, extra: Omit<Photo, "src" | "alt"> = {}): Photo => ({
+  src: `/images/photos/session/${file}`,
+  alt,
+  ...extra,
+});
+
+/** Dispatch facts shared by the commercial airports (spec §6.2 A.2). */
+export const FACT_FLIGHT: Item = {
+  title: "Send the airline and flight number",
+  text: "With the date, passengers, checked bags and the destination address. Add meet & greet for the name sign.",
+};
+export const FACT_OFFICE: Item = {
+  title: "The office is open 24/7",
+  text: `If anything changes on the day, call ${siteConfig.phone.display}. Replies usually take minutes.`,
+};
 
 /** Step sets reused across pages (kinsta "How it works" blocks, condensed). */
 
@@ -11,7 +29,7 @@ export const STEPS_TRIP: Item[] = [
 
 export const STEPS_AIRPORT: Item[] = [
   { title: "Send the flight", text: "Airport, airline, flight number, date, passengers, luggage and destination." },
-  { title: "Choose the meeting plan", text: "Curbside pickup, or an inside meet & greet when a personal welcome helps." },
+  { title: "Choose the meeting plan", text: "Curbside, or meet & greet with a name sign at baggage claim, arrivals or the FBO lobby." },
   { title: "We follow the flight", text: "Arrival timing is tracked, so the pickup moves with an early or late landing." },
   { title: "Straight to the destination", text: "A private ride to the hotel, office, residence or venue you confirmed." },
 ];

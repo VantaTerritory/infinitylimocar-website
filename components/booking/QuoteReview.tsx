@@ -59,7 +59,7 @@ function buildSections(v: QuoteValues): Section[] {
         ["Direction", vis("airport_direction")],
         ["Aviation", vis("aviation_type")],
         ["Airline / flight", isVisible("airline", v) ? [airlineName, v.flight_number.toUpperCase().replace(/\s+/g, "")].filter(Boolean).join(" · ") : ""],
-        ["Flight status", isVisible("flight_number", v) ? "Provisional — dispatch verification required" : ""],
+        ["Flight status", isVisible("flight_number", v) ? "Provisional, pending dispatch verification" : ""],
         ["FBO", vis("fbo_name")],
         ["Tail number", vis("tail_number")],
         ["Meeting preference", vis("meeting_preference")],

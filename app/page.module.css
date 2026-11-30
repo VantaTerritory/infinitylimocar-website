@@ -1,8 +1,9 @@
-.stack {
-  display: grid;
-  /* minmax(0,1fr): a grid item's min-content (native date inputs) must never
-     widen the page past the viewport. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--frame-gap);
-  padding-top: var(--frame-gap);
+/* Room under the oxblood band for the photo that crosses into the next one. */
+.airports {
+  padding-bottom: calc(var(--section-pad-y) + 64px);
+}
+@media (min-width: 900px) {
+  .airports {
+    padding-bottom: calc(var(--section-pad-y) + 120px);
+  }
 }

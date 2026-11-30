@@ -1,7 +1,82 @@
+/* Blocks inside one band: separated by space, not by new panels. */
 .stack {
   display: grid;
-  /* minmax(0,1fr): no grid item may widen the page past the viewport. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--frame-gap);
-  padding-top: var(--frame-gap);
+  gap: calc(var(--section-pad-y) * 0.85);
+}
+
+/* ─── The ivory sheet rising over the hero (home v3) ─── */
+.sheet {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(-1 * var(--sheet-overlap));
+  padding-block: calc(var(--section-pad-y) * 0.75) var(--section-pad-y);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--bg-page);
+  color: var(--text-on-light);
+}
+@media (min-width: 900px) {
+  .sheet {
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+}
+/* The hero's quote card hangs 72px below the hero (ServiceHero --hang). */
+@media (min-width: 1000px) {
+  .sheetHang {
+    padding-top: calc(var(--sheet-overlap) + 72px + 56px);
+  }
+}
+
+/* A client review on its own: a wide paper card. */
+.review {
+  display: grid;
+  gap: 18px;
+  max-width: 920px;
+  padding: clamp(24px, 3.5vw, 48px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Business: the company's own response story (inside the Story card). */
+.statement {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+.statementText {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-on-light);
+}
+.statementBy {
+  font-size: var(--type-caption);
+  font-weight: 600;
+  color: var(--text-on-light-muted);
+}
+
+/* Quiet: the call note beside the phone button. */
+.callNote {
+  flex-basis: 100%;
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+
+/* Quiet (Arlington): no gold but the button (spec §6.2 D). Icons go ink,
+   gold discs go sand, the curb line goes away. */
+.quietBand :global([data-curb]) {
+  display: none;
+}
+.quietBand p > svg,
+.quietBand li svg {
+  color: var(--text-on-light-muted);
+}
+.quietBand nav[aria-label="Also useful"] li span[aria-hidden],
+.quietBand details[open] summary > span[aria-hidden] {
+  background: var(--surface-muted);
 }

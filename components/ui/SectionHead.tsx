@@ -24,7 +24,7 @@ export default function SectionHead({
   className?: string;
 }) {
   return (
-    <header className={cn(styles.head, tone === "dark" && styles.onDark, className)}>
+    <header className={cn(styles.head, tone === "dark" && styles.onDark, className)} data-reveal="">
       <div className={styles.text}>
         {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}
         <Heading level="h2" id={id}>

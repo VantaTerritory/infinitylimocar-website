@@ -1,0 +1,101 @@
+.layout {
+  display: grid;
+  gap: 32px;
+}
+.side {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.note {
+  max-width: 46ch;
+  font-size: var(--type-small);
+  color: var(--text-on-dark-muted);
+}
+.list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+/* The line runs between the first and last mark. */
+.list::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 5px;
+  border-left: 1px solid rgba(243, 238, 228, 0.35);
+}
+.item {
+  position: relative;
+  padding-left: 28px;
+}
+.item::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+}
+.card {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  color: var(--text-on-light);
+}
+.itemTitle {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+.text {
+  max-width: 58ch;
+  color: var(--text-on-light-muted);
+}
+
+/* Quiet: no gold, onyx marks on a stone line. */
+.quiet .list::before {
+  border-left-color: var(--color-stone);
+}
+.quiet .item::before {
+  background: var(--color-onyx);
+}
+.quiet .note {
+  color: var(--text-on-light-muted);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .side {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+    align-self: start;
+  }
+  .list {
+    grid-column: 6 / -1;
+  }
+  .item {
+    padding-left: 36px;
+  }
+  .card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 24px;
+    align-items: baseline;
+    padding: 22px 24px;
+  }
+}

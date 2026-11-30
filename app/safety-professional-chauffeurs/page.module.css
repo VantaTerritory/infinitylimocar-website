@@ -1,51 +1,69 @@
 .split {
   display: grid;
-  gap: 24px;
+  gap: 48px;
 }
 .col {
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 18px;
 }
 .p {
   max-width: 62ch;
   color: var(--text-on-light-muted);
 }
-.card {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  padding: 24px 22px;
-  border-radius: var(--radius-card);
-  background: var(--surface-light);
-}
-.cardTitle {
-  font-family: var(--font-display);
-  font-size: var(--type-h3);
-  font-weight: 500;
-  letter-spacing: var(--tracking-heading);
-}
+/* Credentials: one light card, shield disc, numbers and two actions. */
 .credentials {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+}
+.credIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
 }
 .credText {
+  display: grid;
+  gap: 4px;
   font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-on-light-muted);
 }
-.credText strong {
-  font-weight: 600;
+.credLabel {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+  color: var(--text-on-light);
 }
 .credActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
-@media (min-width: 1000px) {
+@media (min-width: 900px) {
   .split {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .split > :first-child {
+    grid-column: 1 / span 5;
+  }
+  .split > :last-child {
+    grid-column: 7 / -1;
+  }
+  .credentials {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 28px;
   }
 }

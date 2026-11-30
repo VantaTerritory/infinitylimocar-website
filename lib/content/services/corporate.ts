@@ -1,31 +1,30 @@
-import { STEPS_GROUP, STEPS_PROGRAM } from "./shared";
+import { STEPS_GROUP, STEPS_PROGRAM, photo } from "./shared";
 import type { ServiceContent } from "./types";
 
 /** Corporate group: hub + executive, accounts, roadshows, employees, meetings, conventions. */
 export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   "/corporate-travel-services-in-washington-dc": {
-    lead:
-      "Ground transportation for executives, teams, clients and events — from a single airport pickup to a multi-day program with several vehicles.",
-    image: {
-      src: "/images/photos/corporate-cadillac-capitol.webp",
-      alt: "Chauffeur opening the door of a black Cadillac for business travelers near the U.S. Capitol",
-    },
-    intro: {
-      eyebrow: "Corporate travel",
-      title: "Business travel planned around people, timing and purpose",
-      body: [
-        "Business transportation can be one executive's airport transfer or a program that moves travelers between airports, hotels, offices, meetings and events for several days. We plan around the actual schedule, not a template.",
-        "Executive assistants and travel managers get one team for reservations, changes and billing.",
+    archetype: "business",
+    hero: photo("infinity-limo-washington-dc-mercedes-s-class-car-service-0129.webp", "Black executive sedan parked at a columned entrance with stone steps"),
+    quotePreset: { service_type: "Point-to-Point" },
+    statement: true,
+    audiences: {
+      title: "Who books, and what they get back",
+      columns: [
+        { title: "Executive assistants", text: "One email with the schedule. Every pickup, vehicle and chauffeur contact comes back confirmed, and changes are taken as they come." },
+        { title: "Travel managers", text: "Centralized booking and invoicing for recurring travel, with defined coordinators who can book and change trips." },
       ],
-      points: [
-        { title: "Executive & team travel", text: "Sedans and SUVs for leaders, larger vehicles for teams." },
-        { title: "Multiple arrivals", text: "Travelers landing at different times and airports, coordinated." },
-        { title: "Business itineraries", text: "Hotel → office → dinner, with hourly service when plans shift." },
-        { title: "Accounts & billing", text: "Centralized booking and invoicing for recurring travel." },
+    },
+    lead:
+      "Ground transportation for executives, teams, clients and events, from a single airport pickup to a multi-day program with several vehicles.",
+    intro: {
+      title: "Business travel run by an office that answers",
+      body: [
+        "Business transportation can be one executive's airport transfer or a program that moves travelers between airports, hotels, offices, meetings and events for several days.",
+        "Executive assistants send the schedule in one email and get it back handled: every pickup, vehicle and contact, with changes taken as they come.",
       ],
     },
     children: {
-      eyebrow: "Corporate services",
       title: "Transportation for the way organizations move",
       links: [
         { href: "/executive-car-service-washington-dc", text: "Discreet car service for leaders, board members and visiting executives." },
@@ -36,19 +35,18 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { href: "/convention-transportation-washington-dc", text: "Arrival waves, hotel loops and departures for large events." },
       ],
     },
-    useCases: {
-      eyebrow: "Connected journeys",
+    trips: {
       title: "Examples of corporate itineraries",
       items: [
-        { title: "DCA → Office → Hotel", text: "A visiting executive met at arrival and taken through the day." },
-        { title: "Hotel → Roadshow → Airport", text: "Back-to-back meetings ending at the departure terminal." },
-        { title: "FBO → Board meeting", text: "Private aviation arrivals straight to the boardroom.", href: "/private-aviation-fbo-transportation" },
-        { title: "Training week", text: "Daily hotel-to-office shuttles for a cohort of employees." },
+        { title: "DCA arrival, office, hotel", text: "A visiting executive met at arrival and taken through the day." },
+        { title: "A roadshow that ends at the airport", text: "Back-to-back meetings ending at the departure terminal." },
+        { title: "From the FBO to the board meeting", text: "Private aviation arrivals straight to the boardroom.", href: "/private-aviation-fbo-transportation" },
+        { title: "Government meetings", text: "Drop-offs and pickups at government buildings, with chauffeurs who know the security procedures." },
         { title: "Client dinner", text: "Hosted guests picked up at their hotels and returned after." },
         { title: "Conference program", text: "Speakers in sedans, attendees on scheduled shuttles." },
       ],
     },
-    steps: {
+    process: {
       title: "From schedule to coordinated transportation",
       items: [
         { title: "Share the schedule", text: "Travelers, flights, hotels, meetings and events." },
@@ -58,13 +56,13 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for business travel",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "luxury-executive-sprinter-van"],
+      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
     },
     related: ["/airport-pick-and-drop-in-washington-dc", "/hourly-as-directed-chauffeur-service", "/nationwide-worldwide-chauffeured-transportation"],
     faqTitle: "Corporate Travel Questions",
     faq: [
       { question: "Which airports do you serve for corporate transfers?", answer: "Reagan National (DCA), Washington Dulles (IAD) and Baltimore/Washington (BWI), plus private aviation FBOs and Union Station. Flight arrivals are tracked so pickups adjust to delays or early landings." },
-      { question: "Do you offer meet-and-greet for executive pickups?", answer: "Yes. A chauffeur can meet the traveler inside the terminal, assist with luggage and walk them to the vehicle." },
+      { question: "Do you offer meet-and-greet for executive pickups?", answer: "Yes. The chauffeur waits with a name sign at baggage claim at DCA and BWI, in the arrivals hall at IAD or in the FBO lobby, helps with luggage and walks the traveler to the vehicle." },
       { question: "Can you coordinate travelers arriving at different times?", answer: "Yes. Each arrival is planned individually, and groups can be combined where flights and destinations line up." },
       { question: "Do you offer corporate accounts?", answer: "Yes. Corporate accounts centralize booking, billing and reservation details for recurring travel." },
       { question: "Can large corporate events use several vehicles?", answer: "Yes. Sprinters, minibuses and motor coaches can be coordinated under one plan for conferences, annual meetings and events." },
@@ -72,28 +70,20 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/executive-car-service-washington-dc": {
+    archetype: "business",
+    hero: photo("infinity-limo-mercedes-s-class-tall-0018.webp", "Black Mercedes-Benz S-Class parked before an arched stone entrance", { caption: "Waldorf Astoria · Mercedes-Benz S-Class" }),
+    quotePreset: { service_type: "Point-to-Point" },
+    review: { author: "C Duncan", excerpt: "Always timely, dependable, and professional. The company is very customer oriented. [...] My flight plans unexpectedly changed from one airport to another! [Our chauffeur] and infinity got me to the airport safely with plenty of time to spare." },
     lead:
-      "Discreet, punctual car service for executives, board members and visiting leaders — airport to office, meeting to dinner.",
-    image: {
-      src: "/images/photos/escalade-iq-real.webp",
-      alt: "Black Cadillac Escalade IQ parked at a passenger pickup area",
-    },
+      "Discreet, punctual car service for executives, board members and visiting leaders: airport to office, meeting to dinner.",
     intro: {
-      eyebrow: "Executive car service",
       title: "A focused car service for business schedules",
       body: [
-        "Executive travel is about timing and discretion. We plan the full day — arrival, meetings, a working lunch, dinner and the return flight — and keep the vehicle and chauffeur aligned with every change.",
-        "Executive assistants can book for travelers they are not riding with, and receive confirmations and updates directly.",
-      ],
-      points: [
-        { title: "Airport-to-business", text: "DCA, IAD, BWI and FBO arrivals straight to the first meeting." },
-        { title: "Schedule-aware planning", text: "Pickups set against meeting times, not just addresses." },
-        { title: "Private vehicle selection", text: "S-Class, luxury SUVs and the 2026 Cadillac Escalade IQL." },
-        { title: "Assistant support", text: "Bookings, changes and confirmations through one contact." },
+        "Executive travel is about timing and discretion. We plan the full day (arrival, meetings, a working lunch, dinner and the return flight) and keep the vehicle and chauffeur aligned with every change.",
+        "Assistants book for travelers they are not riding with: one email with the schedule, and confirmations and updates come straight back. Many of our chauffeurs have been with Infinity for six to eight years, and several are bilingual.",
       ],
     },
-    useCases: {
-      eyebrow: "Executive journeys",
+    trips: {
       title: "How executive car service is used",
       items: [
         { title: "Leadership & board travel", text: "Board meetings, investor visits and leadership offsites." },
@@ -104,7 +94,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { title: "Leaders within a larger program", text: "Separate vehicles for executives inside a group event.", href: "/meetings-conferences-transportation" },
       ],
     },
-    steps: {
+    process: {
       title: "How executive transportation is arranged",
       items: [
         { title: "Share the traveler and schedule", text: "Name, contact, flights and the day's appointments." },
@@ -128,24 +118,21 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/corporate-transportation-accounts": {
+    archetype: "business",
+    hero: photo("infinity-limo-washington-dc-luxury-vehicle-fleet-0790.webp", "Row of black Lincoln Navigators and sedans parked in a lot"),
+    quotePreset: { service_type: "Point-to-Point" },
+    statement: true,
+    review: { author: "Daniel Brunn", excerpt: "From the seamless booking process to the friendly, professional staff and top-notch service, every aspect exceeded my expectations. [...] They went above and beyond to accommodate my needs and keep me informed throughout." },
     lead:
       "One account for your company's ground travel: centralized reservations, consistent billing and a team that knows your travelers.",
     intro: {
-      eyebrow: "Corporate accounts",
       title: "A clearer way to manage repeated company travel",
       body: [
         "When the same organization books transportation every week, an account keeps traveler profiles, booking authority and billing requirements in one place, so each reservation starts with what we already know.",
         "Accounts fit executive assistants, travel managers and event teams who arrange travel for others.",
       ],
-      points: [
-        { title: "Centralized reservations", text: "One team for executives, employees and guests." },
-        { title: "Billing requirements", text: "Invoicing, cost centers and reference fields agreed up front." },
-        { title: "Booking authority", text: "Defined coordinators who can book and change trips." },
-        { title: "Every service", text: "Airport, hourly, group and nationwide travel on one account." },
-      ],
     },
-    useCases: {
-      eyebrow: "When an account fits",
+    trips: {
       title: "Who uses a corporate account",
       items: [
         { title: "Recurring executive travel", text: "Leaders who travel the same routes every month." },
@@ -156,10 +143,10 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { title: "Nationwide & worldwide", text: "Trips beyond DC coordinated through vetted affiliates.", href: "/nationwide-worldwide-chauffeured-transportation" },
       ],
     },
-    steps: { title: "How account setup works", items: STEPS_PROGRAM },
+    process: { title: "How account setup works", items: STEPS_PROGRAM },
     vehicles: {
       title: "Vehicles across company travel",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "luxury-executive-sprinter-van", "mini-bus"],
+      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-sprinter", "mini-bus"],
     },
     related: ["/executive-car-service-washington-dc", "/employee-transportation-services", "/corporate-roadshow-transportation"],
     faqTitle: "Corporate Account Questions",
@@ -173,24 +160,19 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/corporate-roadshow-transportation": {
+    archetype: "business",
+    hero: photo("infinity-limo-luxury-suv-tall-0696.webp", "Black Lincoln Navigator, front view, on a tree-lined road"),
+    quotePreset: { service_type: "Hourly / As Directed" },
     lead:
-      "Investor meetings, client visits and site tours in one tightly timed day — one vehicle, one chauffeur, one coordinator.",
+      "Investor meetings, client visits and site tours in one tightly timed day, with one vehicle, one chauffeur and one coordinator.",
     intro: {
-      eyebrow: "Roadshows",
       title: "Keep a multi-stop business day organized",
       body: [
         "A roadshow moves through a sequence of appointments where each delay affects the next. We plan the stops in order, keep the vehicle on standby between meetings and adjust routing as the schedule shifts.",
         "Multi-day and multi-city roadshows can be planned as one itinerary, with affiliates covering cities outside the DC region.",
       ],
-      points: [
-        { title: "Sequential stop planning", text: "Realistic drive times between each appointment." },
-        { title: "Standby between meetings", text: "Hourly service keeps the vehicle at the curb." },
-        { title: "Dispatcher coordination", text: "One contact for changes during the day." },
-        { title: "Separate travelers", text: "Mixed vehicles when executives split up." },
-      ],
     },
-    useCases: {
-      eyebrow: "Roadshow use cases",
+    trips: {
       title: "What a roadshow day includes",
       items: [
         { title: "Investor & client meetings", text: "Back-to-back appointments across DC and Northern Virginia." },
@@ -201,7 +183,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { title: "Schedule updates", text: "Changes routed through the dispatcher in real time." },
       ],
     },
-    steps: {
+    process: {
       title: "How a roadshow is coordinated",
       items: [
         { title: "Share the full itinerary", text: "Every meeting, address and target arrival time." },
@@ -211,7 +193,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for roadshow teams",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "luxury-executive-sprinter-van"],
+      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
     },
     related: ["/hourly-as-directed-chauffeur-service", "/executive-car-service-washington-dc", "/nationwide-worldwide-chauffeured-transportation"],
     faqTitle: "Roadshow Questions",
@@ -225,24 +207,19 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/employee-transportation-services": {
+    archetype: "business",
+    hero: photo("groups-sprinter-lineup.webp", "Black Mercedes-Benz Sprinter vans lined up at a city curb beside a hotel tower", { bw: true }),
+    quotePreset: { service_type: "Group Transportation" },
     lead:
-      "Recurring commutes, shift transportation and workforce shuttles planned around your schedule, sites and ridership.",
+      "Recurring commutes, shift transportation and workforce shuttles, set to your schedule, sites and ridership.",
     intro: {
-      eyebrow: "Employee transportation",
-      title: "Built around the work schedule",
+      title: "Set by the work schedule",
       body: [
         "Employee programs run on repetition: the same routes, the same times, a ridership that changes. We size vehicles to the actual headcount and adjust as the program grows or shifts.",
-        "This is private transportation for your organization, not public transit — routes, pickup points and timing are set with you.",
-      ],
-      points: [
-        { title: "Recurring schedules", text: "Daily, weekly or project-based routes." },
-        { title: "Scalable vehicles", text: "From a Sprinter to a motor coach as ridership changes." },
-        { title: "Multiple pickup points", text: "Offices, hotels, parking areas and transit hubs." },
-        { title: "Program contact", text: "One coordinator for changes and reporting." },
+        "This is private transportation for your organization, not public transit: routes, pickup points and timing are set with you.",
       ],
     },
-    useCases: {
-      eyebrow: "Use cases",
+    trips: {
       title: "Employee transportation programs",
       items: [
         { title: "Office commutes", text: "Scheduled routes between hubs and the workplace." },
@@ -253,10 +230,10 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { title: "Company events", text: "Dinners, offsites and celebrations for staff.", href: "/meetings-conferences-transportation" },
       ],
     },
-    steps: { title: "How a program is planned", items: STEPS_PROGRAM },
+    process: { title: "How a program is planned", items: STEPS_PROGRAM },
     vehicles: {
       title: "Vehicles for workforce transportation",
-      slugs: ["mercedes-sprinter", "luxury-executive-sprinter-van", "mini-bus", "coach"],
+      slugs: ["mercedes-sprinter", "mini-bus", "coach"],
     },
     related: ["/shuttle-service-and-contract-services-in-washington-dc", "/corporate-transportation-accounts", "/group-transportation-in-washington-dc"],
     faqTitle: "Employee Transportation Questions",
@@ -270,28 +247,19 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/meetings-conferences-transportation": {
+    archetype: "business",
+    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-exterior-0137.webp", "Black Mercedes-Benz Sprinter van parked under trees"),
+    quotePreset: { service_type: "Meetings & Events" },
     lead:
-      "Speakers, executives and attendees moved between airports, hotels, venues and off-site dinners — one plan for the whole meeting.",
-    image: {
-      src: "/images/photos/sprinters-dc-street.webp",
-      alt: "Mercedes-Benz Sprinter vans lined up on a Washington DC street",
-    },
+      "Speakers, executives and attendees moved between airports, hotels, venues and off-site dinners, in one plan for the whole meeting.",
     intro: {
-      eyebrow: "Meetings & conferences",
-      title: "Transportation built around the meeting schedule",
+      title: "Transportation that follows the agenda",
       body: [
         "A meeting program has several transportation roles: VIPs in sedans, attendees on shuttles, arrival waves from three airports and an evening off-site event. We build the movement plan from your agenda and manifest.",
         "Multi-day programs keep the same coordinator and adjust as registrations and flights change.",
       ],
-      points: [
-        { title: "Arrival & departure waves", text: "DCA, IAD and BWI arrivals grouped by time and hotel." },
-        { title: "Hotel-to-venue shuttles", text: "Scheduled loops between hotels and the venue." },
-        { title: "Speakers & executives", text: "Separate vehicles and timing for VIPs." },
-        { title: "Multi-day coordination", text: "One plan from first arrival to last departure." },
-      ],
     },
-    useCases: {
-      eyebrow: "Roles within a program",
+    trips: {
       title: "What meeting transportation covers",
       items: [
         { title: "Executive & speaker transfers", text: "Private cars timed to sessions and keynotes.", href: "/executive-car-service-washington-dc" },
@@ -302,10 +270,10 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { title: "Planning support", text: "Manifests, contacts and change handling with your team." },
       ],
     },
-    steps: { title: "How meeting transportation comes together", items: STEPS_GROUP },
+    process: { title: "How meeting transportation comes together", items: STEPS_GROUP },
     vehicles: {
       title: "Vehicles for meetings and conferences",
-      slugs: ["mercedes-benz-s-class", "luxury-executive-sprinter-van", "mini-bus", "coach"],
+      slugs: ["mercedes-benz-s-class", "mercedes-sprinter", "mini-bus", "coach"],
     },
     related: ["/convention-transportation-washington-dc", "/hotel-event-shuttle-service", "/corporate-transportation-accounts"],
     faqTitle: "Meeting Transportation Questions",
@@ -319,28 +287,19 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/convention-transportation-washington-dc": {
+    archetype: "business",
+    hero: photo("infinity-limo-washington-dc-luxury-vehicle-fleet-0429.webp", "Row of black Cadillac Escalades and a Mercedes-Benz Sprinter in a lot"),
+    quotePreset: { service_type: "Group Transportation" },
     lead:
       "Arrival waves, hotel-to-venue loops, off-site events and final departures for conventions across Washington DC and National Harbor.",
-    image: {
-      src: "/images/photos/motorcoach-van-hool.webp",
-      alt: "Infinity Limo Car motor coach ready for a group departure",
-    },
     intro: {
-      eyebrow: "Conventions",
       title: "Convention transportation as a system",
       body: [
-        "Conventions multiply every variable: several hotel blocks, thousands of trips, tight session times. We design the movement plan — loops, frequencies, vehicle mix and staffing — and run it with your event team.",
+        "Conventions multiply every variable: several hotel blocks, thousands of trips, tight session times. We design the movement plan (loops, frequencies, vehicle mix and staffing) and run it with your event team.",
         "Common venues include the Walter E. Washington Convention Center and Gaylord National at National Harbor.",
       ],
-      points: [
-        { title: "Airport arrival waves", text: "Peak arrival days planned by flight bank." },
-        { title: "Hotel loops", text: "Scheduled shuttles from each hotel block." },
-        { title: "Off-site events", text: "Dinners and receptions on the event calendar." },
-        { title: "Final departures", text: "Checkout-day movements back to the airports." },
-      ],
     },
-    useCases: {
-      eyebrow: "Convention use cases",
+    trips: {
       title: "Every movement of the event",
       items: [
         { title: "Large group transfers", text: "Motor coaches and minibuses for headline sessions." },
@@ -351,7 +310,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
         { title: "Departure day", text: "Waves to DCA, IAD and BWI by flight time." },
       ],
     },
-    steps: {
+    process: {
       title: "How the service is planned",
       items: [
         { title: "Establish scope", text: "Dates, hotels, venues, sessions and estimated ridership." },
@@ -362,7 +321,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Group vehicles for conventions",
-      slugs: ["mercedes-sprinter", "luxury-executive-sprinter-van", "mini-bus", "coach"],
+      slugs: ["mercedes-sprinter", "mini-bus", "coach"],
     },
     related: ["/meetings-conferences-transportation", "/hotel-event-shuttle-service", "/charter-bus-service-washington-dc"],
     faqTitle: "Convention Transportation Questions",

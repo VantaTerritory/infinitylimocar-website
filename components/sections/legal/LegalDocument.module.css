@@ -3,15 +3,18 @@
   gap: 28px;
 }
 .toc {
+  padding: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
   font-size: var(--type-small);
 }
 .tocTitle {
   margin-bottom: 10px;
-  font-size: var(--type-eyebrow);
-  font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--accent-on-light);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
 }
 .toc ol {
   display: grid;
@@ -27,9 +30,12 @@
 .toc a {
   display: flex;
   gap: 10px;
-  padding: 6px 0;
+  padding: 7px 10px;
+  border-radius: var(--radius-field);
   color: var(--text-on-light-muted);
-  transition: color var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 .toc a::before {
   content: counter(toc, decimal-leading-zero);
@@ -37,9 +43,17 @@
   color: var(--accent-on-light);
 }
 .toc a:hover {
+  background: var(--hover-on-light);
   color: var(--text-on-light);
 }
 .body {
+  min-width: 0;
+  padding: clamp(20px, 3.5vw, 48px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+}
+.body > * {
   max-width: 70ch;
 }
 .intro {
@@ -58,7 +72,7 @@
   display: grid;
   gap: 12px;
   padding: 28px 0;
-  border-bottom: 1px solid var(--border-on-light);
+  border-bottom: 1px solid var(--border-card);
   color: var(--text-on-light-muted);
 }
 .section:last-child {
@@ -67,17 +81,28 @@
 }
 .h2 {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
   font-family: var(--font-display);
   font-size: var(--type-h3);
-  font-weight: 500;
+  font-weight: var(--weight-compact);
+  line-height: 1.2;
   letter-spacing: var(--tracking-heading);
   color: var(--text-on-light);
   scroll-margin-top: 96px;
 }
 .h2::before {
   content: counter(sec, decimal-leading-zero);
-  color: var(--accent-on-light);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
 }
 .list {
   display: grid;
@@ -102,8 +127,8 @@
 }
 @media (min-width: 1000px) {
   .panel {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 56px;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
   }
   .toc {

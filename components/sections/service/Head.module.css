@@ -1,0 +1,47 @@
+.head {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.title {
+  max-width: 18ch;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+.lead {
+  max-width: 46ch;
+  color: var(--text-on-light-muted);
+}
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Dark bands: Kicker ivory with a gold icon, muted ivory lead. */
+:global([data-tone="onyx"]) .kicker,
+:global([data-tone="oxblood"]) .kicker {
+  color: var(--text-on-dark);
+}
+:global([data-tone="onyx"]) .kicker svg,
+:global([data-tone="oxblood"]) .kicker svg {
+  color: var(--accent-on-dark);
+}
+:global([data-tone="onyx"]) .lead,
+:global([data-tone="oxblood"]) .lead {
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 900px) {
+  .withAction {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 32px;
+  }
+}

@@ -1,0 +1,110 @@
+.layout {
+  display: grid;
+  gap: 36px;
+}
+.track {
+  position: relative;
+}
+/* Mobile: the line runs down the left edge, the cards to its right. */
+.track .line {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 5px;
+  width: 0;
+  height: auto;
+  border-top: 0;
+  border-left: var(--curb-line);
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.step {
+  position: relative;
+  display: grid;
+  padding-left: 28px;
+}
+.node {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  box-shadow: 0 0 0 4px var(--surface-dark);
+}
+.card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  color: var(--text-on-light);
+}
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+.text {
+  max-width: 40ch;
+  color: var(--text-on-light-muted);
+}
+.note {
+  max-width: 70ch;
+  font-size: var(--type-small);
+  color: var(--text-on-dark-muted);
+}
+:global([data-tone="ivory"]) .note,
+:global([data-tone="quiet"]) .note {
+  color: var(--text-on-light-muted);
+}
+:global([data-tone="ivory"]) .node,
+:global([data-tone="quiet"]) .node {
+  box-shadow: 0 0 0 4px var(--bg-page);
+}
+
+@media (min-width: 900px) {
+  .track .line {
+    top: 5px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 0;
+    border-left: 0;
+    border-top: var(--curb-line);
+  }
+  .steps {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .step {
+    padding-left: 0;
+    padding-top: 32px;
+  }
+  .node {
+    top: 0;
+    left: 24px;
+  }
+  /* A short drop from the node to its card. */
+  .step::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 29px;
+    height: 21px;
+    border-left: 1px solid var(--color-gold);
+  }
+}

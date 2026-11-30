@@ -1,31 +1,23 @@
-import { STEPS_GROUP, STEPS_PROGRAM } from "./shared";
+import { STEPS_GROUP, STEPS_PROGRAM, photo } from "./shared";
 import type { ServiceContent } from "./types";
 
 /** Group: hub + hotel/event shuttles + shuttle & contract service. */
 export const GROUP_CONTENT: Record<string, ServiceContent> = {
   "/group-transportation-in-washington-dc": {
+    archetype: "business",
+    hero: photo("groups-sprinter-streetscape.webp", "Black Mercedes-Benz Sprinter van parked on a town-center street below a clock tower", { bw: true }),
+    quotePreset: { service_type: "Group Transportation" },
+    review: { author: "Jeremy Smith", excerpt: "Driver was on time and professional, company worked with us for our unique pickup schedule, and the visit to a winery for 20+ people went off without an issue." },
     lead:
-      "Sprinter vans, minibuses and motor coaches for teams, attendees and guests — one plan for every passenger, vehicle and stop.",
-    image: {
-      src: "/images/photos/fleet-capitol-group.webp",
-      alt: "Infinity Limo Car SUVs and Sprinter vans loading a group on a street facing the U.S. Capitol",
-    },
+      "Sprinter vans, minibuses and motorcoaches for teams, attendees and guests, with one plan for every passenger, vehicle and stop.",
     intro: {
-      eyebrow: "Group transportation",
       title: "One plan for every passenger, vehicle and stop",
       body: [
         "Group travel gets complex as headcount, pickup points and destinations grow. Instead of treating each passenger as a separate ride, we coordinate the whole movement: who travels when, in which vehicle, from where.",
         "From a single Sprinter for a family arrival to several coaches for a convention, the plan is built from your itinerary and manifest.",
       ],
-      points: [
-        { title: "Professional chauffeurs", text: "Experienced with group timing, loading and venue access." },
-        { title: "Right-sized fleet", text: "Sprinters, minibuses and motor coaches up to 55 passengers." },
-        { title: "Multi-vehicle planning", text: "Several vehicles running together or in waves." },
-        { title: "DMV & beyond", text: "Regional trips and out-of-town programs." },
-      ],
     },
     children: {
-      eyebrow: "Group services",
       title: "Choose the group format",
       links: [
         { href: "/charter-bus-service-washington-dc", text: "Minibuses and motor coaches for groups, events and corporate programs." },
@@ -34,8 +26,7 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
         { href: "/convention-transportation-washington-dc", text: "Arrival waves, hotel loops and departures for large events." },
       ],
     },
-    useCases: {
-      eyebrow: "Who travels with us",
+    trips: {
       title: "Teams, attendees, guests and organizations",
       items: [
         { title: "Corporate groups", text: "Offsites, team events and employee movements.", href: "/corporate-travel-services-in-washington-dc" },
@@ -46,10 +37,10 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
         { title: "Universities & teams", text: "Campus visits, sports teams and student groups." },
       ],
     },
-    steps: { title: "From headcount to departure", items: STEPS_GROUP },
+    process: { title: "From headcount to departure", items: STEPS_GROUP },
     vehicles: {
       title: "Group vehicles",
-      slugs: ["mercedes-sprinter", "luxury-executive-sprinter-van", "mini-bus", "coach"],
+      slugs: ["mercedes-sprinter", "mini-bus", "coach"],
     },
     related: ["/charter-bus-service-washington-dc", "/meetings-conferences-transportation", "/fleet"],
     faqTitle: "Group Transportation Questions",
@@ -63,28 +54,19 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/hotel-event-shuttle-service": {
+    archetype: "business",
+    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-exterior-0335.webp", "Black Mercedes-Benz Sprinter passenger van, front three-quarter view, in a lot"),
+    quotePreset: { service_type: "Group Transportation" },
     lead:
       "Scheduled shuttle loops between hotels, venues and receptions, with clear departure times and pickup points for every guest.",
-    image: {
-      src: "/images/photos/sprinters-dc-street.webp",
-      alt: "Mercedes-Benz Sprinter vans lined up on a Washington DC street",
-    },
     intro: {
-      eyebrow: "Hotel & event shuttles",
       title: "Repeated movements that guests can rely on",
       body: [
         "Shuttles work when guests know exactly when and where to board. We set the loop, frequency and pickup points with you, size vehicles to the expected ridership and keep the schedule running through the event.",
         "Weddings, conferences, galas and multi-day events all use the same approach.",
       ],
-      points: [
-        { title: "Departure windows", text: "Published times guests can plan around." },
-        { title: "Pickup points", text: "Defined hotel entrances and venue drop zones." },
-        { title: "Ridership-based sizing", text: "Sprinters, minibuses or coaches by the hour." },
-        { title: "Guest communication", text: "Schedules you can share with guests in advance." },
-      ],
     },
-    useCases: {
-      eyebrow: "Where shuttles run",
+    trips: {
       title: "Shuttle programs",
       items: [
         { title: "Wedding hotel blocks", text: "Hotel to ceremony, reception and back.", href: "/wedding-transportation-in-washington-dc" },
@@ -95,10 +77,10 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
         { title: "Multi-day events", text: "Daily schedules adjusted as attendance changes." },
       ],
     },
-    steps: { title: "From guest list to shuttle schedule", items: STEPS_GROUP },
+    process: { title: "From guest list to shuttle schedule", items: STEPS_GROUP },
     vehicles: {
       title: "Shuttle vehicles",
-      slugs: ["mercedes-sprinter", "luxury-executive-sprinter-van", "mini-bus", "coach"],
+      slugs: ["mercedes-sprinter", "mini-bus", "coach"],
     },
     related: ["/shuttle-service-and-contract-services-in-washington-dc", "/wedding-transportation-in-washington-dc", "/convention-transportation-washington-dc"],
     faqTitle: "Shuttle Questions",
@@ -111,24 +93,19 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
   },
 
   "/shuttle-service-and-contract-services-in-washington-dc": {
+    archetype: "business",
+    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-exterior-0527.webp", "Black Mercedes-Benz Sprinter van, front three-quarter view, in a vehicle lot"),
+    quotePreset: { service_type: "Group Transportation" },
     lead:
       "Ongoing shuttle and contract transportation for companies, hotels, campuses and organizations that need reliable service on a recurring schedule.",
     intro: {
-      eyebrow: "Shuttle & contract service",
       title: "Recurring transportation, not one-time rides",
       body: [
-        "Contract service is an ongoing arrangement built around your routes, frequency and vehicle needs, with dedicated support instead of booking trip by trip.",
+        "Contract service is an ongoing arrangement set by your routes, frequency and vehicle needs, with dedicated support instead of booking trip by trip.",
         "It suits employee shuttles, hotel guest transfers, campus routes and recurring airport runs for staff and clients.",
       ],
-      points: [
-        { title: "Flexible scheduling", text: "Routes and times set around your operation." },
-        { title: "Dedicated support", text: "One team that knows your program." },
-        { title: "Consistent chauffeurs", text: "Punctuality that matters every trip, not just once." },
-        { title: "Scalable vehicles", text: "Sprinters to motor coaches as needs change." },
-      ],
     },
-    useCases: {
-      eyebrow: "Who uses contract service",
+    trips: {
       title: "Programs we run",
       items: [
         { title: "Corporate offices", text: "Employee shuttles between hubs and offices.", href: "/employee-transportation-services" },
@@ -138,17 +115,17 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
         { title: "Event organizers", text: "Repeated shuttles across a season of events.", href: "/hotel-event-shuttle-service" },
       ],
     },
-    steps: { title: "Setting up a contract", items: STEPS_PROGRAM },
+    process: { title: "Setting up a contract", items: STEPS_PROGRAM },
     vehicles: {
       title: "Contract shuttle vehicles",
-      slugs: ["mercedes-sprinter", "luxury-executive-sprinter-van", "mini-bus", "coach"],
+      slugs: ["mercedes-sprinter", "mini-bus", "coach"],
     },
     related: ["/employee-transportation-services", "/hotel-event-shuttle-service", "/corporate-transportation-accounts"],
     faqTitle: "Shuttle & Contract Questions",
     faq: [
       { question: "How is contract service different from a one-time ride?", answer: "It is an ongoing arrangement with set routes, schedules and dedicated support, rather than individual bookings." },
       { question: "Who typically uses shuttle and contract service?", answer: "Businesses, corporate offices, hotels, institutions and event organizers that need recurring transportation." },
-      { question: "Can the service be customized to our schedule?", answer: "Yes. Routes, timing and vehicles are designed around your operation." },
+      { question: "Can the service be customized to our schedule?", answer: "Yes. Routes, timing and vehicles are set with you, to fit your operation." },
       { question: "How far in advance should we set it up?", answer: "As soon as you know your needs, so scheduling, vehicles and support are in place before routes start." },
       { question: "What affects the cost?", answer: "Vehicle type, route length and frequency, and the overall scope of the arrangement." },
     ],

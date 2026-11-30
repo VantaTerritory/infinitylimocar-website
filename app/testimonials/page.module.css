@@ -1,23 +1,29 @@
 .summary {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-self: start;
   gap: 4px 12px;
-  margin-top: 10px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-on-dark);
+  margin-top: 12px;
+  padding: 14px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--glass-onyx);
   font-size: var(--type-small);
   color: var(--text-on-dark-muted);
 }
 .rating {
   font-family: var(--font-display);
   font-size: var(--type-h2);
-  font-weight: 500;
+  font-weight: var(--weight-compact);
   line-height: 1;
-  letter-spacing: var(--tracking-heading);
+  letter-spacing: var(--tracking-compact);
   color: var(--text-on-dark);
 }
 .stars {
   letter-spacing: 0.1em;
   color: var(--accent-on-dark);
+}
+.heroImg {
+  object-position: 50% 70%;
 }

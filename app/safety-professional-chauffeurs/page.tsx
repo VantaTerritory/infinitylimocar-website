@@ -1,79 +1,92 @@
-import CardGrid from "@/components/sections/company/CardGrid";
+import BlockHead from "@/components/sections/company/BlockHead";
 import Checklist from "@/components/sections/company/Checklist";
+import InfoCards from "@/components/sections/company/InfoCards";
 import StoryPanel from "@/components/sections/company/StoryPanel";
-import layout from "@/components/sections/company/layout.module.css";
-import Button from "@/components/ui/Button";
-import Panel from "@/components/ui/Panel";
-import SectionHead from "@/components/ui/SectionHead";
+import blocks from "@/components/sections/company/blocks.module.css";
 import PageHero from "@/components/sections/shared/PageHero";
+import Button from "@/components/ui/Button";
+import LineIcon from "@/components/ui/LineIcon";
+import Section from "@/components/ui/Section";
 import { SAFETY } from "@/lib/content/company";
 import { getPage, pageMetadata } from "@/lib/seo/pages";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./page.module.css";
 
 const PATH = "/safety-professional-chauffeurs";
+const S = "/images/photos/session/";
 
 export const metadata = pageMetadata(PATH);
 
+/** Home v3 language: chauffeurs (real session photos), operations on onyx, planning on ivory. */
 export default function Page() {
   const page = getPage(PATH);
-  const { usdot, wmatc } = siteConfig.credentials;
   return (
-    <main className={`frame ${layout.stack}`}>
+    <main>
       <PageHero
+        layout="band"
         eyebrow="Safety · Chauffeurs · Operations"
         title={page.h1}
         lead={SAFETY.lead}
-        image="/images/photos/suburban-library-of-congress.webp"
-        imageAlt="Infinity Limo Car Chevrolet Suburban outside the Library of Congress"
+        image={`${S}corporate-chauffeurs-escalades.webp`}
+        imageAlt="Infinity chauffeurs in dark suits standing by their black Cadillac Escalades"
+        imageClassName="bw"
       />
       <StoryPanel
         id="chauffeurs-title"
-        eyebrow="Chauffeur standards"
-        title="Screened, trained and accountable"
+        icon="users"
+        kicker="Chauffeurs"
+        title="Licensed, trained and with us for years"
         paragraphs={[SAFETY.chauffeurIntro]}
-        image="/images/photos/chauffeurs-escalade-lineup.webp"
-        imageAlt="Infinity Limo Car chauffeurs in suits beside the Cadillac Escalade fleet"
+        image={`${S}infinity-limo-washington-dc-professional-chauffeur-service-0724.webp`}
+        imageAlt="Two Infinity chauffeurs in dark suits beside black Cadillac Escalades"
+        caption="Infinity chauffeurs · Cadillac Escalade"
         reverse
       >
         <Checklist items={SAFETY.chauffeurChecks} />
       </StoryPanel>
-      <CardGrid
-        id="operations-title"
-        tone="onyx"
-        eyebrow="Fleet & operations"
-        title="Behind every trip"
-        items={SAFETY.operations}
-        columns={4}
-      />
-      <Panel tone="sand" aria-labelledby="changes-title" className={styles.split}>
-        <div className={styles.col}>
-          <SectionHead id="changes-title" eyebrow="Dispatch" title={SAFETY.changes.title} />
-          {SAFETY.changes.paragraphs.map((p) => (
-            <p key={p} className={styles.p}>
-              {p}
+
+      <Section tone="onyx" aria-labelledby="operations-title">
+        <div className={blocks.split}>
+          <BlockHead id="operations-title" icon="shield" kicker="Operations" title="Behind every trip" tone="dark" />
+          <InfoCards items={SAFETY.operations} icons={["car", "file", "users", "route"]} />
+        </div>
+      </Section>
+
+      <Section tone="ivory" aria-labelledby="changes-title">
+        <div className={blocks.stack}>
+          <div className={styles.split}>
+            <div className={styles.col}>
+              <BlockHead id="changes-title" icon="clock" kicker="Dispatch" title={SAFETY.changes.title} />
+              {SAFETY.changes.paragraphs.map((p) => (
+                <p key={p} className={styles.p}>
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className={styles.col}>
+              <BlockHead id="planning-title" level="h3" title={SAFETY.groupChecklist.title} lead={SAFETY.groupChecklist.intro} />
+              <Checklist items={SAFETY.groupChecklist.items} />
+            </div>
+          </div>
+          <div className={styles.credentials} data-reveal="">
+            <span className={styles.credIcon} aria-hidden="true">
+              <LineIcon name="shield" size={22} />
+            </span>
+            <p className={styles.credText}>
+              <span className={styles.credLabel}>Fully licensed and insured</span>
+              {siteConfig.credentials.list.join(" · ")}
             </p>
-          ))}
+            <div className={styles.credActions}>
+              <Button href="/contact" variant="primary" arrow>
+                Request a COI
+              </Button>
+              <Button href="/memberships-affiliations" variant="outline">
+                Credentials &amp; memberships
+              </Button>
+            </div>
+          </div>
         </div>
-        <div className={styles.card}>
-          <h3 className={styles.cardTitle}>{SAFETY.groupChecklist.title}</h3>
-          <p className={styles.p}>{SAFETY.groupChecklist.intro}</p>
-          <Checklist items={SAFETY.groupChecklist.items} />
-        </div>
-      </Panel>
-      <Panel tone="paper" pad="compact" aria-label="Operating credentials" className={styles.credentials}>
-        <p className={styles.credText}>
-          <strong>USDOT {usdot}</strong> · <strong>WMATC {wmatc}</strong> · Fully licensed and insured
-        </p>
-        <div className={styles.credActions}>
-          <Button href="/memberships-affiliations" variant="outline" size="sm">
-            Credentials & memberships →
-          </Button>
-          <Button href="/contact" variant="dark" size="sm">
-            Request a COI
-          </Button>
-        </div>
-      </Panel>
+      </Section>
     </main>
   );
 }

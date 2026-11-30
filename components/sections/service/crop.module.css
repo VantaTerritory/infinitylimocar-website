@@ -1,0 +1,16 @@
+/* object-position keys for session photos (Photo.crop). */
+.top {
+  object-position: 50% 20%;
+}
+.center {
+  object-position: 50% 50%;
+}
+.bottom {
+  object-position: 50% 80%;
+}
+.left {
+  object-position: 25% 60%;
+}
+.right {
+  object-position: 75% 60%;
+}

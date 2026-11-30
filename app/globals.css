@@ -17,7 +17,7 @@
   --color-onyx-700: #3a352f;
   --color-gold: #eace70;
   --color-gold-hover: #f1db92;
-  --color-gold-deep: #8a6d1f; /* gold for text/lines on light surfaces (AA) */
+  --color-gold-deep: #735a16; /* gold for text/lines on light surfaces (AA) */
   --color-oxblood: #501c22;
   --color-oxblood-700: #5e252b;
   --color-stone: #9a9083;
@@ -35,11 +35,19 @@
   --font-display: var(--font-urbanist), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* ─── Radius ─── */
+  /* ─── Radius ───
+     One rounded shape language: every object (control, card, photo, panel)
+     takes a step of this scale. Full-width background bands stay square.
+     pill: buttons, chips, tabs, segmented, badges · round: icon-only buttons,
+     dots · field: inputs, menus, small thumbs, row hovers · card: cards and
+     photos in grids · panel: heroes, quote widget, inset photo bands. */
+  --radius-pill: 999px;
+  --radius-round: 50%;
   --radius-field: 12px;
   --radius-card: 16px;
   --radius-panel: 24px;
-  --radius-pill: 999px;
+  /* sheet: the ivory section that rises over the home hero (notch). */
+  --radius-sheet: 48px;
 
   /* ─── Motion ─── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -51,27 +59,34 @@
      The brandbook is drawn on a 1920 canvas (104/72/52/38/28/24). On the web
      the same ratios sit on a 16px body. ONE size per level: sections never pick
      their own, they use a level. */
-  --type-display: clamp(2rem, 1.2rem + 4vw, 4rem); /* hero only */
-  --type-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3rem); /* inner page hero */
-  --type-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem); /* section title */
+  --type-display: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem); /* home hero only (88 → 40) */
+  --type-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem); /* inner page hero (64 → 36) */
+  --type-h2: clamp(2rem, 1.3rem + 2.4vw, 3.5rem); /* section title (56 → 32) */
+  --type-index: clamp(1.75rem, 1.2rem + 2vw, 3rem); /* typographic index rows */
   --type-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem); /* card / block title */
   --type-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
   --type-body: 1rem;
   --type-small: 0.875rem;
-  --type-caption: 0.8125rem;
+  --type-caption: 0.8125rem; /* photo captions: "Place · Vehicle" */
+  --type-dispatch: 0.9375rem; /* dispatch facts: Manrope 600, tabular */
   --type-eyebrow: 0.75rem;
 
   --tracking-display: -0.03em;
   --tracking-heading: -0.02em;
   --tracking-eyebrow: 0.14em;
+  /* Compact commercial headings (home v3): SemiBold, tighter. */
+  --weight-compact: 600;
+  --tracking-compact: -0.035em;
+  --type-stat: clamp(2.5rem, 1.9rem + 2.2vw, 3.75rem);
 
   /* ─── Semantic colors ─── */
-  --bg-page: var(--color-linen);
+  --bg-page: var(--color-ivory);
   --surface-light: var(--color-paper);
   --surface-muted: var(--color-sand);
   --surface-dark: var(--color-onyx);
   --surface-dark-raised: var(--color-onyx-800);
   --surface-accent: var(--color-oxblood);
+  --surface-quiet: #e2dcd0; /* Stone 18% on ivory: the Quiet archetype */
 
   --text-on-light: var(--color-onyx);
   --text-on-light-muted: var(--color-ink-muted);
@@ -83,19 +98,42 @@
   --border-on-light: var(--color-line);
   --border-on-dark: rgba(243, 238, 228, 0.16);
 
+  /* ─── Cards & glass (home v3) ─── */
+  --surface-card: var(--color-paper); /* card on ivory / quiet / onyx */
+  --border-card: rgba(21, 18, 15, 0.09);
+  --shadow-card: 0 1px 0 rgba(21, 18, 15, 0.04), 0 18px 36px -28px rgba(21, 18, 15, 0.35);
+  --glass-onyx: rgba(21, 18, 15, 0.6); /* nav capsule, hero chips */
+  --glass-border: rgba(243, 238, 228, 0.14);
+  --scrim-onyx-strong: rgba(21, 18, 15, 0.88);
+  --scrim-onyx-soft: rgba(21, 18, 15, 0.45);
+  --hover-on-light: rgba(21, 18, 15, 0.06);
+  --hover-on-dark: rgba(243, 238, 228, 0.1);
+
+  /* ─── Curb line ───
+     The one gold mark per screen: the floor every car stands on, the meeting
+     point. Always horizontal, column or full width. Color follows the surface
+     (gold on dark, gold deep on light) through currentColor. */
+  --curb-line: 1px solid currentColor;
+
   /* ─── Layout ───
-     The site is a framed stack of rounded panels on a linen page (wireframe):
-     a small gutter around every panel and the same gap between them. */
-  --container-width: 1280px;
-  --frame-gutter: clamp(10px, 2vw, 25px);
-  --frame-gap: clamp(10px, 1.2vw, 14px);
-  --panel-pad: clamp(20px, 2.6vw, 32px);
-  --panel-pad-y: clamp(28px, 3.6vw, 40px);
+     v2 (feedback 27-nov): full-width bands that change background.
+     --section-pad-y / --gutter drive every <Section>. Photo bands (home hero,
+     closing, page heroes) sit inset by --frame-inset with --radius-panel. */
+  --container-width: 1360px;
+  --section-pad-y: clamp(56px, 6vw, 112px); /* spec 64–144; tightened to meet the §9 home height budget */
+  --gutter: clamp(16px, 4vw, 56px);
+  --nav-h: 64px;
+  --frame-inset: clamp(8px, 1vw, 14px);
+  /* How far the home's ivory sheet rises over the hero (notch transition). */
+  --sheet-overlap: clamp(32px, 4vw, 64px);
 
   /* ─── Durations ─── */
   --duration-fast: 180ms;
   --duration-base: 280ms;
   --duration-slow: 480ms;
+  /* Scroll entrances (reveal, curb line, fleet arrival) and counters; motion.ts reads these. */
+  --duration-reveal: 700ms;
+  --duration-count: 1200ms;
 
   /* ─── Vehicle stage ───
      Background for the fleet cutouts (transparent PNG/WebP of black
@@ -170,7 +208,11 @@ button {
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-  border-radius: 6px;
+}
+/* Zero specificity: an element with its own radius (pill, round, field)
+   keeps it and the ring follows; bare links and rows get a soft field ring. */
+:where(:focus-visible) {
+  border-radius: var(--radius-field);
 }
 
 ::selection {
@@ -180,12 +222,23 @@ button {
 
 /* ─── Global utilities ─── */
 
-/* The frame: centred column that holds the panels. */
-.frame {
+/* v2 content column: 1360 max, fluid gutter. Bands themselves are full width. */
+.container {
   width: 100%;
-  max-width: var(--container-width);
+  max-width: calc(var(--container-width) + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: var(--frame-gutter);
+  padding-inline: var(--gutter);
+}
+
+/* Interim black & white for color session photos until the files are
+   converted (retouch of a real photo, spec §2.4). Remove once replaced. */
+.bw {
+  filter: grayscale(1) contrast(1.06);
+}
+
+/* Numbers that line up (dispatch rows, ratings, counters). */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .srOnly {
@@ -203,6 +256,18 @@ button {
 /* Bold half of a two-weight headline ("Luxury Car Service & <b>Chauffeur Service</b>"). */
 .strong {
   font-weight: 700;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --nav-h: 76px;
+  }
+}
+
+/* Inner pages whose dark hero runs under the transparent nav: heroes add
+   this to their top padding (the home hero handles --nav-h itself). */
+:root:has([data-nav-overlay]) {
+  --nav-offset: var(--nav-h);
 }
 
 @media (prefers-reduced-motion: reduce) {

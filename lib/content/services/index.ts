@@ -15,6 +15,8 @@ const ALL: Record<string, ServiceContent> = {
   ...AREAS_CONTENT,
 };
 
+export const hasServiceContent = (path: string) => path in ALL;
+
 export function getServiceContent(path: string): ServiceContent {
   const content = ALL[path];
   if (!content) throw new Error(`No service content for ${path} (lib/content/services)`);

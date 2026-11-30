@@ -1,6 +1,7 @@
 /* Header and footer menus. Labels and URLs come from the page registry so a
    renamed page updates everywhere. */
 
+import { FLEET } from "@/lib/data/fleet";
 import { getPage } from "@/lib/seo/pages";
 
 export interface NavLink {
@@ -29,7 +30,7 @@ const link = (path: string): NavLink => {
  * Header menu = the mega menu of the client's redesign
  * (infinitylimocarnewwebsite.kinsta.cloud), same items, groups and URLs.
  * Many destinations are not built yet (city/airport/worldwide/fleet detail
- * pages): they 404 until their templates exist — see docs/sitemap.md.
+ * pages): they 404 until their templates exist (see docs/sitemap.md).
  */
 export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/", columns: [] },
@@ -47,6 +48,8 @@ export const MAIN_NAV: NavItem[] = [
           { label: "Weddings", href: "/wedding-transportation-in-washington-dc" },
           { label: "Prom", href: "/prom-services-in-washington-dc" },
           { label: "Wine Tours", href: "/wine-tour-services-in-washington-dc" },
+          { label: "Events & Sports", href: "/event-transportation-washington-dc" },
+          { label: "Funeral & Memorial", href: "/arlington-cemetery-professional-funeral-transportation-in-washington-dc" },
         ],
       },
       {
@@ -204,16 +207,7 @@ export const MAIN_NAV: NavItem[] = [
       {
         title: { label: "Fleet Overview", href: "/fleet" },
         links: [
-          { label: "Executive Sedan", href: "/fleet#sedan" },
-          { label: "Mercedes-Benz S-Class", href: "/fleet#mercedes-benz-s-class" },
-          { label: "SUV & Luxury SUV", href: "/fleet#suv-and-luxury-suv" },
-          { label: "Cadillac Escalade IQL", href: "/fleet#cadillac-escalade-iql" },
-          { label: "Mercedes Sprinter", href: "/fleet#mercedes-sprinter" },
-          { label: "Luxury Sprinter", href: "/fleet#luxury-executive-sprinter-van" },
-          { label: "Limo Sprinter", href: "/fleet#limo-sprinter" },
-          { label: "Stretch Limousine", href: "/fleet#stretch-limo" },
-          { label: "Minibus", href: "/fleet#mini-bus" },
-          { label: "Motor Coach", href: "/fleet#coach" },
+          ...FLEET.map((v) => ({ label: v.name, href: `/fleet#${v.slug}` })),
         ],
       },
     ],

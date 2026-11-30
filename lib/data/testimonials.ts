@@ -1,9 +1,10 @@
+import { siteConfig } from "@/lib/site-config";
 import ALL_REVIEWS from "./reviews.json";
 
 /**
- * Google reviews (5★) pulled from the live site's Endorsal widgets — 101
+ * Google reviews (5★) pulled from the live site's Endorsal widgets: 101
  * after removing one that was about another company. Full list in
- * reviews.json (testimonials page); FEATURED is the home selection.
+ * reviews.json (testimonials page, ReviewQuote lookups).
  * Avatars are not stored (third-party CDN).
  */
 export interface Review {
@@ -11,23 +12,25 @@ export interface Review {
   text: string;
 }
 
-export const REVIEWS: Review[] = ALL_REVIEWS;
-
-export const REVIEW_SUMMARY = { rating: "5.0", count: "325+", source: "Google" };
-
-// Home slider: short/medium reviews only (≤ ~380 chars). The slider height
-// is set by the longest one, so a long review inflates the whole section.
-const FEATURED_AUTHORS = [
-  "Marie Arana",
-  "Jessica Teel",
-  "Larry Furrer",
-  "Dee Tatum",
-  "Amber Littleton",
-  "Marvin Boguslawski",
-  "Symone Koduah",
-  "Ferne Rothstein",
+/**
+ * Chauffeur (and owner) first names named inside the reviews. The client has
+ * not approved publishing them (feedback 27-nov, p. 3), so they render as
+ * "[our chauffeur]". Remove a name from this list once the client OKs it.
+ */
+const CHAUFFEUR_NAMES = [
+  "Luis", "Tony", "Irfan", "Ifran", "Juan", "Jesus", "Ron", "Ben", "Kevin", "Mauricio", "Hamid",
+  "Atif", "Ahmed", "Sean", "Abdul", "Milosh", "Glenston", "Adrian", "Max", "Xavier", "Dan",
+  "Daniel", "Ari", "Ozuna",
 ];
+const NAME_RE = new RegExp(`\\b(?:${CHAUFFEUR_NAMES.join("|")})(?:\\s+Ozuna)?\\b`, "g");
 
-export const FEATURED_REVIEWS: Review[] = FEATURED_AUTHORS.map((name) =>
-  REVIEWS.find((r) => r.author === name)
-).filter((r): r is Review => Boolean(r));
+const scrub = (text: string) => text.replace(NAME_RE, "[our chauffeur]");
+
+export const REVIEWS: Review[] = ALL_REVIEWS.map((r) => ({ ...r, text: scrub(r.text) }));
+
+/** Always the Google figure from site-config (one number across the site). */
+export const REVIEW_SUMMARY = {
+  rating: siteConfig.reviews.googleRating,
+  count: String(siteConfig.reviews.googleCount),
+  source: "Google",
+};

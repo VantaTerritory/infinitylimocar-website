@@ -1,0 +1,188 @@
+.layout {
+  display: grid;
+  gap: 24px;
+}
+/* Mobile: the photo + reviews block keeps its old place after the text. */
+.left {
+  display: contents;
+}
+.reviews {
+  order: 1;
+}
+.members {
+  order: 2;
+}
+.img {
+  object-fit: cover;
+}
+
+/* Photo crossing the oxblood → ivory cut. */
+.cross {
+  position: relative;
+  z-index: 1;
+  /* Bleeds past the gutter but stops at the frame inset: a rounded card, not a band. */
+  margin: calc(-1 * var(--section-pad-y) - 64px) calc(var(--frame-inset) - var(--gutter)) 0;
+}
+.crossFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-onyx-800);
+}
+
+.photo {
+  display: none;
+  margin: 0;
+}
+.photoFrame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-onyx-800);
+}
+
+.text {
+  display: grid;
+  gap: 20px;
+}
+.text {
+  justify-items: start;
+}
+.title {
+  max-width: 18ch;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+.facts {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  font-size: var(--type-dispatch);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.factIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.cta {
+  margin-top: 4px;
+}
+
+.reviews {
+  display: grid;
+  gap: 16px;
+}
+.reviewRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  gap: 20px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.reviewRail::-webkit-scrollbar {
+  display: none;
+}
+.reviewRail li {
+  scroll-snap-align: start;
+  padding: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+}
+.allReviews,
+.membersLink {
+  justify-self: start;
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+.allReviews:hover,
+.membersLink:hover {
+  text-decoration-color: currentColor;
+}
+.members {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-on-light);
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
+  }
+  .cross {
+    grid-column: 8 / -1;
+    margin: calc(-1 * var(--section-pad-y) - 120px) 0 0;
+  }
+  .cross {
+    grid-row: 1;
+  }
+  .left {
+    display: grid;
+    gap: 40px;
+    grid-column: 1 / span 6;
+    grid-row: 1 / span 3;
+    align-content: start;
+  }
+  .photo {
+    display: grid;
+    gap: 10px;
+  }
+  .reviews {
+    order: 0;
+  }
+  .text {
+    grid-column: 8 / -1;
+    grid-row: 2;
+  }
+
+  .reviewRail {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    gap: 32px;
+  }
+  .members {
+    grid-column: 8 / -1;
+    grid-row: 3;
+    align-self: end;
+  }
+}

@@ -1,10 +1,19 @@
 /**
- * Fleet — single source for the home cards, the fleet page and the quote form.
- * Names, models and capacities from the client's redesign (/fleet/, kinsta),
- * which is the most complete table. The live site disagrees on several
- * capacities: confirm with the client before launch (docs/sitemap.md).
- * Images: studio renders from the redesign, background removed (transparent
- * cutouts) so the black vehicles read on light surfaces.
+ * Fleet: single source for the home carousel, the fleet page, the nav and the
+ * quote form. Source: the client's Strategic Intake (Part A, question 3.1).
+ *
+ * Own fleet (14 vehicles): 2 sedans (2026), 1 Mercedes-Benz S-Class, 4 SUVs,
+ * 4 luxury SUVs, 1 Cadillac Escalade IQL, 2 Mercedes Sprinters. SUVs are
+ * 2024 to 2026 models. Through partner operators: Mercedes-Maybach, stretch
+ * limousines, minibuses (22 to 38 passengers) and motorcoaches.
+ * The published fleet total is pending AD/client confirmation, so unit counts
+ * stay out of visible copy.
+ *
+ * Images (interim, spec v2 §5.1): one real session photo per category from
+ * public/images/photos/session/, shown B/W at a uniform 3:2 crop (crop per
+ * slug in components/sections/fleet/fleetPhotos.ts) until the matched
+ * left-profile set arrives. A vehicle never borrows another vehicle's photo:
+ * `photo-pending.png` marks a vehicle with no real photo (typographic card).
  */
 export interface Vehicle {
   slug: string;
@@ -16,17 +25,19 @@ export interface Vehicle {
   image: string;
   /** Matching `vehicle_category` value of the quote form (lib/data/quote.ts). */
   quoteCategory: string;
+  /** Operated through a partner operator, not part of Infinity's own fleet. */
+  partner?: boolean;
 }
 
 export const FLEET: Vehicle[] = [
   {
     slug: "sedan",
     name: "Executive Sedan",
-    models: "Volvo S90 or similar",
+    models: "2026 executive sedan",
     passengers: "2–3",
     bags: "2",
-    text: "Professional chauffeured sedan for airport, business and private itineraries.",
-    image: "/images/fleet/volvo-s90-sedan-cutout.webp",
+    text: "Airport runs and business appointments for one or two travelers.",
+    image: "/images/photos/session/infinity-limo-washington-dc-mercedes-s-class-car-service-0129.webp",
     quoteCategory: "Sedan",
   },
   {
@@ -35,18 +46,18 @@ export const FLEET: Vehicle[] = [
     models: "Mercedes-Benz S-Class",
     passengers: "2–3",
     bags: "2",
-    text: "For occasions where the vehicle experience is part of the brief.",
-    image: "/images/fleet/mercedes-s-class-cutout.webp",
+    text: "For executives and guests when the car itself is part of the welcome.",
+    image: "/images/photos/session/infinity-limo-washington-dc-mercedes-s-class-car-service-0005.webp",
     quoteCategory: "Mercedes S-Class",
   },
   {
     slug: "suv-and-luxury-suv",
     name: "SUV & Luxury SUV",
-    models: "Suburban, Expedition MAX, Yukon XL, Escalade ESV, Navigator L",
+    models: "2024 to 2026 Chevrolet Suburban, Ford Expedition, Cadillac Escalade, Lincoln Navigator",
     passengers: "2–6",
     bags: "5",
-    text: "Room for airport luggage, families and executive parties.",
-    image: "/images/fleet/cadillac-escalade-iq-cutout.webp",
+    text: "The usual choice for airport pickups with luggage and small executive parties.",
+    image: "/images/photos/session/infinity-limo-washington-dc-luxury-suv-car-service-dc-landmark-0022.webp",
     quoteCategory: "SUV",
   },
   {
@@ -55,8 +66,8 @@ export const FLEET: Vehicle[] = [
     models: "2026 Cadillac Escalade IQL (electric)",
     passengers: "2–6",
     bags: "5",
-    text: "The all-electric, extended-length Escalade — quiet and spacious.",
-    image: "/images/fleet/cadillac-escalade-iql-cutout.webp",
+    text: "The extended, all-electric Escalade: quiet cabin, full SUV space.",
+    image: "/images/photos/session/infinity-limo-washington-dc-luxury-suv-car-service-curbside-0374.webp",
     quoteCategory: "Luxury SUV",
   },
   {
@@ -65,89 +76,57 @@ export const FLEET: Vehicle[] = [
     models: "Mercedes-Benz Sprinter passenger van",
     passengers: "2–14",
     bags: "12",
-    text: "Smaller groups and coordinated arrivals, with room for luggage.",
-    image: "/images/fleet/mercedes-sprinter-van-cutout.webp",
+    text: "Teams, families and wedding parties that need to arrive together, bags included.",
+    image: "/images/photos/session/infinity-limo-washington-dc-sprinter-van-transportation-exterior-0527.webp",
     quoteCategory: "Sprinter Van",
   },
   {
-    slug: "luxury-executive-sprinter-van",
-    name: "Luxury Sprinter",
-    models: "Executive-configured Mercedes-Benz Sprinter",
-    passengers: "2–14",
-    bags: "12",
-    text: "Executive seating for teams, roadshows and VIP groups.",
-    image: "/images/fleet/mercedes-sprinter-limo-cutout.webp",
-    quoteCategory: "Luxury Sprinter",
-  },
-  {
-    slug: "limo-sprinter",
-    name: "Limo Sprinter",
-    models: "Mercedes-Benz Sprinter limo",
-    passengers: "2–10",
-    bags: "1",
-    text: "Limousine-style lounge seating for celebrations and nights out.",
-    image: "/images/fleet/mercedes-sprinter-limo-cutout.webp",
-    quoteCategory: "Sprinter Limo",
+    slug: "mercedes-maybach",
+    name: "Mercedes-Maybach",
+    models: "Mercedes-Maybach S-Class, through a partner operator",
+    passengers: "2–3",
+    bags: "2",
+    text: "Arranged on request for VIP arrivals and milestone occasions.",
+    image: "/images/fleet/photo-pending.png",
+    quoteCategory: "Mercedes-Maybach",
+    partner: true,
   },
   {
     slug: "stretch-limo",
     name: "Stretch Limousine",
-    models: "Lincoln MKT Stretch, Cadillac Escalade Stretch, Escalade Jet Door",
+    models: "Stretch limousines through partner operators",
     passengers: "2–14",
     bags: "1",
-    text: "Classic stretch limousines for weddings, prom and special occasions.",
-    image: "/images/fleet/stretch-limo-lincoln-cutout.webp",
+    text: "Weddings, prom and celebrations.",
+    image: "/images/photos/session/stretch-limo-mkt-exterior-infinity-limo-car.webp",
     quoteCategory: "Stretch Limo",
+    partner: true,
   },
   {
     slug: "mini-bus",
     name: "Minibus",
-    models: "24–38 passenger configurations",
-    passengers: "24–38",
+    models: "22 to 38 passenger minibuses through partner operators",
+    passengers: "22–38",
     bags: "30",
-    text: "Larger parties, shuttles and event programs.",
-    image: "/images/fleet/minibus-ford-shuttle-cutout.webp",
+    text: "Mid-size groups, hotel shuttles and event programs.",
+    image: "/images/photos/session/minibus.webp",
     quoteCategory: "Minibus",
+    partner: true,
   },
   {
     slug: "coach",
-    name: "Motor Coach",
-    models: "Full-size motor coach",
+    name: "Motorcoach",
+    models: "Full-size motorcoaches through partner operators",
     passengers: "Up to 55",
     bags: "55",
-    text: "Conventions, charters and multi-vehicle programs.",
-    image: "/images/fleet/motorcoach-white-cutout.webp",
+    text: "Conventions, charters and large group moves.",
+    image: "/images/photos/session/motorcoach.webp",
     quoteCategory: "Motorcoach",
+    partner: true,
   },
 ];
 
-/**
- * Home carousel: the six featured vehicles of the live site's "Our Fleet"
- * section, with its capacities and features. The live server lost the
- * files; the `*-live.webp` ones were recovered from the Wayback Machine
- * (same photos, background removed). `placeholder: true` = still a stand-in
- * until the client sends the original.
- */
-export interface FeaturedVehicle {
-  name: string;
-  passengers: string;
-  bags: string;
-  image: string;
-  href: string;
-  placeholder?: boolean;
-}
-
-export const FEATURED_VEHICLES: FeaturedVehicle[] = [
-  { name: "Lincoln Continental", passengers: "2–4", bags: "5", image: "/images/fleet/lincoln-continental-live.webp", href: "/fleet#sedan" },
-  { name: "Cadillac XTS", passengers: "2–4", bags: "5", image: "/images/fleet/cadillac-xts-live.webp", href: "/fleet#sedan" },
-  { name: "Cadillac XT6 2022", passengers: "2–4", bags: "5", image: "/images/fleet/cadillac-escalade-iq-cutout.webp", href: "/fleet#suv-and-luxury-suv", placeholder: true },
-  { name: "Escalade Limo", passengers: "2–14", bags: "5+", image: "/images/fleet/escalade-limo-live.webp", href: "/fleet#stretch-limo" },
-  { name: "Cadillac IQL Electric", passengers: "2–6", bags: "5", image: "/images/fleet/cadillac-escalade-iql-cutout.webp", href: "/fleet#cadillac-escalade-iql", placeholder: true },
-  { name: "Mercedes-Benz S-Class", passengers: "2–4", bags: "5", image: "/images/fleet/mercedes-s-class-live.webp", href: "/fleet#mercedes-benz-s-class" },
-];
-
-/** Shown on every featured card (live site copy). */
-export const FEATURED_FEATURES = ["Smooth & Quiet Ride", "Friendly Chauffeur"] as const;
-
-/** Classes listed on the closing "More vehicles" card of the carousel. */
-export const MORE_VEHICLES = ["Sprinter vans", "Limo Sprinter", "Minibus", "Motor coach"] as const;
+/** Vehicles Infinity owns and operates. */
+export const OWN_FLEET = FLEET.filter((v) => !v.partner);
+/** Vehicles arranged through partner operators. */
+export const PARTNER_FLEET = FLEET.filter((v) => v.partner);

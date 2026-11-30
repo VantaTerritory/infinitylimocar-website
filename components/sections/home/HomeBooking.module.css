@@ -1,0 +1,226 @@
+/* The ivory sheet over the hero (home v3). */
+
+.sheet {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(-1 * var(--sheet-overlap));
+  padding-block: calc(var(--section-pad-y) + 24px) var(--section-pad-y);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--bg-page);
+  color: var(--text-on-light);
+  /* The hero CTA lands with the notch badge in view, under the sticky nav. */
+  scroll-margin-top: calc(var(--nav-h) + 56px);
+}
+
+/* ─── Notch + badge ───
+   The bump is an SVG shape (circle + two concave fillets) filled with the
+   sheet color, sitting on the sheet's top edge; the badge is centred on the
+   bump's circle. Sizes: --notch-w is the bump width, the badge is half of it. */
+.sheet {
+  --notch-w: 200px;
+}
+.notch {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1px);
+  width: var(--notch-w);
+  height: calc(var(--notch-w) * 73 / 240);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.bump {
+  width: 100%;
+  height: 100%;
+  fill: var(--bg-page);
+}
+.badge {
+  position: absolute;
+  left: 50%;
+  /* Circle centre sits 8/240 of the width below the sheet edge (y 80 vs 72). */
+  top: calc(var(--notch-w) * 8 / 240);
+  width: calc(var(--notch-w) * 0.5);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-round);
+  color: var(--text-on-light);
+  transform: translate(-50%, -50%);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: currentColor;
+  animation: spin 22s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.badge:hover .disc {
+  transform: scale(1.08);
+}
+.discArrow {
+  transform: rotate(135deg);
+}
+.badge:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}
+
+/* ─── Booking: collage | card ─── */
+.inner {
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+}
+.booking {
+  display: grid;
+  gap: 16px;
+}
+.card {
+  display: grid;
+  gap: 24px;
+  padding: 20px 16px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.head {
+  display: grid;
+  gap: 10px;
+}
+.title {
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+.lead {
+  max-width: 48ch;
+  color: var(--text-on-light-muted);
+}
+
+.collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 300px;
+  order: 2;
+}
+.photoMain,
+.photoSmall {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-onyx-800);
+}
+.photoMain {
+  border-radius: var(--radius-panel);
+}
+.img {
+  object-fit: cover;
+}
+/* The small photo sits in a cut at the top-right of the main one (over the
+   arches), so the S-Class at the bottom-right stays in view. */
+.photoSmall {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 38%;
+  aspect-ratio: 1;
+  border: 8px solid var(--bg-page);
+  border-right-width: 0;
+  border-top-width: 0;
+  border-radius: 0 var(--radius-panel) 0 var(--radius-card);
+  background-clip: padding-box;
+}
+.contact {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(58% - 20px);
+  padding: 12px 18px 12px 12px;
+  border-radius: var(--radius-card);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.contact:hover {
+  background: var(--color-gold-hover);
+}
+.contactIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.contactText {
+  display: grid;
+  min-width: 0;
+}
+.contactLabel {
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+.contactPhone {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+@media (min-width: 900px) {
+  .sheet {
+    --notch-w: 240px;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+  .booking {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(16px, 2vw, 28px);
+    align-items: stretch;
+  }
+  .collage {
+    order: 0;
+    min-height: 560px;
+  }
+  .card {
+    padding: clamp(28px, 3vw, 44px);
+    align-content: start;
+  }
+  .contact {
+    left: 16px;
+    bottom: 16px;
+    padding-right: 22px;
+  }
+}

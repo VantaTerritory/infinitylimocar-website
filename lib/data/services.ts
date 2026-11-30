@@ -3,7 +3,7 @@
 export const SERVICE_CARDS = [
   {
     title: "Airport Car Service",
-    text: "Between DCA, IAD or BWI and homes, hotels, offices or venues, planned around your flight and luggage.",
+    text: "Between DCA, IAD or BWI and homes, hotels, offices or venues, with flight tracking and a name sign on request.",
     short: "DCA, IAD or BWI",
     href: "/airport-pick-and-drop-in-washington-dc",
     featured: true,

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Panel from "@/components/ui/Panel";
+import Section from "@/components/ui/Section";
 import type { LegalDoc } from "@/lib/content/legal";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./LegalDocument.module.css";
@@ -9,7 +9,7 @@ import styles from "./LegalDocument.module.css";
 export default function LegalDocument({ doc, related }: { doc: LegalDoc; related: { href: string; label: string } }) {
   const { email, phone, address, legalName } = siteConfig;
   return (
-    <Panel tone="paper" className={styles.panel} aria-label="Document">
+    <Section tone="quiet" innerClassName={styles.panel} aria-label="Document">
       <nav className={styles.toc} aria-label="On this page">
         <p className={styles.tocTitle}>On this page</p>
         <ol>
@@ -65,6 +65,6 @@ export default function LegalDocument({ doc, related }: { doc: LegalDoc; related
           </li>
         </ol>
       </div>
-    </Panel>
+    </Section>
   );
 }

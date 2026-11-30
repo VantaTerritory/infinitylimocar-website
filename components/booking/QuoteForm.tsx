@@ -42,6 +42,7 @@ import {
   type FieldBinding,
 } from "./QuoteFields";
 import QuoteReview from "./QuoteReview";
+import { COMMON_TRIPS } from "./commonTrips";
 import { submitQuote } from "./submitQuote";
 import styles from "./QuoteForm.module.css";
 
@@ -55,13 +56,36 @@ type Status = "idle" | "submitting" | "error";
  * Fluent form #34. Values for hidden fields stay in state (so toggling a
  * condition back restores them) but are never validated or submitted.
  */
-export default function QuoteForm({ initialValues }: { initialValues?: QuoteValues }) {
+export default function QuoteForm({
+  initialValues,
+  showTrips = false,
+}: {
+  initialValues?: QuoteValues;
+  /** "Common trips" chips above step 1 (the /get-a-quote page). */
+  showTrips?: boolean;
+}) {
   const router = useRouter();
   const uid = useId();
   const [values, setValues] = useState<QuoteValues>(() => initialValues ?? emptyQuote());
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [trip, setTrip] = useState<number | null>(null);
+
+  /** A chip sets its service (and airport). Typed addresses are kept. */
+  const applyTrip = (i: number) => {
+    const { preset } = COMMON_TRIPS[i];
+    setTrip(i);
+    setErrors({});
+    setValues((prev) => {
+      const next = { ...prev };
+      for (const [key, value] of Object.entries(preset) as [QuoteField, string][]) {
+        if ((key === "pickup" || key === "dropoff") && prev[key].trim()) continue;
+        next[key] = value;
+      }
+      return next;
+    });
+  };
   const stepHeadRef = useRef<HTMLDivElement>(null);
   const stepChanged = useRef(false);
 
@@ -174,7 +198,7 @@ export default function QuoteForm({ initialValues }: { initialValues?: QuoteValu
         <p id={`${uid}-count`} className={styles.stepCount}>
           Step {step + 1} of {QUOTE_STEPS.length} · {current.title}
         </p>
-        <Heading level="h3" as="h2" id={`${uid}-title`}>
+        <Heading level="h3" as="h2" id={`${uid}-title`} className={styles.stepTitle}>
           {current.heading}
         </Heading>
         {"lead" in current ? <p className={styles.lead}>{current.lead}</p> : null}
@@ -204,6 +228,27 @@ export default function QuoteForm({ initialValues }: { initialValues?: QuoteValu
           </div>
         ) : null}
       </div>
+
+      {step === 0 && showTrips ? (
+        <div className={styles.trips} role="group" aria-labelledby={`${uid}-trips`}>
+          <p id={`${uid}-trips`} className={styles.tripsTitle}>
+            Common trips
+          </p>
+          <div className={styles.tripsList}>
+            {COMMON_TRIPS.map((t, i) => (
+              <button
+                key={t.label}
+                type="button"
+                className={cn(styles.trip, trip === i && styles.tripActive)}
+                aria-pressed={trip === i}
+                onClick={() => applyTrip(i)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {step === 0 ? (
         <div className={styles.grid}>
@@ -306,7 +351,7 @@ export default function QuoteForm({ initialValues }: { initialValues?: QuoteValu
         ) : null}
         <Button
           type="submit"
-          variant={step === LAST ? "primary" : "dark"}
+          variant="primary"
           size="lg"
           className={styles.next}
           disabled={status === "submitting"}

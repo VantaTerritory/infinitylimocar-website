@@ -1,3 +1,14 @@
+.layout {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+/* The table sits on one light card. */
+.card {
+  padding: 8px 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+}
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -11,23 +22,52 @@
 }
 .table thead th {
   padding-block: 10px;
-  font-size: var(--type-eyebrow);
+  font-size: var(--type-caption);
   font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
   color: var(--text-on-light-muted);
-  border-bottom: 1px solid var(--text-on-light);
+  border-bottom: 1px solid var(--border-card);
 }
 .table tbody tr {
-  border-bottom: 1px solid var(--border-on-light);
+  border-bottom: 1px solid var(--border-card);
 }
-.table tbody tr:hover {
-  background: var(--surface-muted);
+/* Desktop: the row stays a square divider line; the hover fill is a rounded
+   strip (end cells take --radius-field). Cells carry the fill and the line,
+   since a collapsed table row cannot be rounded. */
+@media (min-width: 640px) {
+  .table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .table tbody tr > * {
+    position: relative;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .table tbody tr > *::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-bottom: 1px solid var(--border-card);
+    pointer-events: none;
+  }
+  .table tbody tr > :first-child {
+    border-radius: var(--radius-field) 0 0 var(--radius-field);
+  }
+  .table tbody tr > :last-child {
+    border-radius: 0 var(--radius-field) var(--radius-field) 0;
+  }
+  .table tbody tr:last-child > *::after {
+    border-bottom: 0;
+  }
+  .table tbody tr:hover > * {
+    background: var(--hover-on-light);
+  }
 }
 .vehicle {
   font-family: var(--font-display);
   font-size: var(--type-body);
-  font-weight: 600;
+  font-weight: var(--weight-compact);
 }
 .vehicle a {
   text-decoration: underline;
@@ -46,11 +86,6 @@
   white-space: normal;
   color: var(--text-on-light-muted);
 }
-.note {
-  margin-top: 14px;
-  font-size: var(--type-caption);
-  color: var(--text-on-light-muted);
-}
 
 @media (max-width: 639px) {
   .table thead {
@@ -59,6 +94,9 @@
     height: 1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
+  }
+  .table tbody tr:last-child {
+    border-bottom: 0;
   }
   .table tbody tr {
     display: grid;

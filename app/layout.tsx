@@ -8,11 +8,11 @@ import { organizationJsonLd } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-// Brandbook: Urbanist (display — Regular/Medium/Bold) + Manrope (text — Regular/Medium/SemiBold).
+// Brandbook: Urbanist (display — Regular/Medium/Bold; SemiBold for the compact home headings) + Manrope (text — Regular/Medium/SemiBold).
 const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 

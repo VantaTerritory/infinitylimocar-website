@@ -10,9 +10,39 @@
 /**
  * Legacy URLs of the live WordPress site that this build does not reproduce.
  * Slugs that still exist here need no redirect (they were kept on purpose).
- * Pending: the 22 city pages and the blog posts, once those templates exist.
+ * City pages: interim permanent redirects to the state hub until Tupac's
+ * redirect map arrives (or the city template is built and the slugs return).
+ * Pending: the blog posts.
  */
+const VIRGINIA_CITIES = ["arlington", "alexandria", "mclean", "reston", "fairfax", "centreville", "ashburn", "quantico", "triangle"];
+const MARYLAND_CITIES = [
+  "bethesda",
+  "hyattsville",
+  "crofton",
+  "kensington",
+  "annapolis",
+  "rockville",
+  "bowie",
+  "gaithersburg",
+  "laurel",
+  "silver-spring",
+  "clinton",
+  "north-potomac",
+];
+
+const CITY_REDIRECTS = [
+  ...VIRGINIA_CITIES.map((city) => ({
+    source: `/limo-and-black-car-service-in-${city}-virginia`,
+    destination: "/areas/limousine-and-car-service-in-virginia/",
+  })),
+  ...MARYLAND_CITIES.map((city) => ({
+    source: `/limo-and-black-car-service-in-${city}-maryland`,
+    destination: "/maryland-chauffeured-transportation/",
+  })),
+];
+
 const LEGACY_REDIRECTS = [
+  ...CITY_REDIRECTS,
   { source: "/book-now", destination: "/get-a-quote/" },
   { source: "/booking", destination: "/get-a-quote/" },
   { source: "/request-a-quote-test", destination: "/get-a-quote/" },

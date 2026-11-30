@@ -10,11 +10,11 @@
 
 /** service_type. `tab` is the short label of the home hero tabs. */
 export const QUOTE_SERVICES = [
-  { value: "Airport Transfer", tab: "Airport Transfer" },
+  { value: "Airport Transfer", tab: "Airport" },
   { value: "Point-to-Point", tab: "Point-to-Point" },
-  { value: "Hourly / As Directed", tab: "Hourly / As Directed" },
-  { value: "Meetings & Events", tab: "Meetings & Events" },
-  { value: "Tours / Custom", tab: "Tours / Custom" },
+  { value: "Hourly / As Directed", tab: "Hourly" },
+  { value: "Meetings & Events", tab: "Events" },
+  { value: "Tours / Custom", tab: "Tours" },
   { value: "Group Transportation", tab: "Group" },
 ] as const;
 
@@ -24,26 +24,26 @@ export type QuoteServiceType = (typeof QUOTE_SERVICES)[number]["value"];
 export const AIRPORT_DIRECTIONS = ["From Airport", "To Airport"] as const;
 export const AVIATION_TYPES = ["Commercial", "Private / FBO"] as const;
 
-/** airline: value = IATA code (Fluent stores the code), label = "Name — CODE". */
+/** airline: value = IATA code (Fluent stores the code), label = "Name (CODE)". */
 export const AIRLINES = [
-  { value: "AA", label: "American Airlines — AA" },
-  { value: "DL", label: "Delta Air Lines — DL" },
-  { value: "UA", label: "United Airlines — UA" },
-  { value: "WN", label: "Southwest Airlines — WN" },
-  { value: "AS", label: "Alaska Airlines — AS" },
-  { value: "B6", label: "JetBlue — B6" },
-  { value: "AC", label: "Air Canada — AC" },
-  { value: "BA", label: "British Airways — BA" },
-  { value: "LH", label: "Lufthansa — LH" },
-  { value: "AF", label: "Air France — AF" },
-  { value: "KL", label: "KLM — KL" },
-  { value: "EK", label: "Emirates — EK" },
-  { value: "QR", label: "Qatar Airways — QR" },
-  { value: "TK", label: "Turkish Airlines — TK" },
-  { value: "EY", label: "Etihad Airways — EY" },
-  { value: "SQ", label: "Singapore Airlines — SQ" },
-  { value: "NK", label: "Spirit Airlines — NK" },
-  { value: "F9", label: "Frontier Airlines — F9" },
+  { value: "AA", label: "American Airlines (AA)" },
+  { value: "DL", label: "Delta Air Lines (DL)" },
+  { value: "UA", label: "United Airlines (UA)" },
+  { value: "WN", label: "Southwest Airlines (WN)" },
+  { value: "AS", label: "Alaska Airlines (AS)" },
+  { value: "B6", label: "JetBlue (B6)" },
+  { value: "AC", label: "Air Canada (AC)" },
+  { value: "BA", label: "British Airways (BA)" },
+  { value: "LH", label: "Lufthansa (LH)" },
+  { value: "AF", label: "Air France (AF)" },
+  { value: "KL", label: "KLM (KL)" },
+  { value: "EK", label: "Emirates (EK)" },
+  { value: "QR", label: "Qatar Airways (QR)" },
+  { value: "TK", label: "Turkish Airlines (TK)" },
+  { value: "EY", label: "Etihad Airways (EY)" },
+  { value: "SQ", label: "Singapore Airlines (SQ)" },
+  { value: "NK", label: "Spirit Airlines (NK)" },
+  { value: "F9", label: "Frontier Airlines (F9)" },
   { value: "OTHER", label: "Other airline" },
 ] as const;
 
@@ -57,20 +57,19 @@ export const MEETING_PREFERENCE_HELP =
 
 export const STOP_COUNTS = ["0", "1", "2", "3"] as const;
 export const ROUND_TRIP = ["No", "Yes"] as const;
-export const CHILD_SEATS = ["None", "1", "2", "3", "More — describe below"] as const;
+export const CHILD_SEATS = ["None", "1", "2", "3", "More (describe below)"] as const;
 
 /** vehicle_category with the capacity copy of the client's form script. */
 export const QUOTE_VEHICLES = [
-  { value: "Sedan", models: "Continental · Nautilus · S90 · XT6", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "SUV", models: "Suburban · Yukon XL · Expedition MAX", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
+  { value: "Sedan", models: "2026 executive sedan", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
+  { value: "SUV", models: "Suburban · Expedition", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
   { value: "Mercedes S-Class", models: "Mercedes-Benz S-Class", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "Luxury SUV", models: "Escalade · Navigator L", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
-  { value: "Sprinter Van", models: "", passengers: "14 passengers", bags: "Up to 14 bags total" },
-  { value: "Sprinter Limo", models: "", passengers: "12 passengers", bags: "Up to 6 bags total" },
-  { value: "Luxury Sprinter", models: "", passengers: "14 passengers", bags: "Up to 12 bags total" },
-  { value: "Stretch Limo", models: "", passengers: "8–14 passengers", bags: "Configuration dependent" },
-  { value: "Minibus", models: "", passengers: "24 / 28 / 32 / 38 passengers", bags: "Luggage depends on configuration" },
-  { value: "Motorcoach", models: "", passengers: "55 passengers", bags: "Up to 55 standard suitcases" },
+  { value: "Luxury SUV", models: "Escalade · Navigator · Escalade IQL", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
+  { value: "Sprinter Van", models: "Mercedes-Benz Sprinter", passengers: "14 passengers", bags: "Up to 14 bags total" },
+  { value: "Mercedes-Maybach", models: "Through a partner operator", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
+  { value: "Stretch Limo", models: "Through partner operators", passengers: "8 to 14 passengers", bags: "Configuration dependent" },
+  { value: "Minibus", models: "Through partner operators", passengers: "22 to 38 passengers", bags: "Luggage depends on configuration" },
+  { value: "Motorcoach", models: "Through partner operators", passengers: "55 passengers", bags: "Up to 55 standard suitcases" },
 ] as const;
 
 // ─── Steps ───────────────────────────────────────────────────
@@ -339,21 +338,79 @@ export function validateStep(step: number, v: QuoteValues, now = Date.now()): Qu
   return errors;
 }
 
-// ─── Prefill (home widget → /get-a-quote/) ───────────────────
+// ─── Prefill (widget → /get-a-quote/) ────────────────────────
 
-/** Step-1 essentials the home widget carries in the query string. */
+/**
+ * Step-1 fields any widget (home or a service page preset) carries in the
+ * query string. /get-a-quote/ reads exactly these keys (parsePrefill), so a
+ * link such as
+ *   /get-a-quote/?service_type=Airport+Transfer&aviation_type=Private+%2F+FBO&tail_number=N123AB
+ * opens step 1 with the FBO fields shown and filled.
+ */
 export const PREFILL_FIELDS = [
   "service_type",
+  "airport_direction",
+  "aviation_type",
   "pickup",
   "dropoff",
   "pickup_date",
   "pickup_time",
+  "fbo_name",
+  "tail_number",
+  "event_details",
+  "hourly_duration",
+  "passengers",
   "vehicle_category",
 ] as const;
+export type PrefillField = (typeof PREFILL_FIELDS)[number];
 /** Older/short keys still accepted (first version of the widget). */
 const PREFILL_ALIASES: Partial<Record<QuoteField, string>> = { service_type: "service", pickup_date: "date", pickup_time: "time" };
 
-export function prefillQuery(values: Partial<Record<(typeof PREFILL_FIELDS)[number], string>>): string {
+/**
+ * A widget preset (spec §6.3): what a page already knows about the trip.
+ * Every key is optional and uses the Fluent field name and option values.
+ *   Airport page : { service_type: "Airport Transfer", airport_direction: "From Airport", pickup: AIRPORT_PLACES.IAD }
+ *   FBO page     : { service_type: "Airport Transfer", aviation_type: "Private / FBO" }
+ *   Wedding page : { service_type: "Meetings & Events", event_details: "Wedding" }
+ *   Charter page : { service_type: "Group Transportation" }
+ */
+export type QuotePreset = Partial<Record<PrefillField, string>> & {
+  service_type?: QuoteServiceType;
+  airport_direction?: (typeof AIRPORT_DIRECTIONS)[number];
+  aviation_type?: (typeof AVIATION_TYPES)[number];
+};
+
+/** Pickup/drop-off labels for airport presets and the "Common trips" chips. */
+export const AIRPORT_PLACES = {
+  DCA: "Reagan National (DCA)",
+  IAD: "Washington Dulles (IAD)",
+  BWI: "BWI Marshall",
+  WAS: "Washington Union Station",
+} as const;
+
+/**
+ * Extra step-1 fields the page variant of the widget shows next to pickup,
+ * drop-off, date and time, when the preset's service calls for them
+ * (FBO: FBO name + tail number; Hourly: hours; Group: passengers).
+ */
+export const WIDGET_EXTRA_FIELDS = ["fbo_name", "tail_number", "hourly_duration", "passengers"] as const;
+export type WidgetExtraField = (typeof WIDGET_EXTRA_FIELDS)[number];
+
+export function widgetExtraFields(v: QuoteValues): WidgetExtraField[] {
+  return WIDGET_EXTRA_FIELDS.filter((n) => (n === "passengers" ? v.service_type === "Group Transportation" : isVisible(n, v)));
+}
+
+/** Preset → full form values (defaults for everything else). */
+export function presetValues(preset: QuotePreset = {}): QuoteValues {
+  const values = emptyQuote();
+  for (const key of PREFILL_FIELDS) {
+    const value = preset[key];
+    if (value) values[key] = value;
+  }
+  return values;
+}
+
+export function prefillQuery(values: Partial<Record<PrefillField, string>>): string {
   const params = new URLSearchParams();
   for (const key of PREFILL_FIELDS) {
     const value = values[key]?.trim();
@@ -361,6 +418,8 @@ export function prefillQuery(values: Partial<Record<(typeof PREFILL_FIELDS)[numb
   }
   return params.toString();
 }
+
+const oneOf = <T extends string>(list: readonly T[], raw: string) => (list as readonly string[]).includes(raw);
 
 export function parsePrefill(params: { get(key: string): string | null } | null): QuoteValues {
   const values = emptyQuote();
@@ -372,17 +431,34 @@ export function parsePrefill(params: { get(key: string): string | null } | null)
   for (const key of PREFILL_FIELDS) {
     const raw = read(key)?.trim().slice(0, 200);
     if (!raw) continue;
-    if (key === "service_type") {
-      if ((QUOTE_SERVICE_TYPES as readonly string[]).includes(raw)) values.service_type = raw;
-      else if (raw === "Group") values.service_type = "Group Transportation";
-    } else if (key === "pickup_date") {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) values.pickup_date = raw;
-    } else if (key === "vehicle_category") {
-      if (QUOTE_VEHICLES.some((v) => v.value === raw)) values.vehicle_category = raw;
-    } else if (key === "pickup_time") {
-      if (/^\d{2}:\d{2}$/.test(raw)) values.pickup_time = raw;
-    } else {
-      values[key] = raw;
+    switch (key) {
+      case "service_type":
+        if (oneOf(QUOTE_SERVICE_TYPES, raw)) values.service_type = raw;
+        else if (raw === "Group") values.service_type = "Group Transportation";
+        break;
+      case "airport_direction":
+        if (oneOf(AIRPORT_DIRECTIONS, raw)) values.airport_direction = raw;
+        break;
+      case "aviation_type":
+        if (oneOf(AVIATION_TYPES, raw)) values.aviation_type = raw;
+        break;
+      case "pickup_date":
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) values.pickup_date = raw;
+        break;
+      case "pickup_time":
+        if (/^\d{2}:\d{2}$/.test(raw)) values.pickup_time = raw;
+        break;
+      case "vehicle_category":
+        if (QUOTE_VEHICLES.some((v) => v.value === raw)) values.vehicle_category = raw;
+        break;
+      case "hourly_duration":
+        if (/^\d{1,2}$/.test(raw) && Number(raw) > 0) values.hourly_duration = raw;
+        break;
+      case "passengers":
+        if (/^\d{1,3}$/.test(raw) && Number(raw) >= 1) values.passengers = raw;
+        break;
+      default:
+        values[key] = raw;
     }
   }
   return values;

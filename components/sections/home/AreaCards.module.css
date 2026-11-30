@@ -1,0 +1,143 @@
+.wrap {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.title {
+  font-weight: var(--weight-compact);
+}
+.grid {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  /* The name tab fills this corner with the page colour; rounding it too
+     left a dark anti-aliased arc of the photo showing around the tab. */
+  border-top-left-radius: 0;
+  background: var(--color-onyx-800);
+  color: var(--text-on-dark);
+}
+.card:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+.img {
+  object-fit: cover;
+  transition: transform var(--duration-reveal) var(--ease-out);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, var(--scrim-onyx-strong) 100%);
+}
+/* Name tab cut into the top-left corner: page-colored, concave fillets to
+   the right of it and below it. */
+.tab {
+  --fillet: 16px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 10px 18px 10px 16px;
+  border-bottom-right-radius: var(--fillet);
+  background: var(--surface-quiet);
+  color: var(--text-on-light);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+.tab::before,
+.tab::after {
+  content: "";
+  position: absolute;
+  width: var(--fillet);
+  height: var(--fillet);
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--surface-quiet) var(--fillet));
+}
+.tab::before {
+  top: 0;
+  left: 100%;
+}
+.tab::after {
+  top: 100%;
+  left: 0;
+}
+.foot {
+  position: absolute;
+  left: 16px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.note {
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .card:hover .img {
+    transform: scale(1.04);
+  }
+  .card:hover .go {
+    transform: rotate(45deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .go {
+    transition: none;
+  }
+}
+@media (max-width: 699px) {
+  .grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .grid > li {
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .card {
+    aspect-ratio: 4 / 3;
+  }
+}

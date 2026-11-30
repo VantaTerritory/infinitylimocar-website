@@ -8,16 +8,15 @@ export const BEST_FOR: Record<string, string> = {
   "mercedes-benz-s-class": "Executives, VIP guests, special occasions",
   "suv-and-luxury-suv": "Airport runs with luggage, families, executive parties",
   "cadillac-escalade-iql": "Executive and airport travel in an all-electric SUV",
-  "mercedes-sprinter": "Small groups, airport and event transfers",
-  "luxury-executive-sprinter-van": "Corporate teams, roadshows, VIP groups",
-  "limo-sprinter": "Weddings, celebrations, nights out",
+  "mercedes-sprinter": "Teams, roadshows, wedding parties, airport groups",
+  "mercedes-maybach": "VIP arrivals, milestone occasions (through a partner)",
   "stretch-limo": "Weddings, prom, special occasions",
   "mini-bus": "Mid-size groups, shuttles, event programs",
   coach: "Conventions, charters, large group moves",
 };
 
 export const FLEET_INTRO =
-  "From an executive sedan to a 55-passenger motor coach, every vehicle is chauffeur-driven and assigned around your passengers, luggage and itinerary. Specific models are confirmed for your date.";
+  "Our own sedans, S-Class, SUVs, Escalade IQL and Sprinters, plus a Maybach, stretch limousines, minibuses and motorcoaches through partner operators. Every vehicle is chauffeur-driven, and the exact model is confirmed for your date.";
 
 export const CHOOSE_STEPS = [
   {
@@ -34,18 +33,18 @@ export const CHOOSE_STEPS = [
   },
   {
     title: "Occasion",
-    text: "A standard Sprinter moves people efficiently; a Luxury Sprinter suits executives; a Limo Sprinter or stretch is for celebrating.",
+    text: "An S-Class or Escalade IQL for an executive, a Sprinter for a team, a stretch limousine for a celebration.",
   },
 ] as const;
 
 export const FLEET_FAQ = [
   {
     question: "Can I request a specific vehicle model?",
-    answer: "Yes. Add your preferred model or category to the quote request — S-Class, Luxury SUV or the Cadillac Escalade IQL, for example — and we confirm what is available for your date.",
+    answer: "Yes. Add your preferred model or category to the quote request (S-Class, Luxury SUV or the Cadillac Escalade IQL, for example) and we confirm what is available for your date.",
   },
   {
     question: "When should a group choose a Sprinter, minibus or motor coach?",
-    answer: "Sprinters carry up to 14 passengers with luggage. Above that, a minibus (24–38 passengers) or a full-size motor coach (up to 55) moves the group in one vehicle. We can also combine vehicles for split arrivals.",
+    answer: "Sprinters carry up to 14 passengers with luggage. Above that, a minibus (22 to 38 passengers) or a full-size motorcoach (up to 55), both through partner operators, moves the group in one vehicle. We can also combine vehicles for split arrivals.",
   },
   {
     question: "How should we plan for checked bags and carry-ons?",
@@ -53,7 +52,7 @@ export const FLEET_FAQ = [
   },
   {
     question: "Which stretch limousines can I ask for?",
-    answer: "The Lincoln MKT Stretch, the Cadillac Escalade Stretch and the Escalade Jet Door limousine. Share the group size and event schedule and we confirm the available model.",
+    answer: "Stretch limousines come through partner operators, so the model depends on the date. Share the group size and event schedule and we confirm what is available.",
   },
   {
     question: "What should I include when requesting a quote?",

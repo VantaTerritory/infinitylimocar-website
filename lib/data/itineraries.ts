@@ -1,5 +1,5 @@
 /**
- * "Popular itineraries" — the eight trip patterns of the client's redesign
+ * "Popular itineraries": the eight trip patterns of the client's redesign
  * (kinsta home), split into origin/destination + the details to share.
  * `service` is the quote form's service_type, so "Plan this trip" lands with
  * it preselected.
@@ -57,7 +57,7 @@ export const ITINERARIES: Itinerary[] = [
     fromIcon: "plane",
     toIcon: "office",
     category: "Business",
-    summary: "Straight from Dulles to the boardroom — or keep the chauffeur for the rest of the day.",
+    summary: "Straight from Dulles to the boardroom, or keep the chauffeur for the rest of the day.",
     share: ["Flight details", "Meeting location and time", "Whether luggage stays in the vehicle", "Separate arrivals for multiple executives"],
     service: "Airport Transfer",
     href: "/iad-airport-limo-car-service",
@@ -90,7 +90,7 @@ export const ITINERARIES: Itinerary[] = [
     fromIcon: "hotel",
     toIcon: "rings",
     category: "Private",
-    summary: "The couple, the wedding party and the guests — each on their own schedule.",
+    summary: "The couple, the wedding party and the guests, each on their own schedule.",
     share: ["Hotel, ceremony and reception", "Separate schedules per group", "Guest headcount for shuttles", "Accessibility needs"],
     service: "Meetings & Events",
     href: "/wedding-transportation-in-washington-dc",

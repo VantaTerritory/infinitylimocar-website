@@ -1,0 +1,250 @@
+/* Company / fleet / legal blocks in the home v3 language: Kicker heads,
+   compact titles, light cards on ivory, quiet and onyx bands. */
+
+/* ─── Head ─── */
+.head {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 12px;
+}
+.headCenter {
+  justify-items: center;
+  text-align: center;
+}
+.title {
+  max-width: 18ch;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+.titleSmall {
+  max-width: 24ch;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+}
+.lead {
+  max-width: 52ch;
+  font-size: var(--type-lead);
+  line-height: 1.55;
+  color: var(--text-on-light-muted);
+}
+.onDark .lead {
+  color: var(--text-on-dark-muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ─── Split: head left (sticky on desktop), content right ─── */
+.split {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+.stack {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+.bands {
+  display: grid;
+  gap: calc(var(--section-pad-y) * 0.8);
+}
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+  .split > :first-child {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+  .split > :not(:first-child) {
+    grid-column: 6 / -1;
+  }
+}
+
+/* ─── Cards ─── */
+.cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cardItem {
+  display: grid;
+  min-width: 0;
+}
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  color: var(--text-on-light);
+  text-decoration: none;
+}
+.disc {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.discNum {
+  font-family: var(--font-display);
+  font-size: var(--type-small);
+  font-weight: var(--weight-compact);
+  font-variant-numeric: tabular-nums;
+}
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+}
+.cardText {
+  max-width: 52ch;
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--text-on-light-muted);
+}
+.cardLink {
+  padding-right: 64px;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.cardLink:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+.go {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .cardLink:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+  .cardLink:hover .go {
+    transform: rotate(45deg);
+  }
+}
+@media (min-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .cards1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    padding: 24px;
+  }
+  .cardLink {
+    padding-right: 72px;
+  }
+  .go {
+    top: 24px;
+    right: 24px;
+  }
+}
+@media (min-width: 1100px) {
+  .cards3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One column (and every card on phones): disc on the left, text beside it,
+   like the home facts. */
+.cards1 .card:has(.disc) {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+}
+.cards1 .disc {
+  grid-row: span 2;
+  margin-bottom: 0;
+}
+.cards1 .cardTitle {
+  align-self: end;
+}
+@media (max-width: 699px) {
+  .card:has(.disc) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+  }
+  .disc {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+  .cardTitle {
+    align-self: end;
+  }
+}
+
+/* ─── Members line (about, safety) ─── */
+.members {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-on-light);
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+.membersLink {
+  font-weight: 600;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+.membersLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ─── Photo in a rounded frame ─── */
+.photo {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-onyx-800);
+}
+.img {
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardLink,
+  .go {
+    transition: none;
+  }
+}

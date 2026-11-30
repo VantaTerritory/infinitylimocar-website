@@ -1,0 +1,145 @@
+.layout {
+  display: grid;
+  gap: 28px;
+}
+.row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.item {
+  display: grid;
+  min-width: 0;
+}
+
+/* ─── Card (same build as the home fleet cards) ─── */
+/* Positioned: the srOnly label inside the button must stay inside the rail's clip. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  padding: 8px 8px 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  color: var(--text-on-light);
+}
+.media {
+  position: relative;
+}
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-onyx);
+  color: var(--color-ivory);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+/* Name in a tab cut into the photo's bottom edge: card-colored, concave
+   fillets where it meets the photo. */
+.nameTab {
+  --fillet: 14px;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  max-width: calc(100% - 2 * var(--fillet) - 24px);
+  padding: 8px 18px 2px;
+  border-radius: var(--fillet) var(--fillet) 0 0;
+  background: var(--surface-card);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--weight-compact);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.nameTab::before,
+.nameTab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--fillet);
+  height: var(--fillet);
+  background: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - 0.5px), var(--surface-card) var(--fillet));
+}
+.nameTab::before {
+  right: 100%;
+}
+.nameTab::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - 0.5px), var(--surface-card) var(--fillet));
+}
+.specs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 10px 4px 12px;
+  padding: 12px 0;
+  list-style: none;
+  border-block: 1px solid var(--border-card);
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+.specs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.specs b {
+  font-weight: 600;
+  color: var(--text-on-light);
+}
+.specIcon {
+  color: var(--accent-on-light);
+}
+.cta {
+  height: 48px;
+}
+
+@media (max-width: 899px) {
+  /* Native rail on mobile, next card peeking. */
+  .row {
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 920px;
+  }
+}

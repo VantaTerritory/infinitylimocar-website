@@ -1,8 +1,10 @@
 /**
  * Company pages copy: about, safety, memberships, affiliate program, contact,
  * thank-you. Sources: the client's redesign (kinsta) for facts and structure,
- * the live site for mission/vision/goals and the thank-you message. Over-hedged
- * sentences were tightened; no fact was added.
+ * the client's Strategic Intake (Part A) for Infinity's own voice, and the live
+ * site for the thank-you message. Claims not found on the live site or in the
+ * Intake (family-owned, Fleetio, background checks, drug testing) were removed
+ * until the client confirms them.
  * NAP, phones, credentials and review links stay in lib/site-config.ts.
  */
 
@@ -15,26 +17,27 @@ export interface InfoItem {
 // ─── About ───────────────────────────────────────────────────
 
 export const ABOUT = {
-  lead: "Professional chauffeured transportation for Washington DC, Northern Virginia and Maryland — airport transfers, corporate travel, groups, meetings, events and personal itineraries.",
+  lead: "A Springfield, Virginia company with a 24/7 office that answers in minutes, moving travelers, executives and groups across Washington DC, Northern Virginia and Maryland.",
   who: {
-    title: "Transportation with a personal plan",
+    title: "An office that answers, chauffeurs who stay",
     paragraphs: [
-      "Infinity LLC, doing business as Infinity Limo Car, is a family-owned chauffeured transportation company based in Springfield, Virginia. For over a decade we have driven individual travelers, corporate teams and groups across the DC region.",
-      "Every itinerary is different. We bring together pickup and destination, timing, passengers, luggage and the right vehicle into one clear plan — so travelers and organizers know exactly what to expect.",
+      "Infinity LLC, doing business as Infinity Limo Car, is a chauffeured transportation company based in Springfield, Virginia. For over a decade we have driven individual travelers, law firms, corporate teams and groups across the DC region, including to government buildings with their own security procedures.",
+      "Many of our chauffeurs have been with Infinity for six to eight years, and several are bilingual. Our own sedans, SUVs, S-Class, Escalade IQL and Sprinters cover most trips; for a Maybach, stretch limousines, minibuses and motorcoaches we work with partner operators.",
     ],
   },
+  /** Replaces the generic "Mission, vision and goals": facts from the Intake. */
   pillars: [
     {
-      title: "Our mission",
-      text: "Exceptional chauffeured service that combines comfort, professionalism and safety — with meticulous attention to detail and personal service on every journey.",
+      title: "Five minutes, then a call",
+      text: "Our first law firm client chose us because we answered their email in five minutes and called within ten. The office is staffed 24/7 and still replies in minutes.",
     },
     {
-      title: "Our vision",
-      text: "To be recognized as the leading chauffeured transportation company in Washington DC, Northern Virginia and Maryland, known for reliability, excellence and an elevated experience.",
+      title: "One email from the assistant",
+      text: "Executive assistants send the schedule and get the full day back handled: every pickup, vehicle and contact, with changes taken as they come.",
     },
     {
-      title: "Our goals",
-      text: "Exceed expectations with personal, punctual and reliable service; maintain a premium fleet; and keep improving to meet our clients' evolving needs.",
+      title: "A name sign where you land",
+      text: "Meet & greet means a chauffeur with your name at baggage claim at DCA and BWI, in the arrivals hall at IAD, or in the FBO lobby.",
     },
   ] satisfies InfoItem[],
   services: [
@@ -50,7 +53,7 @@ export const ABOUT = {
     },
     {
       title: "Group transportation",
-      text: "Vehicles and itineraries planned around the people traveling together.",
+      text: "Sprinters, minibuses and coaches matched to the people traveling together.",
       href: "/group-transportation-in-washington-dc",
     },
     {
@@ -69,12 +72,12 @@ export const ABOUT = {
   trust: [
     {
       title: "Safety & chauffeurs",
-      text: "How we screen, train and support our chauffeurs.",
+      text: "Who drives for us, and the credentials behind the operation.",
       href: "/safety-professional-chauffeurs",
     },
     {
       title: "Memberships & credentials",
-      text: "USDOT, WMATC, BBB and the associations we belong to.",
+      text: "USDOT, FMCSA, WMATC, Virginia DMV, MWAA and our 18 memberships.",
       href: "/memberships-affiliations",
     },
     {
@@ -88,21 +91,21 @@ export const ABOUT = {
 // ─── Safety & professional chauffeurs ────────────────────────
 
 export const SAFETY = {
-  lead: "Dependable transportation takes more than a vehicle: qualified chauffeurs, a maintained fleet, clear trip information and dispatch that communicates when plans change.",
+  lead: "Licensed, trained chauffeurs who have been with us for years, a fleet of recent models, and an office that answers 24/7 when plans change.",
   chauffeurIntro:
-    "Every Infinity chauffeur goes through qualification and onboarding before their first assignment, and is expected to keep professional conduct, communication and appearance on every trip.",
+    "Our chauffeurs are licensed and trained before their first assignment. Many have driven for Infinity for six to eight years, so corporate clients and assistants often see the same people again.",
+  // Only what the live site or the Intake states. Background checks and drug
+  // testing are pending client confirmation; do not add them back without it.
   chauffeurChecks: [
-    "Valid driver's license verification",
-    "Motor Vehicle Record and driving-history review",
-    "Criminal background screening",
-    "Drug and alcohol testing",
-    "Review of previous professional driving or chauffeur experience",
-    "Company orientation and training",
+    "Licensed and trained before the first assignment",
+    "Many with six to eight years at Infinity",
+    "Several bilingual chauffeurs",
+    "Experienced with security procedures at government buildings",
   ],
   operations: [
     {
-      title: "Vehicle maintenance",
-      text: "We use Fleetio fleet-management software to track maintenance schedules and fleet documentation for every vehicle.",
+      title: "Recent, well-kept vehicles",
+      text: "Our own sedans are 2026 models and our SUVs are 2024 to 2026. Maybach, stretch limousines, minibuses and motorcoaches come from partner operators.",
     },
     {
       title: "Licensed & insured",
@@ -124,7 +127,7 @@ export const SAFETY = {
     title: "When plans change",
     paragraphs: [
       "Weather, traffic, road closures, flight delays or diversions and schedule changes can affect any trip. When they do, our dispatch team assesses the options, adjusts pickup, timing, routing or vehicle assignments where possible, and keeps the client, chauffeur and partners informed.",
-      "Alternatives depend on the situation and can't be guaranteed in every case — what we guarantee is a practical response and clear communication.",
+      "Alternatives depend on the situation and can't be guaranteed in every case. What we guarantee is a practical response and clear communication.",
     ],
   },
   groupChecklist: {
@@ -152,8 +155,21 @@ export interface Membership {
   href?: string;
 }
 
+export interface MembershipGroup {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  items: Membership[];
+}
+
+/**
+ * Hamid's list (mail of 15-nov): 18 organizations in his four groups.
+ * Regulators (USDOT/FMCSA, WMATC, Virginia DMV, MWAA) are operating authority,
+ * not memberships, so they sit apart in `credentials`.
+ */
 export const MEMBERSHIPS = {
-  lead: "The associations, business communities and regulators behind our operation — with public profiles and identifiers you can verify yourself.",
+  lead: "The associations, chambers and hospitality organizations we belong to, plus the operating authority behind every trip. Each has a public profile or number you can check.",
   credentials: [
     {
       short: "USDOT",
@@ -162,109 +178,162 @@ export const MEMBERSHIPS = {
       href: "https://safer.fmcsa.dot.gov/query.asp?query_param=USDOT&query_string=3071239&query_type=queryCarrierSnapshot",
     },
     {
+      short: "FMCSA",
+      name: "FMCSA MC-61190-C",
+      text: "Our interstate operating authority docket with the Federal Motor Carrier Safety Administration.",
+    },
+    {
       short: "WMATC",
       name: "WMATC #2932",
       text: "Our Washington Metropolitan Area Transit Commission number. WMATC is the regional regulator, not an association.",
     },
     {
-      short: "BBB A+",
-      name: "BBB A+ rating",
-      text: "Our public BBB profile shows an A+ rating. Infinity is not BBB Accredited — rating and accreditation are separate.",
-      href: "https://www.bbb.org/us/va/springfield/profile/limo-service/infinity-limo-car-0241-236068934",
+      short: "VA DMV",
+      name: "Virginia DMV Operating Authority #1101",
+      text: "Operating authority for passenger carriers issued by the Virginia Department of Motor Vehicles.",
     },
     {
-      short: "PAX",
-      name: "PAX Chauffeur Training",
-      text: "Industry chauffeur-training relationship that supports our onboarding and professional development.",
+      short: "MWAA",
+      name: "MWAA permitted",
+      text: "Permitted by the Metropolitan Washington Airports Authority, which runs Reagan National and Dulles.",
     },
   ] satisfies Membership[],
-  associations: [
+  groups: [
     {
-      short: "NLA",
-      name: "National Limousine Association",
-      text: "The national forum for chauffeured operators. Infinity has a public member profile.",
-      href: "https://nlaride.com/company/42718498/infinity-limo-car",
+      id: "associations-title",
+      eyebrow: "Professional associations",
+      title: "Industry and business travel associations",
+      lead: "Where we work alongside other chauffeured operators, travel managers and meeting planners.",
+      items: [
+        {
+          short: "NLA",
+          name: "National Limousine Association",
+          text: "The national forum for chauffeured operators. Infinity has a public member profile.",
+          href: "https://nlaride.com/company/42718498/infinity-limo-car",
+        },
+        {
+          short: "VLA",
+          name: "Virginia Limousine Association",
+          text: "Operator community in Virginia, where we are based.",
+          href: "https://virginialimousineassociation.org/members/",
+        },
+        {
+          short: "MLA",
+          name: "Maryland Livery Association",
+          text: "Maryland livery operators, for trips that cross into Maryland.",
+          href: "https://marylandliveryassociation.org/members-operators/",
+        },
+        {
+          short: "CTANJ",
+          name: "Chauffeured Transportation Association of New Jersey",
+          text: "Regional association with a public Infinity member listing.",
+          href: "https://chauffeuredtransportationassociationofnewjersey.growthzoneapp.com/member-directory/Details/ctanj-members-info-4742960",
+        },
+        {
+          short: "GBTA",
+          name: "Global Business Travel Association",
+          text: "The business travel community where corporate travel managers meet their suppliers.",
+        },
+        {
+          short: "MPI",
+          name: "Meeting Professionals International",
+          text: "Infinity holds an MPI Preferred Supplier Membership.",
+          href: "https://www.mpi.org/membership/member-directory",
+        },
+        {
+          short: "PCMA",
+          name: "PCMA Capital Chapter",
+          text: "The local business events community in the DC region.",
+        },
+        {
+          short: "SGMP",
+          name: "SGMP National Capital Chapter",
+          text: "Government meetings professionals; Infinity has a directory profile.",
+          href: "https://sgmp.memberclicks.net/index.php?option=com_community&view=profile&userid=2019533605&module=view-all&uuid=bfa0be81-14fb-4937-bf5a-431e785505f7&current_page=0&directory_search_id=2005912#/profile",
+        },
+      ],
     },
     {
-      short: "VLA",
-      name: "Virginia Limousine Association",
-      text: "Operator community in Virginia, one of our core markets.",
-      href: "https://virginialimousineassociation.org/members/",
+      id: "chambers-title",
+      eyebrow: "Chambers of commerce",
+      title: "Local business communities",
+      items: [
+        {
+          short: "DC",
+          name: "DC Chamber of Commerce",
+          text: "The District's business community.",
+          href: "https://members.dcchamber.org/atlas/directory/results?PageSize=20&PageNumber=1&Keywords=infinity",
+        },
+        {
+          short: "Arlington",
+          name: "Arlington Chamber of Commerce",
+          text: "Northern Virginia business network, listed under travel and tourism.",
+          href: "https://web.arlingtonchamber.org/Travel-and-Tourism/Infinity-Limo-Car-14284",
+        },
+        {
+          short: "Alexandria",
+          name: "Alexandria Chamber of Commerce",
+          text: "Alexandria's business and events community.",
+          href: "https://web.alexchamber.com/atlas/directory/category/event-services-&-meeting-planning/Infinity-Limo-Car-13865",
+        },
+      ],
     },
     {
-      short: "MLA",
-      name: "Maryland Livery Association",
-      text: "Maryland livery operators — relevant to every cross-region itinerary.",
-      href: "https://marylandliveryassociation.org/members-operators/",
+      id: "hospitality-title",
+      eyebrow: "Hospitality & tourism",
+      title: "Hotels, concierges and visitor bureaus",
+      lead: "Listings show participation, not a recommendation by these organizations.",
+      items: [
+        {
+          short: "HAWDC",
+          name: "Hotel Association of Washington, DC",
+          text: "Listed as an Allied Member under Transportation.",
+          href: "https://hawdc.com/about-us/allied-members/",
+        },
+        {
+          short: "WACA",
+          name: "Washington Area Concierge Association",
+          text: "The hotel and corporate concierges who arrange guest transportation in the region.",
+        },
+        {
+          short: "Virginia",
+          name: "Virginia Tourism",
+          text: "Business listing on Virginia.org.",
+          href: "https://www.virginia.org/listing/infinity-limo-car/41638/",
+        },
+        {
+          short: "Fairfax",
+          name: "Visit Fairfax",
+          text: "Listed in the Fairfax County destination directory.",
+          href: "https://www.fxva.com/listing/infinity-limo-car/6227/",
+        },
+        {
+          short: "Arlington",
+          name: "StayArlington",
+          text: "Listed in Arlington's visitor directory.",
+          href: "https://www.stayarlington.com/directory/infinity-limo-car/",
+        },
+      ],
     },
     {
-      short: "CTANJ",
-      name: "Chauffeured Transportation Association of New Jersey",
-      text: "Regional association with a public Infinity member listing.",
-      href: "https://chauffeuredtransportationassociationofnewjersey.growthzoneapp.com/member-directory/Details/ctanj-members-info-4742960",
+      id: "recognition-title",
+      eyebrow: "Recognition & training",
+      title: "Ratings and chauffeur training",
+      items: [
+        {
+          short: "BBB A+",
+          name: "BBB A+ rating",
+          text: "Our public BBB profile shows an A+ rating. Infinity is not BBB Accredited: rating and accreditation are separate.",
+          href: "https://www.bbb.org/us/va/springfield/profile/limo-service/infinity-limo-car-0241-236068934",
+        },
+        {
+          short: "PAX",
+          name: "PAX Chauffeur Training",
+          text: "Industry chauffeur-training program that supports our onboarding and professional development.",
+        },
+      ],
     },
-  ] satisfies Membership[],
-  travel: [
-    {
-      short: "GBTA",
-      name: "Global Business Travel Association",
-      text: "The business travel community where corporate travel managers meet their suppliers.",
-    },
-    {
-      short: "MPI",
-      name: "Meeting Professionals International",
-      text: "Infinity holds an MPI Preferred Supplier Membership.",
-      href: "https://www.mpi.org/membership/member-directory",
-    },
-    {
-      short: "PCMA",
-      name: "PCMA Capital Chapter",
-      text: "The local business events community in the DC region.",
-    },
-    {
-      short: "SGMP",
-      name: "SGMP National Capital Chapter",
-      text: "Government meetings professionals; Infinity has a directory profile.",
-      href: "https://sgmp.memberclicks.net/index.php?option=com_community&view=profile&userid=2019533605&module=view-all&uuid=bfa0be81-14fb-4937-bf5a-431e785505f7&current_page=0&directory_search_id=2005912#/profile",
-    },
-  ] satisfies Membership[],
-  local: [
-    {
-      name: "DC Chamber of Commerce",
-      text: "The District's business community.",
-      href: "https://members.dcchamber.org/atlas/directory/results?PageSize=20&PageNumber=1&Keywords=infinity",
-    },
-    {
-      name: "Arlington Chamber of Commerce",
-      text: "Northern Virginia business network, including travel and tourism.",
-      href: "https://web.arlingtonchamber.org/Travel-and-Tourism/Infinity-Limo-Car-14284",
-    },
-    {
-      name: "Alexandria Chamber of Commerce",
-      text: "Alexandria's business and events community.",
-      href: "https://web.alexchamber.com/atlas/directory/category/event-services-&-meeting-planning/Infinity-Limo-Car-13865",
-    },
-    {
-      name: "Hotel Association of Washington, DC",
-      text: "Listed as an Allied Member under Transportation.",
-      href: "https://hawdc.com/about-us/allied-members/",
-    },
-    {
-      name: "Virginia Tourism",
-      text: "Business listing on Virginia.org.",
-      href: "https://www.virginia.org/listing/infinity-limo-car/41638/",
-    },
-    {
-      name: "Visit Fairfax",
-      text: "Listed in the Fairfax County destination directory.",
-      href: "https://www.fxva.com/listing/infinity-limo-car/6227/",
-    },
-    {
-      name: "StayArlington",
-      text: "Listed in Arlington's visitor directory.",
-      href: "https://www.stayarlington.com/directory/infinity-limo-car/",
-    },
-  ] satisfies Membership[],
+  ] satisfies MembershipGroup[],
   faq: [
     {
       question: "Which transportation associations is Infinity a member of?",
@@ -275,8 +344,8 @@ export const MEMBERSHIPS = {
       answer: "Yes: GBTA, MPI (Preferred Supplier Membership), PCMA Capital Chapter and SGMP National Capital Chapter.",
     },
     {
-      question: "What are Infinity's USDOT and WMATC numbers?",
-      answer: "USDOT #3071239 — check the official FMCSA carrier snapshot — and WMATC #2932. WMATC is a regional transportation regulator, not a membership association.",
+      question: "What operating authority does Infinity hold?",
+      answer: "USDOT #3071239 (FMCSA MC-61190-C), WMATC #2932 and Virginia DMV Operating Authority #1101, and we are permitted by the Metropolitan Washington Airports Authority (MWAA). WMATC is a regional transportation regulator, not a membership association.",
     },
     {
       question: "Is Infinity Limo Car BBB Accredited?",
@@ -304,7 +373,7 @@ export const AFFILIATE = {
     },
     {
       title: "Fleet & capabilities",
-      text: "Current vehicle categories, approximate fleet size, group capabilities and any limitations — represented accurately.",
+      text: "Current vehicle categories, approximate fleet size, group capabilities and any limitations, represented accurately.",
     },
     {
       title: "Business credentials",
@@ -339,7 +408,7 @@ export const AFFILIATE = {
     },
     {
       question: "Does submitting guarantee acceptance or work?",
-      answer: "No. It is an introduction only — it does not guarantee acceptance, assignments, revenue, exclusivity or a continuing relationship.",
+      answer: "No. It is an introduction only. It does not guarantee acceptance, assignments, revenue, exclusivity or a continuing relationship.",
     },
     {
       question: "What happens when a service opportunity comes up?",
@@ -351,7 +420,7 @@ export const AFFILIATE = {
 // ─── Contact ─────────────────────────────────────────────────
 
 export const CONTACT = {
-  lead: "Questions about airport transportation, corporate travel, a group movement or an existing trip? Call, email or send us a message — we answer 24/7.",
+  lead: "Questions about airport transportation, corporate travel, a group movement or an existing trip? Call, email or send us a message. The office is staffed 24/7 and usually replies within minutes.",
   tips: [
     "New trip: travel date, pickup time, pickup and destination, passenger count and any stops. For airport or group travel, add flight details and luggage.",
     "Existing trip: include the trip date and reference details so we can find your itinerary.",

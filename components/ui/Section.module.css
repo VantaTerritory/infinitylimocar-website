@@ -1,0 +1,23 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+}
+.flush {
+  padding-block: 0;
+}
+.ivory {
+  background: var(--bg-page);
+  color: var(--text-on-light);
+}
+.quiet {
+  background: var(--surface-quiet);
+  color: var(--text-on-light);
+}
+.onyx {
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+}
+.oxblood {
+  background: var(--surface-accent);
+  color: var(--text-on-dark);
+}

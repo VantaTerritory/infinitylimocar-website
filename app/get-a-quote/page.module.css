@@ -1,45 +1,129 @@
+.band {
+  padding-block: clamp(32px, 4vw, 64px) var(--section-pad-y);
+}
 .layout {
   display: grid;
-  gap: var(--frame-gap);
-  margin-top: var(--frame-gap);
+  gap: 28px;
 }
-
-.intro {
+.intro,
+.aside {
   display: grid;
   align-content: start;
   gap: 16px;
 }
-.tagline {
-  font-family: var(--font-display);
-  font-size: var(--type-lead);
-  color: var(--text-on-dark-muted);
+/* Phones: head, form, then the notes (the form starts in the first screen). */
+.intro {
+  order: 0;
+}
+.formCard {
+  order: 1;
+}
+.aside {
+  order: 2;
 }
 .notes {
   display: grid;
-  gap: 10px;
-  margin: 8px 0 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--border-on-dark);
+  margin: 0;
+  padding: 4px 18px;
   list-style: none;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
   font-size: var(--type-small);
-  color: var(--text-on-dark-muted);
+  line-height: 1.5;
+  color: var(--text-on-light-muted);
 }
-.notes a {
-  color: var(--accent-on-dark);
+.notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-card);
+}
+.notes li:first-child {
+  border-top: 0;
+}
+.noteIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -6px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+/* Gold phone card (same object as the home's 24/7 office card). */
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 12px;
+  border-radius: var(--radius-card);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.phone:hover {
+  background: var(--color-gold-hover);
+}
+.phoneIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.phoneText {
+  display: grid;
+  min-width: 0;
+}
+.phoneLabel {
+  font-size: var(--type-caption);
   font-weight: 600;
 }
-
-.formPanel {
+.phoneNumber {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.formCard {
   min-width: 0;
+  padding: 24px 16px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
 }
 
 @media (min-width: 1024px) {
   .layout {
-    grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    row-gap: 24px;
     align-items: start;
   }
   .intro {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+  .aside {
+    grid-column: 1 / span 4;
+    grid-row: 2;
     position: sticky;
-    top: calc(var(--frame-gutter) + 80px);
+    top: calc(var(--nav-h) + 32px);
+  }
+  .formCard {
+    grid-column: 5 / -1;
+    grid-row: 1 / span 2;
+    padding: clamp(24px, 3vw, 40px);
   }
 }

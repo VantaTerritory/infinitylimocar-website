@@ -1,0 +1,59 @@
+.layout {
+  display: grid;
+  gap: 32px;
+}
+.text {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.body {
+  display: grid;
+  gap: 14px;
+}
+.p {
+  max-width: 60ch;
+  color: var(--text-on-light-muted);
+}
+:global([data-tone="onyx"]) .p,
+:global([data-tone="oxblood"]) .p {
+  color: var(--text-on-dark-muted);
+}
+/* The aside is a paper card (review, statement). */
+.aside {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(22px, 3vw, 40px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  color: var(--text-on-light);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .text {
+    grid-column: 1 / span 6;
+  }
+  .aside {
+    grid-column: 8 / -1;
+  }
+  .solo .text {
+    grid-column: 1 / -1;
+  }
+  .solo .body:has(.p + .p) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .flip .text {
+    grid-column: 7 / -1;
+    grid-row: 1;
+  }
+  .flip .aside {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+  }
+}

@@ -1,106 +1,199 @@
 .row {
   display: grid;
-  gap: var(--frame-gap);
+  gap: 40px;
 }
 .details {
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 16px;
 }
+
+/* Gold phone card (same object as the home's 24/7 office card). */
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 14px 22px 14px 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.phone:hover {
+  background: var(--color-gold-hover);
+}
+.phoneIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.phoneText {
+  display: grid;
+  min-width: 0;
+}
+.phoneLabel {
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+.phoneNumber {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Light card with ruled rows. */
 .list {
   display: grid;
-  margin: 6px 0 0;
+  margin: 0;
+  padding: 4px 18px;
+  list-style: none;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
 }
-.list div {
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-card);
+}
+.list li:first-child {
+  border-top: 0;
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.rowText {
   display: grid;
   gap: 2px;
-  padding: 14px 0;
-  border-top: 1px solid var(--border-on-dark);
+  min-width: 0;
 }
-.list dt {
-  font-size: var(--type-eyebrow);
+.label {
+  font-size: var(--type-caption);
+  color: var(--text-on-light-muted);
+}
+.value {
+  font-size: var(--type-dispatch);
   font-weight: 600;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--accent-on-dark);
-}
-.list dd {
-  margin: 0;
-  font-size: var(--type-body);
   overflow-wrap: anywhere;
 }
-.list a {
+.value a {
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 4px;
   transition: text-decoration-color var(--duration-fast) var(--ease-out);
 }
-.list a:hover {
-  text-decoration-color: var(--color-gold);
-}
-.list dd:has(a[href^="tel:"]) {
-  font-family: var(--font-display);
-  font-size: var(--type-h3);
-  font-weight: 500;
+.value a:hover {
+  text-decoration-color: var(--accent-on-light);
 }
 .address {
   font-style: normal;
-  color: var(--text-on-dark-muted);
+  font-weight: 400;
+  color: var(--text-on-light-muted);
 }
 .quote {
   display: grid;
   justify-items: start;
   gap: 12px;
-  margin-top: 6px;
-  padding: 18px;
-  border-radius: var(--radius-card);
-  background: var(--surface-dark-raised);
+  margin-top: 8px;
 }
 .quoteText {
   font-size: var(--type-small);
-  color: var(--text-on-dark-muted);
+  color: var(--text-on-light-muted);
 }
-.formPanel {
+
+/* Form on a paper card (same object as the home booking card). */
+.formCard {
   display: grid;
   align-content: start;
   gap: 24px;
+  min-width: 0;
+  padding: 24px 18px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
 }
 .tips {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 16px 0 0 18px;
-  border-top: 1px solid var(--border-on-light);
+  padding: 18px 0 0;
+  border-top: 1px solid var(--border-card);
+  list-style: none;
   font-size: var(--type-caption);
+  line-height: 1.55;
   color: var(--text-on-light-muted);
 }
-.mapPanel {
+.tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.tipIcon {
+  flex: none;
   display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+
+/* Map */
+.mapBlock {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
 }
 .mapHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 20px var(--panel-pad);
+  gap: 16px 24px;
 }
-.mapLink {
-  font-size: var(--type-small);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--color-gold-deep);
+.mapFrame {
+  padding: 8px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
 }
 .map {
   display: block;
   width: 100%;
   height: clamp(300px, 40vw, 440px);
   border: 0;
+  border-radius: var(--radius-card);
   background: var(--surface-muted);
 }
-@media (min-width: 1000px) {
+@media (min-width: 900px) {
   .row {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .details {
+    grid-column: 1 / span 5;
+  }
+  .formCard {
+    grid-column: 7 / -1;
+    padding: 32px;
   }
 }

@@ -1,0 +1,10 @@
+.caption {
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-on-light-muted);
+}
+.onDark {
+  color: rgba(243, 238, 228, 0.7);
+}

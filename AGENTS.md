@@ -9,7 +9,7 @@ Next.js 16 App Router site in strict TypeScript, same layout as the other Terra 
 - `components/layout/` — `Nav`, `Footer`, `PagePlaceholder`.
 - `components/sections/<page>/` — page sections (home first).
 - `components/booking/` — quote flow (`QuoteWidget`).
-- `components/effects/` — `Reveal` (GSAP + IntersectionObserver).
+- `components/effects/` — `motion.ts` (scroll motion driven by `data-reveal`, `data-reveal-stagger`, `data-curb`, `data-arrive`, `data-count`, `data-parallax`) + `MotionScope`, mounted per route by `app/template.tsx`.
 - `lib/site-config.ts` — business facts (NAP, stats, memberships, socials). Single source of truth.
 - `lib/seo/pages.ts` — page registry: path, label, H1, title, description, group. Nav, footer, sitemap and metadata read from it.
 - `lib/navigation.ts` — header/footer menus built from the registry.

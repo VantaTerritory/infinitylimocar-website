@@ -1,4 +1,4 @@
-/** Home FAQ — answers from the client's redesign (kinsta home).
+/** Home FAQ: answers from the client's redesign (kinsta home).
  *  Rendered visibly AND as FAQPage JSON-LD. */
 export const HOME_FAQ = [
   {
@@ -19,7 +19,7 @@ export const HOME_FAQ = [
   {
     question: "Can I request a particular vehicle?",
     answer:
-      "Yes — including an S-Class or the 2026 Cadillac Escalade IQL. Share the full trip details so the office can confirm the right vehicle for your party and luggage.",
+      "Yes, including an S-Class or the 2026 Cadillac Escalade IQL, or a Mercedes-Maybach through a partner operator. Share the full trip details so the office can confirm the right vehicle for your party and luggage.",
   },
   {
     question: "Do you coordinate transportation outside the DC region?",

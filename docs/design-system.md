@@ -45,7 +45,24 @@ Use `<Heading level="h2" as="h3">` to decouple size from semantics.
 
 ## Layout
 
-Framed stack: rounded panels (24px) on a linen page, `--frame-gutter` around and `--frame-gap` between. Cards 16px radius, fields 12px, pills 999px.
+Full-width `<Section>` bands (ivory · quiet · onyx · oxblood) change the background edge to edge and stay square: they are backgrounds, not objects.
+
+## Radius
+
+One rounded shape language. Every object takes a step of this scale; modules never hard-code a radius.
+
+| Token | Value | Use |
+|---|---|---|
+| `--radius-pill` | 999px | buttons, chips, tabs, segmented controls, badges, small tags |
+| `--radius-round` | 50% | icon-only buttons (hero pause/play, nav menu/call), timeline dots |
+| `--radius-field` | 12px | inputs, selects, textareas, nav dropdown, small thumbs, row hover fills, default focus ring |
+| `--radius-card` | 16px | cards and photos in a card or grid (services, fleet, gallery, story, chauffeurs, map) |
+| `--radius-panel` | 24px | quote widget, quote flow container, hero photos, inset photo bands |
+
+- Photo bands (home hero film, home closing, page/service heroes) sit inset by `--frame-inset` (8–14px) from the viewport with `--radius-panel`, `overflow: hidden` so scrim, grain and parallax stay clipped.
+- An image that fills a box: the box carries the radius and `overflow: hidden` (`next/image` `fill` needs the parent to clip).
+- Divider-line lists (meet points, rows, FAQ, fleet table) stay square; only their hover fill is rounded (`--radius-field`).
+- Focus rings follow the element's radius (box-shadow or outline + offset); a bare element gets `--radius-field` through `:where(:focus-visible)`.
 
 ## Pending from the client
 

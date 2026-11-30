@@ -1,13 +1,15 @@
 /* ============================================================
-   SINGLE SOURCE OF TRUTH — business facts & shared copy.
+   SINGLE SOURCE OF TRUTH: business facts & shared copy.
    Edit here; the whole site reads from this file.
    Page-level SEO (titles/descriptions) lives in lib/seo/pages.ts.
    ============================================================ */
 
+/** One review figure across the site: Google, checked 27-nov-2026. */
+const GOOGLE_REVIEWS = { rating: "5.0", count: 297 } as const;
+
 export const siteConfig = {
   name: "Infinity Limo Car",
   legalName: "Infinity LLC dba Infinity Limo Car",
-  tagline: "Thoughtful · Precise · Personal",
   url: "https://infinitylimocar.com",
   locale: "en_US",
 
@@ -29,17 +31,18 @@ export const siteConfig = {
   serviceArea: "Washington DC · Nationwide · Worldwide",
 
   cta: {
-    quote: "Request a Quote",
+    quote: "Get a quote",
     quoteShort: "Get a quote",
     call: "Call 703-310-6160",
   },
 
-  // Home stats (wireframe). Confirm figures with the client before launch.
+  // Home/About stats: only figures the client has confirmed. Fleet size and
+  // "200+ corporate partners" stay out until AD confirms them with the client.
   stats: [
-    { value: "13+", label: "Years Experience" },
-    { value: "23+", label: "Premium Vehicles in Fleet" },
-    { value: "325+", label: "Online Reviews" },
-    { value: "200+", label: "Corporate Partners" },
+    { value: "13+", label: "Years in DC, Virginia & Maryland" },
+    { value: GOOGLE_REVIEWS.rating, label: "Google rating" },
+    { value: String(GOOGLE_REVIEWS.count), label: "Google reviews" },
+    { value: "24/7", label: "Office, replies in minutes" },
   ],
 
   // Logo strip on the home ("Member of"). Same set the live site showed as
@@ -54,10 +57,24 @@ export const siteConfig = {
     { short: "VLA", label: "Virginia Limousine Association", logo: "/images/memberships/vla.webp", width: 202, height: 200 },
     { short: "MLA", label: "Maryland Livery Association", logo: "/images/memberships/mla.webp", width: 206, height: 200 },
     { short: "PAX", label: "PAX Chauffeur Training", logo: "/images/memberships/pax.svg", width: 221, height: 221 },
-    { short: "US Small Business Chamber", label: "US Small Business Chamber of Commerce", logo: "/images/memberships/us-small-business-chamber.webp", width: 120, height: 117 },
   ],
 
-  credentials: { usdot: "3071239", wmatc: "2932" },
+  // Operating authority (Intake, question 1.2). MWAA: no permit number given
+  // by the client or on the live site, so it is listed without one.
+  credentials: {
+    usdot: "3071239",
+    fmcsaMc: "MC-61190-C",
+    wmatc: "2932",
+    virginiaDmv: "1101",
+    /** Display order for one-line credential strips. */
+    list: [
+      "USDOT 3071239",
+      "FMCSA MC-61190-C",
+      "WMATC No. 2932",
+      "Virginia DMV Operating Authority #1101",
+      "MWAA permitted",
+    ],
+  },
 
   social: {
     facebook: "https://www.facebook.com/infinitylimocar",
@@ -67,6 +84,8 @@ export const siteConfig = {
   },
 
   reviews: {
+    googleRating: GOOGLE_REVIEWS.rating,
+    googleCount: GOOGLE_REVIEWS.count,
     google: "https://www.google.com/maps/place/Infinity+Limo+Car/data=!4m2!3m1!1s0x0:0xdf2ba726ad0c5f1d",
     yelp: "https://www.yelp.com/biz/infinity-limo-car-springfield-4",
   },

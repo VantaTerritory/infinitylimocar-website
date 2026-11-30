@@ -2,22 +2,40 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Button from "@/components/ui/Button";
 import Logo from "@/components/ui/Logo";
 import { MAIN_NAV } from "@/lib/navigation";
+import { SITE_PAGES } from "@/lib/seo/pages";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils/cn";
 import styles from "./Nav.module.css";
 
+/** The bar sits transparent on the hero of every registered page that opens
+ *  with a dark photo hero (home, PageHero, ServiceHero). Not on the pages that
+ *  open on a light band, nor on unregistered paths (404). */
+const LIGHT_TOP = new Set(["/get-a-quote", "/arlington-cemetery-professional-funeral-transportation-in-washington-dc"]);
+const OVERLAY_PATHS = new Set(SITE_PAGES.map((p) => p.path).filter((p) => !LIGHT_TOP.has(p)));
+
+function subscribeScroll(cb: () => void) {
+  window.addEventListener("scroll", cb, { passive: true });
+  return () => window.removeEventListener("scroll", cb);
+}
+const getScrolled = () => window.scrollY > 24;
+
 /**
- * Header from the wireframe: ivory pill bar, segmented menu in the middle,
- * phone + "Get a quote" on the right. Each menu item is a link to its hub plus
- * a mega panel (hover on desktop, click/keyboard via the same button).
- * Mobile: mark + Call + burger, full-height sheet with the same tree.
+ * Header: a full-width bar with the links in a floating capsule (v3: onyx
+ * 60% + blur over the hero, sand on ivory pages; the current page is a gold
+ * pill) and a solid gold "Get a quote". On pages that open with an onyx hero
+ * (home) the bar is transparent over the media and turns onyx 92% after 24px
+ * of scroll; elsewhere it is a solid ivory bar.
+ * Each menu item is a link to its hub plus a mega panel (hover on desktop,
+ * click/keyboard via the same button). Mobile: mark + Call + burger,
+ * full-height sheet with the same tree.
  */
 export default function Nav() {
   const pathname = usePathname();
+  const scrolled = useSyncExternalStore(subscribeScroll, getScrolled, () => false);
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
@@ -56,13 +74,25 @@ export default function Nav() {
   };
 
   const active = MAIN_NAV.find((item) => item.label === open && item.columns.length > 0);
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const overlay = OVERLAY_PATHS.has(path);
+  // Dark bar: over the hero (transparent at the top, onyx once scrolled).
+  const dark = overlay && !mobileOpen;
 
   return (
-    <header className={styles.header}>
-      <div className="frame">
+    <header
+      data-nav-overlay={overlay && path !== "/" ? "" : undefined}
+      className={cn(
+        styles.header,
+        overlay && styles.overlay,
+        dark ? styles.dark : styles.light,
+        dark && (scrolled || active) && styles.solid
+      )}
+    >
+      <div className="container">
         <div className={styles.bar} onMouseLeave={leave}>
-          <Link href="/" className={styles.brand} aria-label={`${siteConfig.name} — home`}>
-            <Logo variant="legacy" priority className={styles.logoDesktop} />
+          <Link href="/" className={styles.brand} aria-label={`${siteConfig.name}, home`}>
+            <Logo variant="legacy" onDark={dark} priority className={styles.logoDesktop} />
             <Logo variant="mark" className={styles.logoMobile} />
           </Link>
 
@@ -105,7 +135,7 @@ export default function Nav() {
             <a href={`tel:${siteConfig.phone.tel}`} className={styles.phone}>
               {siteConfig.phone.display}
             </a>
-            <Button href="/get-a-quote" variant="dark" size="sm" arrow className={styles.cta}>
+            <Button href="/get-a-quote" variant="primary" size="sm" arrow className={styles.cta}>
               {siteConfig.cta.quoteShort}
             </Button>
             <a href={`tel:${siteConfig.phone.tel}`} className={styles.roundBtn}>
@@ -153,7 +183,7 @@ export default function Nav() {
 
       {/* ─── Mobile sheet ─── */}
       <div className={cn(styles.sheet, mobileOpen && styles.sheetOpen)} hidden={!mobileOpen}>
-        <nav aria-label="Mobile" className="frame">
+        <nav aria-label="Mobile" className="container">
           <ul className={styles.sheetList}>
             {MAIN_NAV.map((item) => {
               const expanded = mobileSection === item.label;

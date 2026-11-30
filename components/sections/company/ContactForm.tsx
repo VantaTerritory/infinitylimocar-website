@@ -135,11 +135,11 @@ export default function ContactForm() {
         <textarea {...control("message")} onChange={set("message")} rows={5} className={cn(styles.control, styles.textarea)} required />
       )}
       <div className={styles.footer}>
-        <Button type="submit" variant="dark" disabled={status === "sending"} aria-disabled={status === "sending"}>
+        <Button type="submit" variant="primary" size="lg" block disabled={status === "sending"} aria-disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message"}
         </Button>
         <p className={styles.hint}>
-          Planning a trip? <Link href="/get-a-quote">Request a quote</Link> — it asks for everything dispatch needs.
+          Planning a trip? <Link href="/get-a-quote">Request a quote</Link>: it asks for everything dispatch needs.
         </p>
       </div>
       <div aria-live="polite">
