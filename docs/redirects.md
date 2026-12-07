@@ -25,6 +25,17 @@ Rule: keep the live slug whenever the page exists in the new site (no redirect a
 | `/booking/` | `/get-a-quote/` | 308 | active | |
 | `/request-a-quote-test/` | `/get-a-quote/` | 308 | active | Test page on the live site. |
 | `/fleet-2/` | `/fleet/` | 308 | active | Duplicate fleet page. |
+| `/category/{airport-transportation, business-travel-tips, chauffeur-washington-dc, corporate-transfers, limo-service-tips, limousine-insights, transportation-insights, trends-and-technology, wedding-transportation}/` (9) | `/blog/` | 308 | active | WordPress category archives (7 Dec 2026). |
+| `/author/andresterritoryco-com/` | `/about-us/` | 308 | active | Author archive (noindex on the live site). |
+| `/about/`, `/book/` | `/about-us/`, `/get-a-quote/` | 308 | active | Shortcuts the WordPress already redirects. |
+| `/feed/`, `/<post>/feed/` | `/blog/`, `/<post>/` | 308 | active | RSS feeds. |
+| `/sitemaps.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`, `/{post,page,category,e-floating-buttons}-sitemap1.xml`, `/author.xml` | `/sitemap.xml` | 308 | active | WordPress sitemaps (Search Console has `/sitemaps.xml`). |
+
+## Blog posts: migrated at the same URLs (7 Dec 2026)
+
+The 9 WordPress posts live on at their root URLs (`lib/content/blog/`, one `app/<slug>/` folder each), with `/blog/` as the new index: `/avoiding-limo-service-mistakes/`, `/best-practices-for-scheduling-airport-transportation-in-advance/`, `/selecting-right-car-service-washington-dc/`, `/black-car-service-washington-dc-worth-splurge/`, `/true-expenses-limo-service-washington-dc/`, `/choosing-limo-service-washington-dc-special-events/`, `/why-infinity-limo-car-is-your-best-choice-for-corporate-travel-services-in-dc/`, `/experience-luxury-the-ultimate-guide-to-wedding-transportation-with-infinity-limo-car/`, `/top-10-reasons-to-choose-infinity-limo-car-for-your-airport-transportation-in-washington-dc/`.
+
+Production-build check (7 Dec 2026): all 68 URLs of the WordPress sitemaps resolve, 33 with 200 at the same URL and 35 with one 308 to a 200. No 404s, no chains.
 | `/limo-and-black-car-service-in-{arlington, alexandria, mclean, reston, fairfax, centreville, ashburn, quantico, triangle}-virginia/` (9) | `/areas/limousine-and-car-service-in-virginia/` | 308 | active, **interim** | Until Tupac's redirect map arrives or the city template is rebuilt with these slugs. |
 | `/limo-and-black-car-service-in-{bethesda, hyattsville, crofton, kensington, annapolis, rockville, bowie, gaithersburg, laurel, silver-spring, clinton, north-potomac}-maryland/` (12) | `/maryland-chauffeured-transportation/` | 308 | active, **interim** | Same. None of the 12 is in Baltimore, so the statewide hub. |
 
@@ -35,18 +46,7 @@ Local check of the 49 live pages: 24 return 200 with the same slug, 25 redirect 
 | Old URL | New URL | Type | Status | Notes |
 |---|---|---|---|---|
 | City pages (21, above) | Tupac's map | 308 or rebuilt slug | **pending: Tupac's redirect map** | Replace the interim state-hub redirects when the map arrives. |
-| `/avoiding-limo-service-mistakes/` | to decide | 308 or migrate | **pending: blog** | 404 today. Suggested if the blog is not migrated: `/services/`. |
-| `/best-practices-for-scheduling-airport-transportation-in-advance/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/airport-pick-and-drop-in-washington-dc/`. |
-| `/selecting-right-car-service-washington-dc/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/services/`. |
-| `/black-car-service-washington-dc-worth-splurge/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/executive-car-service-washington-dc/`. |
-| `/true-expenses-limo-service-washington-dc/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/get-a-quote/`. |
-| `/choosing-limo-service-washington-dc-special-events/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/event-transportation-washington-dc/`. |
-| `/why-infinity-limo-car-is-your-best-choice-for-corporate-travel-services-in-dc/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/corporate-travel-services-in-washington-dc/`. |
-| `/experience-luxury-the-ultimate-guide-to-wedding-transportation-with-infinity-limo-car/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/wedding-transportation-in-washington-dc/`. |
-| `/top-10-reasons-to-choose-infinity-limo-car-for-your-airport-transportation-in-washington-dc/` | to decide | 308 or migrate | **pending: blog** | Suggested: `/airport-pick-and-drop-in-washington-dc/`. |
-| `/category/{airport-transportation, business-travel-tips, chauffeur-washington-dc, corporate-transfers, limo-service-tips, limousine-insights, transportation-insights, trends-and-technology, wedding-transportation}/` (9) | to decide | 308 | **pending: blog** | 404 today. If the blog is not migrated, one 308 per category to the closest service, or to `/`. |
 
-Suggested destinations are a proposal, not implemented: the decision (migrate the posts or redirect) is with the client / Tupac's map.
 
 ## New URLs with no WordPress equivalent
 

@@ -110,6 +110,8 @@ export const siteConfig = {
     googleCount: GOOGLE_REVIEWS.count,
     google: "https://www.google.com/maps/place/Infinity+Limo+Car/data=!4m2!3m1!1s0x0:0xdf2ba726ad0c5f1d",
     yelp: "https://www.yelp.com/biz/infinity-limo-car-springfield-4",
+    // Linked from the live WordPress footer (ported 7 Dec 2026).
+    tripadvisor: "https://www.tripadvisor.com/Attraction_Review-g28970-d10272257-Reviews-Infinity_Limo_Car-Washington_DC_District_of_Columbia.html",
   },
 } as const;
 

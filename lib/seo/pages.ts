@@ -44,99 +44,111 @@ const brand = siteConfig.name;
  */
 type Entry = [path: string, label: string, h1: string, description: string, group: PageGroup, extra?: Partial<SitePage>];
 
+/** Destination meta description, kept within ~160 characters: the list of
+ *  places is dropped when it would push it past that. */
+function destinationDescription(d: (typeof DESTINATIONS)[number]): string {
+  const tail = "booked through Infinity Limo Car and operated by vetted local affiliates.";
+  if (d.kind === "airport") {
+    const full = `Chauffeured airport transfers at ${d.airports}, ${tail}`;
+    return full.length <= 160 ? full : `Chauffeured airport transfers in ${d.name}, ${tail}`;
+  }
+  const full = `Chauffeured car service in ${d.name} (${d.places}), ${tail}`;
+  if (full.length <= 160) return full;
+  const short = `Chauffeured car service in ${d.name}, ${tail}`;
+  return `${short} One point of contact.`.length <= 160 ? `${short} One point of contact.` : short;
+}
+
 const ENTRIES: Entry[] = [
   // ─── Core ───
   ["/", "Home", "Luxury Car Service & Chauffeur Service",
-    "Luxury car service, airport transfers and group transportation in Washington DC, Virginia and Maryland, with a 24/7 office and nationwide service through vetted affiliates.", "core",
+    "Luxury car service, airport transfers and group transportation in Washington DC, Virginia and Maryland, with a 24/7 office and nationwide service via affiliates.", "core",
     { title: `Luxury Car Service & Chauffeur Service in Washington DC | ${brand}` }],
   ["/get-a-quote", "Get a Quote", "Request a Quote",
-    "Request a quote for airport transfers, hourly chauffeur service, corporate and group transportation.", "core"],
+    "Request a quote for airport transfers, hourly chauffeur service, corporate travel and group transportation in Washington DC. Our office replies 24/7.", "core"],
   ["/thank-you", "Thank You", "Thank you for your quote request",
     "We received your quote request.", "core", { noindex: true, inSitemap: false }],
 
   // ─── Services ───
   ["/services", "Services", "Chauffeured Transportation Services",
-    "Point-to-point, hourly, corporate, group and special-occasion chauffeured transportation in the DC region.", "services"],
+    "Airport transfers, point-to-point, hourly, corporate, group, event and wine tour transportation with professional chauffeurs across Washington DC, VA and MD.", "services"],
   ["/point-to-point-transportation", "Point-to-Point", "Point-to-Point Car Service",
-    "Door-to-door chauffeured transfers across Washington DC, Virginia and Maryland.", "services"],
+    "Door-to-door chauffeured transfers between homes, hotels, offices and venues across Washington DC, Northern Virginia and Maryland. Quoted per trip.", "services"],
   ["/hourly-as-directed-chauffeur-service", "Hourly / As Directed", "Hourly & As-Directed Chauffeur Service",
-    "A chauffeur and vehicle at your disposal by the hour, for meetings, errands and multi-stop days.", "services"],
+    "Book a chauffeur and vehicle by the hour in Washington DC for meetings, errands and multi-stop days. Your driver waits and adapts as plans change.", "services"],
   ["/charter-bus-service-washington-dc", "Charter Bus", "Charter Bus Service in Washington DC",
-    "Charter buses and motor coaches for groups, events and corporate programs.", "services"],
+    "Charter buses and motor coaches in Washington DC for groups, conferences, events and corporate programs, coordinated by one point of contact.", "services"],
   ["/washingtondc-city-tour-private", "Private Tours", "Private Tours of Washington DC",
-    "Private chauffeured tours of Washington DC monuments, museums and neighborhoods.", "services"],
+    "Private chauffeured tours of Washington DC: monuments, museums, embassies and neighborhoods at your own pace, in a sedan, SUV or Sprinter.", "services"],
   ["/wedding-transportation-in-washington-dc", "Weddings", "Wedding Transportation in Washington DC",
-    "Wedding limousines and guest shuttles for the couple, the bridal party and guests.", "services"],
+    "Wedding transportation in Washington DC: limousines and SUVs for the couple, Sprinters and shuttles for the bridal party and guests, on a set timeline.", "services"],
   ["/prom-services-in-washington-dc", "Prom", "Prom Limo Service in Washington DC",
-    "Safe, licensed prom limousine and party vehicle service.", "services"],
+    "Prom limo and SUV service in Washington DC, Virginia and Maryland with licensed, professional chauffeurs and pickup and return times set in advance.", "services"],
   ["/wine-tour-services-in-washington-dc", "Wine Tours", "Wine Tours from Washington DC",
-    "Chauffeured wine tours to Virginia and Maryland wineries.", "services"],
+    "Private chauffeured wine tours from Washington DC to Virginia and Maryland wineries, in a sedan, SUV or Sprinter, with your chauffeur for the whole day.", "services"],
   ["/arlington-cemetery-professional-funeral-transportation-in-washington-dc", "Funeral & Memorial", "Funeral & Memorial Transportation",
-    "Respectful funeral and memorial transportation, including Arlington National Cemetery.", "services"],
+    "Private transportation for families and guests attending a funeral or memorial at Arlington National Cemetery. Plan hotel, airport and return trips.", "services"],
   ["/event-transportation-washington-dc", "Events & Sports", "Event Transportation in Washington DC",
-    "Chauffeured rides to Commanders and Ravens games, concerts, galas and holiday parties, with the return pickup planned before the event.", "services"],
+    "Private rides in Washington DC for Commanders and Ravens games, concerts, galas and holiday parties, with group pickups and return trips planned ahead.", "services"],
 
   // ─── Corporate ───
   ["/corporate-travel-services-in-washington-dc", "Corporate", "Corporate Transportation in Washington DC",
-    "Executive car service, corporate accounts, roadshows, meetings and conventions.", "corporate"],
+    "Executive car service in Washington DC for airport transfers, meetings, conferences, roadshows and multi-stop business itineraries, with corporate accounts.", "corporate"],
   ["/executive-car-service-washington-dc", "Executive", "Executive Car Service",
-    "Discreet executive car service for leaders and their visitors.", "corporate"],
+    "Discreet executive car service in Washington DC for leaders, board members and visiting guests, with experienced chauffeurs and a 24/7 office.", "corporate"],
   ["/corporate-transportation-accounts", "Corporate Accounts", "Corporate Transportation Accounts",
-    "Centralized booking, billing and reporting for company travel.", "corporate"],
+    "Corporate transportation accounts in Washington DC: centralized booking for assistants and travel managers, consolidated billing and one contact.", "corporate"],
   ["/corporate-roadshow-transportation", "Roadshows", "Corporate Roadshow Transportation",
-    "Tight multi-meeting roadshow schedules handled by one coordinator.", "corporate"],
+    "Roadshow transportation in Washington DC and beyond: tight multi-meeting schedules, a dedicated chauffeur and one coordinator for every change.", "corporate"],
   ["/employee-transportation-services", "Employee Transportation", "Employee Transportation Services",
-    "Recurring employee shuttles and commuter programs.", "corporate"],
+    "Employee transportation in Washington DC, Virginia and Maryland: recurring shuttles and commuter programs for your staff, on a reliable schedule.", "corporate"],
   ["/meetings-conferences-transportation", "Meetings", "Meetings & Conference Transportation",
-    "Ground transportation for meetings, offsites and conferences.", "corporate"],
+    "Ground transportation for meetings, offsites and conferences in Washington DC: airport arrivals, hotel shuttles and VIP cars from one coordinator.", "corporate"],
   ["/convention-transportation-washington-dc", "Conventions", "Convention Transportation in Washington DC",
-    "Shuttles and multi-vehicle programs for conventions and large events.", "corporate"],
+    "Convention transportation in Washington DC: shuttle loops, multi-vehicle programs and VIP transfers for associations, planners and large events.", "corporate"],
 
   // ─── Group ───
   ["/group-transportation-in-washington-dc", "Group", "Group Transportation in Washington DC",
-    "Sprinter vans, minibuses and motor coaches for groups of every size.", "group"],
+    "Group transportation in Washington DC with Sprinter vans, minibuses and motor coaches for teams, families, weddings and events of every size.", "group"],
   ["/hotel-event-shuttle-service", "Hotel & Event Shuttles", "Hotel & Event Shuttle Service",
-    "Scheduled shuttle loops for hotels, events and venues.", "group"],
+    "Scheduled hotel and event shuttle service in Washington DC: loops between hotels, venues and airports for conferences, weddings and corporate events.", "group"],
   ["/shuttle-service-and-contract-services-in-washington-dc", "Shuttle & Contract Service", "Shuttle & Contract Service",
-    "Long-term contract shuttle service for campuses, companies and institutions.", "group"],
+    "Long-term contract shuttle service in Washington DC for campuses, companies and institutions, with dedicated vehicles and a schedule you can rely on.", "group"],
 
   // ─── Airports ───
   ["/airport-pick-and-drop-in-washington-dc", "Airport", "Airport Car Service at DCA, IAD & BWI",
-    "Airport car service to and from Reagan National, Dulles and BWI, plus FBOs and Union Station.", "airports"],
+    "Book private airport pickup and drop-off for DCA, IAD and BWI. Chauffeured transfers with flight tracking across Washington DC, Virginia and Maryland.", "airports"],
   ["/dca-airport-limousine-car-service", "DCA (Washington National)", "DCA Airport Limo & Car Service",
-    "Chauffeured transfers to and from Ronald Reagan Washington National Airport (DCA).", "airports"],
+    "DCA airport car and limo service to and from Reagan National Airport, with flight tracking, meet and greet at baggage claim or curbside pickup.", "airports"],
   ["/iad-airport-limo-car-service", "IAD (Washington Dulles)", "IAD Airport Limo & Car Service",
-    "Chauffeured transfers to and from Washington Dulles International Airport (IAD).", "airports"],
+    "IAD airport car and limo service to and from Washington Dulles, with flight tracking, meet and greet in the arrivals area or curbside pickup.", "airports"],
   ["/bwi-airport-limo-car-service", "BWI (Baltimore/Washington)", "BWI Airport Limo & Car Service",
-    "Chauffeured transfers to and from Baltimore/Washington International Airport (BWI).", "airports"],
+    "BWI airport car and limo service to and from Baltimore/Washington International, with flight tracking and meet and greet or curbside pickup.", "airports"],
   ["/private-aviation-fbo-transportation", "Private Aviation / FBO", "Private Aviation & FBO Transportation",
-    "Planeside and FBO transfers for private aviation across the DC region.", "airports"],
+    "Private aviation and FBO transportation across the DC region, including Signature Aviation: lobby pickups, tail numbers and planeside timing.", "airports"],
   ["/washington-union-station-car-service", "Union Station", "Washington Union Station Car Service",
-    "Chauffeured pickups and drop-offs at Washington Union Station.", "airports"],
+    "Car service at Washington Union Station: chauffeured pickups and drop-offs for Amtrak and MARC travelers, timed to your train and agreed meeting point.", "airports"],
 
   // ─── Locations ───
   ["/areas", "Areas", "Areas We Serve",
-    "Car and limousine service across Washington DC, Northern Virginia and Maryland.", "locations"],
+    "Car and limousine service across our main areas, Washington DC, Northern Virginia and Maryland, plus long-distance and nationwide trips through affiliates.", "locations"],
   ["/areas/limousine-and-car-services-in-washington-dc", "Washington DC", "Limousine & Car Service in Washington DC",
-    "Car service and limousine service across Washington DC.", "locations"],
+    "Car service and limousine service across Washington DC: hotels, government offices, embassies, event venues and every neighborhood, 24/7.", "locations"],
   ["/areas/limousine-and-car-service-in-virginia", "Virginia", "Limousine & Car Service in Virginia",
-    "Car service across Arlington, Alexandria, Fairfax, Tysons, Reston and Northern Virginia.", "locations"],
+    "Car and limo service across Northern Virginia: Arlington, Alexandria, Fairfax, Tysons, McLean, Reston, Herndon, Ashburn, Leesburg and nearby cities.", "locations"],
   ["/areas/limousine-and-car-services-in-baltimore", "Baltimore", "Limousine & Car Service in Baltimore",
-    "Car and limousine service across Baltimore, BWI and the Inner Harbor.", "locations"],
+    "Car and limousine service in Baltimore, BWI and the Inner Harbor, with chauffeured transfers to Washington DC, Annapolis and the rest of Maryland.", "locations"],
   ["/maryland-chauffeured-transportation", "Maryland", "Maryland Chauffeured Transportation",
-    "Car service across Bethesda, Annapolis, Baltimore and Maryland.", "locations"],
+    "Chauffeured car service across Maryland: Bethesda, Rockville, Potomac, Silver Spring, National Harbor, Gaithersburg, Annapolis and Baltimore.", "locations"],
 
   // ─── Nationwide & Worldwide ───
   ["/nationwide-worldwide-chauffeured-transportation", "Nationwide & Worldwide", "Nationwide & Worldwide Chauffeured Transportation",
-    "Chauffeured service across the US, Canada, Europe, the Middle East and Asia-Pacific through vetted affiliates.", "worldwide"],
+    "Chauffeured service across the US, Canada, Europe, the Middle East and Asia-Pacific through vetted affiliates, booked with one point of contact.", "worldwide"],
   // Destination pages (app/[destination]): generated from lib/data/destinations.ts.
   ...DESTINATIONS.map((d): Entry => [
     `/${d.slug}`,
     d.label,
     d.h1,
-    d.kind === "airport"
-      ? `Chauffeured transfers at ${d.airports}, coordinated by Infinity Limo Car with vetted local affiliates.`
-      : `Chauffeured car service in ${d.name} (${d.places}), coordinated by Infinity Limo Car with vetted local affiliates.`,
+    destinationDescription(d),
     "worldwide",
   ]),
 
@@ -149,21 +161,24 @@ const ENTRIES: Entry[] = [
   ["/about-us", "About", "About Infinity Limo Car",
     "A Springfield, VA chauffeured transportation company with a 24/7 office, serving Washington DC, Virginia and Maryland for over a decade.", "about"],
   ["/safety-professional-chauffeurs", "Safety & Chauffeurs", "Safety & Professional Chauffeurs",
-    "Licensed, trained chauffeurs, many with six to eight years at Infinity, and the credentials behind our operation.", "about"],
+    "Licensed, trained chauffeurs, many with six to eight years at Infinity, and the operating authority behind our service: USDOT, FMCSA, WMATC and MWAA.", "about"],
   ["/memberships-affiliations", "Memberships", "Memberships & Affiliations",
-    "Operating authority, professional associations, chambers of commerce and hospitality memberships.", "about"],
+    "Infinity Limo Car memberships and affiliations: operating authority, professional associations, chambers of commerce and hospitality organizations.", "about"],
   ["/affiliate-program", "Affiliate Program", "Affiliate & Partner Program",
-    "Partner with Infinity Limo Car: affiliate operators, travel advisors and planners.", "about"],
+    "Partner with Infinity Limo Car in Washington DC: affiliate operators sending trips into DC, travel advisors and planners. 24/7 office and fast replies.", "about"],
   ["/testimonials", "Testimonials", "Testimonials",
-    "What our clients say about Infinity Limo Car.", "about"],
+    "Read what clients say about Infinity Limo Car: real Google reviews about our airport, corporate, wedding and event transportation in Washington DC.", "about"],
+  ["/blog", "Blog", "Limo & Car Service Blog",
+    "Guides on airport transfers, corporate travel, weddings, special events and limo costs in Washington DC, Virginia and Maryland, from Infinity Limo Car.", "about",
+    { title: `Limo & Car Service Blog for Washington DC | ${brand}` }],
   ["/contact", "Contact", "Contact Us",
-    "Call, email or visit Infinity Limo Car in Springfield, VA.", "about"],
+    "Contact Infinity Limo Car in Springfield, VA: call 703-310-6160 or email our 24/7 office for airport, corporate, group and event transportation.", "about"],
 
   // ─── Legal ───
   ["/privacy-and-policy", "Privacy Policy", "Privacy Policy",
-    "How Infinity Limo Car collects and uses personal information.", "legal"],
+    "How Infinity Limo Car collects, uses and protects the personal information you share through this website, our quote form and our booking process.", "legal"],
   ["/terms-and-conditions", "Terms & Conditions", "Terms & Conditions",
-    "Terms and conditions of service.", "legal"],
+    "Terms and conditions that apply to the use of this website and to chauffeured transportation booked with Infinity Limo Car in Washington DC.", "legal"],
 ];
 
 export const SITE_PAGES: SitePage[] = ENTRIES.map(([path, label, h1, description, group, extra]) => ({
@@ -193,6 +208,16 @@ export function pageUrl(page: SitePage): string {
 /** trailingSlash is on (WordPress URL continuity). */
 export const canonicalPath = (path: string) => (path === "/" ? "/" : `${path}/`);
 
+/** Share image for every page (real session photo, 1200×630). A page's own
+ *  `openGraph` replaces the layout's, so each one has to carry it. Rename the
+ *  file when replacing it (30-day media cache, see next.config.mjs). */
+export const SHARE_IMAGE = {
+  url: "/images/og/infinity-limo-car-fleet-washington-dc.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Infinity Limo Car fleet in the Washington DC area: Lincoln Navigator and executive sedans",
+};
+
 /** Metadata for a registered route: `export const metadata = pageMetadata("/fleet")`. */
 export function pageMetadata(path: string): Metadata {
   const page = getPage(path);
@@ -208,6 +233,13 @@ export function pageMetadata(path: string): Metadata {
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.description,
+      images: [SHARE_IMAGE.url],
     },
   };
 }

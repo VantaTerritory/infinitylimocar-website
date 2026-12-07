@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Button from "@/components/ui/Button";
 import Logo from "@/components/ui/Logo";
+import { BLOG_NAV_PATHS } from "@/lib/content/blog/slugs";
 import { MAIN_NAV } from "@/lib/navigation";
 import { SITE_PAGES } from "@/lib/seo/pages";
 import { siteConfig } from "@/lib/site-config";
@@ -13,9 +14,10 @@ import styles from "./Nav.module.css";
 
 /** The bar sits transparent on the hero of every registered page that opens
  *  with a dark photo hero (home, PageHero, ServiceHero). Not on the pages that
- *  open on a light band, nor on unregistered paths (404). */
+ *  open on a light band, nor on unregistered paths (404). Blog pages open on
+ *  the onyx BlogHeader band. */
 const LIGHT_TOP = new Set(["/get-a-quote", "/arlington-cemetery-professional-funeral-transportation-in-washington-dc"]);
-const OVERLAY_PATHS = new Set(SITE_PAGES.map((p) => p.path).filter((p) => !LIGHT_TOP.has(p)));
+const OVERLAY_PATHS = new Set([...SITE_PAGES.map((p) => p.path).filter((p) => !LIGHT_TOP.has(p)), ...BLOG_NAV_PATHS]);
 
 function subscribeScroll(cb: () => void) {
   window.addEventListener("scroll", cb, { passive: true });

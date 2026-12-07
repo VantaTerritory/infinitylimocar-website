@@ -1,0 +1,53 @@
+.band {
+  position: relative;
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+}
+/* Lip of the ivory sheet that follows, rising over the band (as PageHero). */
+.band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--sheet-overlap);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--bg-page);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .band::after {
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+}
+.inner {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding-block: calc(48px + var(--nav-offset, 0px)) calc(var(--sheet-overlap) + 40px);
+}
+/* Room for the photo the article lifts over the band edge. */
+.rise {
+  padding-bottom: clamp(120px, 14vw, 200px);
+}
+.title {
+  max-width: 24ch;
+  font-size: var(--type-h2);
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 60ch;
+  font-size: var(--type-lead);
+  line-height: 1.55;
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 1000px) {
+  .inner {
+    gap: 18px;
+    padding-top: calc(80px + var(--nav-offset, 0px));
+  }
+}

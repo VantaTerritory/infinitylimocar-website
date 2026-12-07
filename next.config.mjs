@@ -47,6 +47,22 @@ const LEGACY_REDIRECTS = [
   { source: "/booking", destination: "/get-a-quote/" },
   { source: "/request-a-quote-test", destination: "/get-a-quote/" },
   { source: "/fleet-2", destination: "/fleet/" },
+  // WordPress archives (audit 7 Dec 2026): the 9 categories and the author
+  // page have no counterpart; their posts live on at the same URLs.
+  { source: "/category/:slug*", destination: "/blog/" },
+  { source: "/author/:slug*", destination: "/about-us/" },
+  // Shortcuts the WordPress redirects today.
+  { source: "/about", destination: "/about-us/" },
+  { source: "/book", destination: "/get-a-quote/" },
+  // RSS feeds (sitewide and per post) and WordPress sitemaps (Search Console
+  // has /sitemaps.xml submitted).
+  { source: "/feed", destination: "/blog/" },
+  { source: "/:path*/feed", destination: "/:path*/" },
+  { source: "/sitemaps.xml", destination: "/sitemap.xml" },
+  { source: "/sitemap_index.xml", destination: "/sitemap.xml" },
+  { source: "/wp-sitemap.xml", destination: "/sitemap.xml" },
+  { source: "/:name(post|page|category|e-floating-buttons)-sitemap:n(\\d*).xml", destination: "/sitemap.xml" },
+  { source: "/author.xml", destination: "/sitemap.xml" },
 ];
 
 const SECURITY_HEADERS = [

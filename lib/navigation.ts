@@ -226,6 +226,7 @@ export const MAIN_NAV: NavItem[] = [
           { label: "Memberships & Credentials", href: "/memberships-affiliations" },
           { label: "Affiliate & Partner Program", href: "/affiliate-program" },
           { label: "Client Testimonials", href: "/testimonials" },
+          { label: "Blog", href: "/blog" },
           { label: "Contact", href: "/contact" },
         ],
       },
@@ -236,7 +237,7 @@ export const MAIN_NAV: NavItem[] = [
 export const FOOTER_NAV: NavColumn[] = [
   {
     title: { label: "Company", href: "/about-us" },
-    links: ["/about-us", "/safety-professional-chauffeurs", "/testimonials", "/contact"].map(link),
+    links: ["/about-us", "/safety-professional-chauffeurs", "/testimonials", "/blog", "/contact"].map(link),
   },
   {
     title: { label: "Services", href: "/services" },
