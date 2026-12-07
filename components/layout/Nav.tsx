@@ -32,8 +32,9 @@ const getScrolled = () => window.scrollY > 24;
  * (home) the bar is transparent over the media and turns onyx 92% after 24px
  * of scroll; elsewhere it is a solid ivory bar.
  * Each menu item is a link to its hub plus a mega panel (hover on desktop,
- * click/keyboard via the same button). Mobile: mark + Call + burger,
- * full-height sheet with the same tree.
+ * click/keyboard via the same button). Mobile: mark + the same "Get a quote" button as desktop + burger,
+ * floating dark panel under the bar with the same tree (accordion), in the
+ * site's tokens; tap outside, Escape or the burger closes it.
  */
 export default function Nav() {
   const pathname = usePathname();
@@ -79,7 +80,7 @@ export default function Nav() {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const overlay = OVERLAY_PATHS.has(path);
   // Dark bar: over the hero (transparent at the top, onyx once scrolled).
-  const dark = overlay && !mobileOpen;
+  const dark = overlay;
 
   return (
     <header
@@ -140,9 +141,6 @@ export default function Nav() {
             <Button href="/get-a-quote" variant="primary" size="sm" arrow className={styles.cta}>
               {siteConfig.cta.quoteShort}
             </Button>
-            <a href={`tel:${siteConfig.phone.tel}`} className={styles.roundBtn}>
-              Call
-            </a>
             <button
               type="button"
               className={cn(styles.roundBtn, styles.burger)}
@@ -183,63 +181,84 @@ export default function Nav() {
         </div>
       </div>
 
-      {/* ─── Mobile sheet ─── */}
-      <div className={cn(styles.sheet, mobileOpen && styles.sheetOpen)} hidden={!mobileOpen}>
-        <nav aria-label="Mobile" className="container">
-          <ul className={styles.sheetList}>
-            {MAIN_NAV.map((item) => {
-              const expanded = mobileSection === item.label;
-              return (
-                <li key={item.label} className={styles.sheetItem}>
-                  {item.columns.length > 0 ? (
-                    <>
-                      <button
-                        type="button"
-                        className={styles.sheetTrigger}
-                        aria-expanded={expanded}
-                        onClick={() => setMobileSection(expanded ? null : item.label)}
+      {/* ─── Mobile menu: floating panel under the bar (feedback 7 dic) ─── */}
+      {mobileOpen ? (
+        <div className={styles.sheet}>
+          <button
+            type="button"
+            className={styles.scrim}
+            aria-label="Close menu"
+            tabIndex={-1}
+            onClick={() => setMobileOpen(false)}
+          />
+          <nav aria-label="Mobile" className={styles.panel}>
+            <ul className={styles.sheetList}>
+              {MAIN_NAV.map((item) => {
+                const expanded = mobileSection === item.label;
+                const isCurrent = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const subId = `${panelId}-m-${item.label.toLowerCase()}`;
+                return (
+                  <li key={item.label}>
+                    {item.columns.length > 0 ? (
+                      <>
+                        <button
+                          type="button"
+                          className={cn(styles.sheetTrigger, isCurrent && styles.sheetCurrent)}
+                          aria-expanded={expanded}
+                          aria-controls={subId}
+                          onClick={() => setMobileSection(expanded ? null : item.label)}
+                        >
+                          {item.label}
+                          <svg
+                            className={cn(styles.chevron, expanded && styles.chevronOpen)}
+                            viewBox="0 0 24 24"
+                            width="18"
+                            height="18"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </button>
+                        {expanded ? (
+                          <div id={subId} className={styles.sheetSub}>
+                            {item.columns.map((col) => (
+                              <div key={col.title.label}>
+                                <Link href={col.title.href} className={styles.sheetSubTitle}>
+                                  {col.title.label}
+                                </Link>
+                                <ul>
+                                  {col.links.map((l) => (
+                                    <li key={l.label}>
+                                      <Link href={l.href}>{l.label}</Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        ) : null}
+                      </>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={cn(styles.sheetTrigger, isCurrent && styles.sheetCurrent)}
+                        aria-current={isCurrent ? "page" : undefined}
                       >
                         {item.label}
-                        <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-                      </button>
-                      {expanded ? (
-                        <div className={styles.sheetSub}>
-                          {item.columns.map((col) => (
-                            <div key={col.title.label}>
-                              <Link href={col.title.href} className={styles.sheetSubTitle}>
-                                {col.title.label}
-                              </Link>
-                              <ul>
-                                {col.links.map((l) => (
-                                  <li key={l.label}>
-                                    <Link href={l.href}>{l.label}</Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
-                        </div>
-                      ) : null}
-                    </>
-                  ) : (
-                    <Link href={item.href} className={styles.sheetTrigger}>
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          <div className={styles.sheetActions}>
-            <Button href="/get-a-quote" variant="primary" size="lg" block>
-              {siteConfig.cta.quote}
-            </Button>
-            <Button href={`tel:${siteConfig.phone.tel}`} variant="outline" size="lg" block>
-              {siteConfig.cta.call}
-            </Button>
-          </div>
-        </nav>
-      </div>
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <a href={`tel:${siteConfig.phone.tel}`} className={styles.sheetCall}>
+              <span>24/7 office</span>
+              <span className={styles.sheetPhone}>{siteConfig.phone.display}</span>
+            </a>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

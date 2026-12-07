@@ -197,20 +197,27 @@
   color: var(--text-on-dark);
 }
 
-/* Mobile: each column is a wrapped line of links, not a tall list. */
+/* Mobile: link columns two by two, each link on its own row (feedback
+   7 dic: wrapped lines of links read as confusing). Brand and contact span
+   the full width. */
 @media (max-width: 899px) {
-  .col {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .brand,
+  .contact {
+    grid-column: 1 / -1;
   }
   .col ul {
-    display: contents;
+    gap: 2px;
+  }
+  .col a {
+    display: inline-block;
+    padding-block: 6px;
   }
   .colTitle {
-    flex-basis: 100%;
-    margin-bottom: 0;
+    margin-bottom: 6px;
   }
 }
 @media (min-width: 900px) {

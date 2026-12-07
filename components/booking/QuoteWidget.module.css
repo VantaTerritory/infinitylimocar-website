@@ -287,12 +287,13 @@
 .home .tabs {
   flex-wrap: nowrap;
 }
-/* Mobile: the six tabs stay on one line as a rail that runs to the card edge. */
+/* Mobile: the six tabs wrap onto two full rows (Airport · Point-to-Point ·
+   Hourly / Events · Tours · Group). A one-line rail was cut by the card edge
+   and read as broken (feedback 7 dic). */
 @media (max-width: 699px) {
   .home .tabs {
-    margin-inline: -16px;
-    padding-inline: 16px;
-    scroll-padding-inline: 16px;
+    flex-wrap: wrap;
+    overflow: visible;
   }
 }
 .home .tab {
@@ -415,4 +416,12 @@
   .hint {
     display: block;
   }
+}
+
+/* Places suggestions: the input sits inside the padded field, so the panel
+   steps out to the field's edges. */
+.placesList {
+  top: calc(100% + 14px);
+  left: -14px;
+  right: -14px;
 }

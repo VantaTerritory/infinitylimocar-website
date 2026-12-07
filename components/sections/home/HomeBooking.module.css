@@ -199,6 +199,36 @@
   white-space: nowrap;
 }
 
+/* Phones: one photo only, framed on the S-Class, and a compact phone card
+   (feedback 7 dic: the small photo and the big card covered the car). */
+@media (max-width: 899px) {
+  .photoSmall {
+    display: none;
+  }
+  .collage .img {
+    object-position: 70% 75%;
+  }
+  .contact {
+    left: 10px;
+    bottom: 10px;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+  }
+  .contactIcon {
+    width: 34px;
+    height: 34px;
+  }
+  .contactIcon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .contactLabel {
+    font-size: 0.6875rem;
+  }
+  .contactPhone {
+    font-size: 1rem;
+  }
+}
 
 @media (min-width: 900px) {
   .sheet {

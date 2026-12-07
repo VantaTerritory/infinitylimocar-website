@@ -53,10 +53,12 @@
   gap: 16px;
 }
 .title {
-  max-width: 12ch;
+  /* Full content width on phones too (feedback 7 dic): 12ch left half the
+     line empty and broke the title into four short lines. */
+  max-width: none;
   font-weight: var(--weight-compact);
   letter-spacing: var(--tracking-compact);
-  line-height: 0.98;
+  line-height: 1.06; /* 0.98 let the "y" of line 1 touch the "f" below */
 }
 .line {
   display: block;

@@ -22,23 +22,32 @@
 }
 
 /* Operating authority: type only, hairlines between, no boxes. */
+/* Phones: three compact columns, two rows, one hairline above (feedback
+   7 dic: two columns took three tall rows). */
 .authorities {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 10px;
   margin: 0;
-  padding: 0;
+  padding: 14px 0 0;
   list-style: none;
+  border-top: 1px solid var(--border-card);
 }
 .authorities > li {
   display: grid;
-  border-top: 1px solid var(--border-card);
+  min-width: 0;
+  grid-column: span 2;
+}
+/* Six tracks: three on the first row, the last two share the second row
+   half and half, so it does not end on an empty slot. */
+.authorities > li:nth-child(n + 4) {
+  grid-column: span 3;
 }
 .authority {
   display: grid;
   align-content: start;
-  gap: 2px;
-  padding: 12px 12px 12px 0;
+  gap: 1px;
+  padding: 2px 0;
   color: var(--text-on-light);
 }
 .authority:focus-visible {
@@ -162,9 +171,12 @@
   }
 }
 
-@media (min-width: 700px) {
-  .authorities {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 699px) {
+  .agency {
+    font-size: 0.6875rem;
+  }
+  .value {
+    font-size: 0.9375rem;
   }
 }
 @media (min-width: 1100px) {
@@ -176,8 +188,14 @@
   .authorities {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .authorities > li {
+  .authorities {
+    gap: 0;
+    padding-top: 0;
     border-top: 0;
+  }
+  .authorities > li,
+  .authorities > li:nth-child(n + 4) {
+    grid-column: auto;
   }
   .authorities > li + li {
     border-left: 1px solid var(--border-card);

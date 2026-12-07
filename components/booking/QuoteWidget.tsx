@@ -17,6 +17,7 @@ import {
 } from "@/lib/data/quote";
 import { cn } from "@/lib/utils/cn";
 import { DateInput, TimeSelect } from "./DateTimeInputs";
+import PlacesInput from "./PlacesInput";
 import styles from "./QuoteWidget.module.css";
 
 /**
@@ -143,32 +144,32 @@ export default function QuoteWidget({ variant = "home", preset = {}, tone = "dar
           <Cell error={errors.pickup} errorId={idOf("pickup-error")} className={styles.place}>
             <label className={styles.field} htmlFor={idOf("pickup")}>
               <span className={styles.label}>Pickup location</span>
-              <input
+              <PlacesInput
                 id={idOf("pickup")}
                 name="pickup"
                 placeholder="Address, airport, hotel"
-                autoComplete="off"
                 defaultValue={preset.pickup}
                 required
                 aria-invalid={errors.pickup ? true : undefined}
                 aria-describedby={errors.pickup ? idOf("pickup-error") : undefined}
-                onChange={() => clearError("pickup")}
+                onValue={() => clearError("pickup")}
+                listClassName={styles.placesList}
               />
             </label>
           </Cell>
           <Cell error={errors.dropoff} errorId={idOf("dropoff-error")} className={styles.place}>
             <label className={styles.field} htmlFor={idOf("dropoff")}>
               <span className={styles.label}>Drop-off location</span>
-              <input
+              <PlacesInput
                 id={idOf("dropoff")}
                 name="dropoff"
                 placeholder="Address, airport, hotel"
-                autoComplete="off"
                 defaultValue={preset.dropoff}
                 required
                 aria-invalid={errors.dropoff ? true : undefined}
                 aria-describedby={errors.dropoff ? idOf("dropoff-error") : undefined}
-                onChange={() => clearError("dropoff")}
+                onValue={() => clearError("dropoff")}
+                listClassName={styles.placesList}
               />
             </label>
           </Cell>

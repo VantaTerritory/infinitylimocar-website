@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 import { DateInput, TimeSelect } from "./DateTimeInputs";
+import PlacesInput from "./PlacesInput";
 import styles from "./QuoteForm.module.css";
 
 /**
@@ -144,25 +145,22 @@ export function TimeField({ f }: { f: FieldBinding }) {
 }
 
 /**
- * Address input. Plain text for now.
- * TODO(places): attach Google Places Autocomplete to the input carrying
- * `data-places`; on place select, set the formatted address through `onValue`
- * and keep `place_id` / components in QuoteForm state (Fluent's hidden
- * `<name>_place_id`, `<name>_place_name` fields) so the backend can use them.
+ * Address input with Google Places suggestions (PlacesInput: plain text when
+ * the key is missing or not valid for the host). The picked suggestion's full
+ * text becomes the field value.
  */
 export function AddressField({ f, placeholder }: { f: FieldBinding; placeholder: string }) {
   return (
     <div className={cn(styles.field, styles.wide, f.error && styles.invalid)}>
       <Label f={f} />
-      <input
+      <PlacesInput
         {...controlProps(f)}
         className={styles.control}
         type="text"
         value={f.value}
         placeholder={placeholder}
-        autoComplete="off"
         data-places={f.name}
-        onChange={(e) => f.onValue(e.target.value)}
+        onValue={f.onValue}
       />
       <Extras f={f} />
     </div>

@@ -1,0 +1,55 @@
+/* Address suggestions (Google Places): paper panel under the field. */
+.wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: 0 18px 40px -18px rgba(21, 18, 15, 0.45);
+  color: var(--text-on-light);
+}
+.panel[hidden] {
+  display: none;
+}
+.list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}
+.option {
+  display: grid;
+  gap: 1px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.active {
+  background: var(--bg-page);
+}
+.main {
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.secondary {
+  font-size: var(--type-caption);
+  line-height: 1.35;
+  color: var(--text-on-light-muted);
+}
+.attribution {
+  padding: 6px 18px 8px;
+  border-top: 1px solid var(--border-card);
+  font-size: 0.6875rem;
+  text-align: right;
+  color: var(--text-on-light-muted);
+}
