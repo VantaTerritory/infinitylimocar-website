@@ -120,7 +120,7 @@ button.progressBtn:hover > span:last-child {
   line-height: 1.1;
 }
 .stepCount {
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-on-light);
@@ -132,7 +132,7 @@ button.progressBtn:hover > span:last-child {
   gap: 10px;
 }
 .tripsTitle {
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--text-on-light-muted);
 }
@@ -142,12 +142,12 @@ button.progressBtn:hover > span:last-child {
   gap: 8px;
 }
 .trip {
-  height: 38px;
-  padding-inline: 14px;
+  min-height: 44px;
+  padding-inline: 16px;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-pill);
   background: var(--bg-page);
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -233,7 +233,7 @@ button.progressBtn:hover > span:last-child {
 }
 .groupTitle {
   grid-column: 1 / -1;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--accent-on-light);
 }
@@ -252,7 +252,7 @@ button.progressBtn:hover > span:last-child {
 }
 .label {
   padding: 0 0 0 4px;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--text-on-light);
 }
@@ -261,20 +261,20 @@ button.progressBtn:hover > span:last-child {
 }
 .help {
   padding-left: 4px;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   line-height: 1.5;
   color: var(--text-on-light-muted);
 }
 .error {
   padding-left: 4px;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--color-oxblood);
 }
 
 .control {
   width: 100%;
-  min-height: 50px;
+  min-height: 52px;
   padding: 0 18px;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-pill);
@@ -357,7 +357,7 @@ button.progressBtn:hover > span:last-child {
 .segment span {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding-inline: 18px;
   border-radius: var(--radius-pill);
   font-size: var(--type-small);
@@ -380,7 +380,7 @@ button.progressBtn:hover > span:last-child {
 /* ─── Counter ─── */
 .counter {
   display: grid;
-  grid-template-columns: 50px minmax(0, 1fr) 50px;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
   gap: 4px;
 }
 .counterInput {
@@ -394,7 +394,7 @@ button.progressBtn:hover > span:last-child {
   margin: 0;
 }
 .counterBtn {
-  height: 50px;
+  height: 52px;
   border: 1px solid var(--border-card);
   border-radius: var(--radius-round);
   background: var(--surface-card);
@@ -415,14 +415,16 @@ button.progressBtn:hover > span:last-child {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: var(--type-small);
+  min-height: 44px;
+  padding-block: 8px;
+  font-size: var(--type-body);
   cursor: pointer;
 }
 .check input {
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 2px 0 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
   accent-color: var(--color-onyx);
   cursor: pointer;
 }
@@ -492,14 +494,14 @@ button.progressBtn:hover > span:last-child {
   line-height: 1.2;
 }
 .vehicleModels {
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   color: var(--text-on-light-muted);
 }
 .vehicleMeta {
   display: grid;
   gap: 2px;
   margin-top: 6px;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   color: var(--text-on-light-muted);
 }
 .vehicle:has(input:checked) .vehicleModels,
@@ -535,10 +537,12 @@ button.progressBtn:hover > span:last-child {
   gap: 12px;
 }
 .editBtn {
-  padding: 0;
+  min-height: 44px;
+  margin: -10px -8px -10px 0;
+  padding: 0 8px;
   border: 0;
   background: none;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--accent-on-light);
   text-decoration: underline;
@@ -552,10 +556,10 @@ button.progressBtn:hover > span:last-child {
 .reviewRow {
   display: grid;
   gap: 2px;
-  font-size: var(--type-small);
+  font-size: var(--type-body);
 }
 .reviewRow dt {
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   color: var(--text-on-light-muted);
 }
 .reviewRow dd {
@@ -565,6 +569,9 @@ button.progressBtn:hover > span:last-child {
 }
 
 /* ─── Actions ─── */
+.submitSlot:empty {
+  display: none;
+}
 .submitError {
   padding: 12px 16px;
   border: 1px solid var(--border-card);
@@ -577,6 +584,23 @@ button.progressBtn:hover > span:last-child {
   font-weight: 600;
   text-decoration: underline;
 }
+/* Honeypot: off-screen, not display:none (some bots skip hidden inputs). */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.legal {
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+.legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .actions {
   display: flex;
   gap: 10px;

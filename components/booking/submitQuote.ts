@@ -1,20 +1,44 @@
-import type { QuotePayload } from "@/lib/data/quote";
+import type { QuoteErrors, QuotePayload } from "@/lib/data/quote";
+import { getRecaptchaToken } from "./recaptcha";
 
-export type SubmitResult = { ok: true } | { ok: false; message: string };
+export type SubmitResult =
+  | { ok: true; reference: string; confirmationSent: boolean }
+  | { ok: false; message: string; fields?: QuoteErrors };
+
+const TIMEOUT_MS = 25_000;
 
 /**
- * Sends a quote request. The destination is still undecided (Fluent Forms on
- * the client's WordPress, an email service, or a route handler of our own), so
- * for now this only serializes the payload and resolves.
- *
- * TODO(quote-backend): POST `payload` (Fluent field names) to the chosen
- * endpoint and return { ok: false, message } on a non-2xx response so the form
- * shows its error state instead of redirecting.
+ * POSTs the quote to /api/quote/ (contract: docs/quote-backend.md).
+ * `submissionId` must stay the same when the person retries the same
+ * request: the server and Resend use it to drop duplicates. Never throws.
  */
-export async function submitQuote(payload: QuotePayload): Promise<SubmitResult> {
-  const body = JSON.stringify(payload);
-  if (process.env.NODE_ENV !== "production") {
-    console.info("[quote] request (no backend yet)", JSON.parse(body));
+export async function submitQuote(payload: QuotePayload, submissionId: string, honeypot = ""): Promise<SubmitResult> {
+  const recaptchaToken = await getRecaptchaToken();
+  let res: Response;
+  try {
+    res = await fetch("/api/quote/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ submissionId, recaptchaToken, referral: honeypot, quote: payload }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      // The request may still have gone through: a retry with the same id is safe.
+      return { ok: false, message: "We did not get a confirmation in time. Your request may have been received; wait a minute before trying again." };
+    }
+    return { ok: false, message: "We could not reach our server. Check your connection and try again." };
   }
-  return { ok: true };
+
+  const data = (await res.json().catch(() => null)) as
+    | { ok?: boolean; reference?: string; confirmationSent?: boolean; message?: string; fields?: QuoteErrors }
+    | null;
+  if (res.ok && data?.ok === true && typeof data.reference === "string") {
+    return { ok: true, reference: data.reference, confirmationSent: data.confirmationSent === true };
+  }
+  return {
+    ok: false,
+    message: typeof data?.message === "string" && data.message ? data.message : "We could not send your request.",
+    fields: data?.fields && typeof data.fields === "object" ? data.fields : undefined,
+  };
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
+import { DateInput, TimeSelect } from "./DateTimeInputs";
 import styles from "./QuoteForm.module.css";
 
 /**
@@ -74,7 +75,7 @@ export function TextField({
   min,
 }: {
   f: FieldBinding;
-  type?: "text" | "email" | "tel" | "date" | "time" | "number";
+  type?: "text" | "email" | "tel" | "number";
   help?: ReactNode;
   wide?: boolean;
   placeholder?: string;
@@ -95,6 +96,47 @@ export function TextField({
         inputMode={inputMode}
         min={min}
         onChange={(e) => f.onValue(e.target.value)}
+      />
+      <Extras f={f} help={help} />
+    </div>
+  );
+}
+
+/** Date typed or picked, always shown as MM/DD/YYYY (see DateTimeInputs). */
+export function DateField({ f }: { f: FieldBinding }) {
+  const help = "Month / day / year";
+  return (
+    <div className={cn(styles.field, f.error && styles.invalid)}>
+      <Label f={f} />
+      <DateInput
+        id={f.id}
+        required={f.required}
+        invalid={Boolean(f.error)}
+        describedBy={describedBy(f, help)}
+        className={styles.control}
+        value={f.value}
+        onValue={f.onValue}
+        pickerLabel={`Choose ${f.label.toLowerCase()} from a calendar`}
+      />
+      <Extras f={f} help={help} />
+    </div>
+  );
+}
+
+/** Time on a 12-hour clock (3:30 PM), 15-minute steps. */
+export function TimeField({ f }: { f: FieldBinding }) {
+  const help = "Washington, DC time";
+  return (
+    <div className={cn(styles.field, f.error && styles.invalid)}>
+      <Label f={f} />
+      <TimeSelect
+        id={f.id}
+        required={f.required}
+        invalid={Boolean(f.error)}
+        describedBy={describedBy(f, help)}
+        className={cn(styles.control, styles.select)}
+        value={f.value}
+        onValue={f.onValue}
       />
       <Extras f={f} help={help} />
     </div>

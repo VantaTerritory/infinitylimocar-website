@@ -29,13 +29,13 @@
 }
 .tab {
   flex: none;
-  height: 40px;
+  min-height: 44px;
   padding-inline: 16px;
   border: 1px solid rgba(243, 238, 228, 0.32);
   border-radius: var(--radius-pill);
   background: transparent;
   color: inherit;
-  font-size: var(--type-caption);
+  font-size: var(--type-small);
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -115,11 +115,12 @@
   grid-column: 1 / -1;
 }
 .label {
-  font-size: 12px;
+  font-size: var(--type-small);
   line-height: 1.3;
   color: var(--text-on-light-muted);
 }
-.field input {
+.field input,
+.field select {
   width: 100%;
   min-width: 0;
   min-height: 24px;
@@ -127,8 +128,20 @@
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: var(--type-dispatch);
+  font-size: var(--type-body); /* 16px: no zoom on iOS */
   color: var(--text-on-light);
+}
+.field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 50%,
+    calc(100% - 17px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 .field input::placeholder {
   color: var(--text-on-light-muted);
@@ -136,7 +149,9 @@
 }
 /* The cell shows focus, not the bare input (overrides the global ring). */
 .field input:focus,
-.field input:focus-visible {
+.field input:focus-visible,
+.field select:focus,
+.field select:focus-visible {
   outline: none;
   box-shadow: none;
 }
@@ -151,6 +166,19 @@
 .submit {
   grid-column: 1 / -1;
 }
+
+/* Inline errors (widget validates before leaving for /get-a-quote/). */
+.fieldError {
+  padding-left: 4px;
+  font-size: var(--type-small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-oxblood);
+}
+.dark:not(.home) .fieldError {
+  color: var(--color-gold);
+}
+
 .stepInline {
   font-weight: 500;
 }
@@ -182,7 +210,7 @@
   display: block;
 }
 .page .tab {
-  height: 38px;
+  min-height: 44px;
   padding-inline: 14px;
 }
 .page .tabActive,
@@ -212,18 +240,21 @@
   font-weight: 600;
   color: inherit;
 }
-.page .field input {
-  height: 50px;
+.page .field input,
+.page .field select {
+  height: 52px;
   padding-inline: 18px;
   border-radius: var(--radius-pill);
-  background: var(--surface-card);
+  background-color: var(--surface-card);
   box-shadow: inset 0 0 0 1px var(--border-card);
   transition: box-shadow var(--duration-fast) var(--ease-out);
 }
-.page.light .field input {
-  background: var(--bg-page);
+.page.light .field input,
+.page.light .field select {
+  background-color: var(--bg-page);
 }
-.page .field input:hover {
+.page .field input:hover,
+.page .field select:hover {
   box-shadow: inset 0 0 0 1px var(--color-stone);
 }
 .page .field:focus-within,
@@ -231,7 +262,9 @@
   box-shadow: none;
 }
 .page .field input:focus,
-.page .field input:focus-visible {
+.page .field input:focus-visible,
+.page .field select:focus,
+.page .field select:focus-visible {
   box-shadow: inset 0 0 0 2px var(--color-gold-deep);
 }
 .page.dark .field:focus-within .label {
@@ -264,7 +297,7 @@
 }
 .home .tab {
   flex: 1 0 auto;
-  height: 38px;
+  min-height: 44px;
   padding-inline: 14px;
   border-color: var(--border-card);
   background: var(--bg-page);
@@ -296,15 +329,17 @@
   font-weight: 600;
   color: var(--text-on-light);
 }
-.home .field input {
-  height: 50px;
+.home .field input,
+.home .field select {
+  height: 52px;
   padding-inline: 18px;
   border-radius: var(--radius-pill);
-  background: var(--bg-page);
+  background-color: var(--bg-page);
   box-shadow: inset 0 0 0 1px var(--border-card);
   transition: box-shadow var(--duration-fast) var(--ease-out);
 }
-.home .field input:hover {
+.home .field input:hover,
+.home .field select:hover {
   box-shadow: inset 0 0 0 1px var(--color-stone);
 }
 .home .field:focus-within,
@@ -312,7 +347,9 @@
   box-shadow: none;
 }
 .home .field input:focus,
-.home .field input:focus-visible {
+.home .field input:focus-visible,
+.home .field select:focus,
+.home .field select:focus-visible {
   box-shadow: inset 0 0 0 2px var(--color-gold-deep);
 }
 .home .field:focus-within .label {
@@ -335,5 +372,47 @@
 @media (min-width: 900px) {
   .page {
     padding: 20px;
+  }
+}
+
+/* Time select: room for the chevron. */
+.home .field select,
+.page .field select {
+  padding-right: 40px;
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.hint {
+  font-weight: 500;
+  color: var(--text-on-light-muted);
+}
+.page.dark .hint {
+  color: var(--text-on-dark-muted);
+}
+
+/* Errors: oxblood ring; focus keeps the gold ring on top. Placed last and
+   one class stronger than the variant field rules. */
+.home .invalid .field input,
+.home .invalid .field select,
+.page .invalid .field input,
+.page .invalid .field select {
+  box-shadow: inset 0 0 0 2px var(--color-oxblood);
+}
+.home .invalid .field input:focus,
+.home .invalid .field select:focus,
+.page .invalid .field input:focus,
+.page .invalid .field select:focus {
+  box-shadow: inset 0 0 0 2px var(--color-gold-deep);
+}
+/* Mobile: date and time sit side by side; the hint takes its own line in
+   both so the two controls stay aligned. */
+@media (max-width: 699px) {
+  .hint {
+    display: block;
   }
 }

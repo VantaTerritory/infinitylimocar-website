@@ -1,3 +1,4 @@
+import QuoteConfirmation from "@/components/booking/QuoteConfirmation";
 import BlockHead from "@/components/sections/company/BlockHead";
 import InfoCards from "@/components/sections/company/InfoCards";
 import blocks from "@/components/sections/company/blocks.module.css";
@@ -38,6 +39,7 @@ export default function Page() {
       />
       <Section tone="ivory" aria-labelledby="next-title">
         <div className={blocks.stack}>
+          <QuoteConfirmation />
           <BlockHead id="next-title" icon="route" kicker="What happens next" title="From request to reservation" />
           <InfoCards items={THANK_YOU.steps} numbered columns={3} />
         </div>

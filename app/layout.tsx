@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Urbanist } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Nav from "@/components/layout/Nav";
+import { Clarity } from "@/components/tracking/Clarity";
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/tracking/GoogleTagManager";
 import JsonLd from "@/components/ui/JsonLd";
 import { getPage } from "@/lib/seo/pages";
 import { organizationJsonLd } from "@/lib/seo/schema";
@@ -42,6 +44,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${urbanist.variable} ${manrope.variable}`}>
       <body>
+        {/* Tracking: each renders nothing without its env var (components/tracking/config.ts). */}
+        <GoogleTagManagerNoScript />
+        <GoogleTagManager />
+        <Clarity />
         <JsonLd data={organizationJsonLd()} />
         <Nav />
         {children}

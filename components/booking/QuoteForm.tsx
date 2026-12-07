@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Script from "next/script";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import Heading from "@/components/ui/Heading";
@@ -22,6 +23,7 @@ import {
   emptyQuote,
   isRequired,
   isVisible,
+  quoteAnalytics,
   toPayload,
   validateStep,
   type QuoteErrors,
@@ -30,26 +32,36 @@ import {
 } from "@/lib/data/quote";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils/cn";
+import { pushDataLayer } from "@/components/tracking/dataLayer";
 import {
   AddressField,
   CheckboxField,
   CounterField,
+  DateField,
   SegmentedField,
   SelectField,
   TextAreaField,
   TextField,
+  TimeField,
   VehicleField,
   type FieldBinding,
 } from "./QuoteFields";
 import QuoteReview from "./QuoteReview";
 import { COMMON_TRIPS } from "./commonTrips";
+import { markTracked, saveConfirmation } from "./confirmation";
+import { RECAPTCHA_SITE_KEY, recaptchaScriptSrc } from "./recaptcha";
 import { submitQuote } from "./submitQuote";
 import styles from "./QuoteForm.module.css";
 
 const FIELD_ORDER = Object.keys(QUOTE_FIELDS) as QuoteField[];
 const LAST = QUOTE_STEPS.length - 1;
 
-type Status = "idle" | "submitting" | "error";
+type Status = "idle" | "submitting" | "error" | "sent";
+
+const newSubmissionId = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 
 /**
  * The quote flow (4 steps), same fields/options/conditionals as the client's
@@ -70,6 +82,14 @@ export default function QuoteForm({
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [submitError, setSubmitError] = useState("");
+  /** Same request = same id (retries are deduplicated server side and by
+   *  Resend). Editing any answer starts a new request. */
+  const submission = useRef<{ id: string; signature: string } | null>(null);
+  const inFlight = useRef(false);
+  const tracked = useRef(new Set<string>());
+  const reviewTracked = useRef(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [trip, setTrip] = useState<number | null>(null);
 
   /** A chip sets its service (and airport). Typed addresses are kept. */
@@ -96,6 +116,13 @@ export default function QuoteForm({
     stepHeadRef.current?.focus();
     stepHeadRef.current?.scrollIntoView({ block: "start" });
   }, [step]);
+
+  // GTM: reaching the Review step (not a conversion). Once per form visit.
+  useEffect(() => {
+    if (step !== LAST || reviewTracked.current) return;
+    reviewTracked.current = true;
+    pushDataLayer({ event: "quote_review_viewed", ...quoteAnalytics(values) });
+  }, [step, values]);
 
   const idOf = (name: QuoteField) => `${uid}-${name}`;
 
@@ -146,18 +173,46 @@ export default function QuoteForm({
       if (check(step)) goTo(step + 1);
       return;
     }
+    if (inFlight.current) return;
     for (let s = 0; s <= LAST; s++) if (!check(s)) return;
-    setStatus("submitting");
-    try {
-      const result = await submitQuote(toPayload(values));
-      if (!result.ok) {
-        setStatus("error");
-        return;
-      }
-      router.push("/thank-you/");
-    } catch {
-      setStatus("error");
+
+    const payload = toPayload(values);
+    const signature = JSON.stringify(payload);
+    if (!submission.current || submission.current.signature !== signature) {
+      submission.current = { id: newSubmissionId(), signature };
     }
+    const { id } = submission.current;
+
+    inFlight.current = true;
+    setStatus("submitting");
+    setSubmitError("");
+    const result = await submitQuote(payload, id, honeypotRef.current?.value ?? "");
+    inFlight.current = false;
+
+    if (!result.ok) {
+      setStatus("error");
+      setSubmitError(result.message);
+      // The server found something the browser did not (e.g. the pickup
+      // time passed while on this page): show it on its step.
+      const fields = result.fields ?? {};
+      const names = FIELD_ORDER.filter((n) => fields[n]);
+      if (names.length) {
+        stepChanged.current = false;
+        setStep(QUOTE_FIELDS[names[0]].step);
+        setErrors(fields);
+        requestAnimationFrame(() => document.getElementById(idOf(names[0]))?.focus());
+      }
+      return;
+    }
+
+    // Conversion: only after a 2xx from the backend, once per submission.
+    if (!tracked.current.has(id) && markTracked(id)) {
+      tracked.current.add(id);
+      pushDataLayer({ event: "quote_form_submitted", quote_reference: result.reference, ...quoteAnalytics(values) });
+    }
+    setStatus("sent");
+    saveConfirmation(values, result.reference, result.confirmationSent);
+    router.push("/thank-you/");
   };
 
   const errorCount = Object.keys(errors).length;
@@ -254,8 +309,8 @@ export default function QuoteForm({
         <div className={styles.grid}>
           <SelectField f={bind("service_type")} options={QUOTE_SERVICE_TYPES} wide />
           {show("airport_direction") ? <SegmentedField f={bind("airport_direction")} options={AIRPORT_DIRECTIONS} wide /> : null}
-          <TextField f={bind("pickup_date")} type="date" />
-          <TextField f={bind("pickup_time")} type="time" />
+          <DateField f={bind("pickup_date")} />
+          <TimeField f={bind("pickup_time")} />
           <AddressField f={bind("pickup")} placeholder={ADDRESS_PLACEHOLDER} />
           <AddressField f={bind("dropoff")} placeholder={ADDRESS_PLACEHOLDER} />
 
@@ -290,8 +345,8 @@ export default function QuoteForm({
 
           {show("return_date") ? (
             <Group title="Return trip">
-              <TextField f={bind("return_date")} type="date" />
-              <TextField f={bind("return_time")} type="time" />
+              <DateField f={bind("return_date")} />
+              <TimeField f={bind("return_time")} />
               <AddressField f={bind("return_pickup")} placeholder={ADDRESS_PLACEHOLDER} />
               <AddressField f={bind("return_dropoff")} placeholder={ADDRESS_PLACEHOLDER} />
             </Group>
@@ -336,16 +391,40 @@ export default function QuoteForm({
         </div>
       ) : null}
 
-      {status === "error" ? (
-        <p className={styles.submitError} role="alert">
-          We could not confirm your request was sent. Please try again, or call{" "}
-          <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a>.
+      {/* Honeypot: invisible to people, left empty by them. */}
+      <div className={styles.hp} aria-hidden="true">
+        <label htmlFor={`${uid}-referral`}>Leave this field empty</label>
+        <input ref={honeypotRef} id={`${uid}-referral`} name="referral" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+
+      <div className={styles.submitSlot} aria-live="polite">
+        {status === "error" ? (
+          <p className={styles.submitError} role="alert">
+            <strong>Your request was not sent.</strong> {submitError} You can try again, or call{" "}
+            <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a> and we will take it by phone.
+          </p>
+        ) : null}
+        {status === "submitting" ? <p className="srOnly">Sending your request…</p> : null}
+      </div>
+
+      {step === LAST && RECAPTCHA_SITE_KEY ? (
+        <p className={styles.legal}>
+          This form is protected by reCAPTCHA. Google&apos;s{" "}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>{" "}
+          and{" "}
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
+            Terms of Service
+          </a>{" "}
+          apply.
         </p>
       ) : null}
+      {RECAPTCHA_SITE_KEY ? <Script id="recaptcha-v3" src={recaptchaScriptSrc(RECAPTCHA_SITE_KEY)} strategy="afterInteractive" /> : null}
 
       <div className={styles.actions}>
         {step > 0 ? (
-          <Button variant="outline" size="lg" onClick={() => goTo(step - 1)} disabled={status === "submitting"}>
+          <Button variant="outline" size="lg" onClick={() => goTo(step - 1)} disabled={status === "submitting" || status === "sent"}>
             Back
           </Button>
         ) : null}
@@ -354,10 +433,10 @@ export default function QuoteForm({
           variant="primary"
           size="lg"
           className={styles.next}
-          disabled={status === "submitting"}
+          disabled={status === "submitting" || status === "sent"}
           aria-busy={status === "submitting" || undefined}
         >
-          {step < LAST ? "Continue" : status === "submitting" ? "Sending…" : "Submit Quote Request"}
+          {step < LAST ? "Continue" : status === "submitting" || status === "sent" ? "Sending…" : "Submit Quote Request"}
         </Button>
       </div>
     </form>

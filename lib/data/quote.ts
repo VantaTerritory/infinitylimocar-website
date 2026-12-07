@@ -253,7 +253,7 @@ export const isRequired = (name: QuoteField, v: QuoteValues) => REQUIRED.has(nam
 
 /** Messages reuse the client's copy where it had one. */
 const REQUIRED_MESSAGE: Partial<Record<QuoteField, string>> = {
-  pickup_date: "Choose the pickup date.",
+  pickup_date: "Enter the pickup date (MM/DD/YYYY).",
   pickup_time: "Choose the pickup time.",
   pickup: "Enter the pickup location.",
   dropoff: "Enter the drop-off location.",
@@ -269,7 +269,7 @@ const REQUIRED_MESSAGE: Partial<Record<QuoteField, string>> = {
   flight_number: "Enter the flight number.",
   other_airline: "Enter the airline name and IATA code.",
   fbo_name: "Enter the FBO or private terminal name.",
-  return_date: "Choose the return date.",
+  return_date: "Enter the return date (MM/DD/YYYY).",
   return_time: "Choose the return time.",
   hourly_duration: "Please complete the service details.",
   event_details: "Please complete the service details.",
@@ -294,10 +294,123 @@ function flightError(v: QuoteValues): string | undefined {
   return undefined;
 }
 
-/** Local wall-clock timestamp of a date + time pair (browser time). */
-const stamp = (date: string, time: string) => (date && time ? Date.parse(`${date}T${time}`) : NaN);
+// ─── Dates & times (US format, Washington DC wall clock) ─────
+//
+// State and payload keep ISO values ("2026-12-05", "15:30") so the query
+// string, the backend and the email stay unambiguous. Every place a person
+// reads or types them uses US month/day/year and a 12-hour clock.
 
-/** Errors for the visible fields of one step, in form order. */
+/** Trips happen in the DC region: "now" and "today" are DC wall-clock. */
+export const SERVICE_TIME_ZONE = "America/New_York";
+/** Furthest pickup date accepted, in days from today. */
+const MAX_DAYS_AHEAD = 730;
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const HHMM = /^([01]\d|2[0-3]):([0-5]\d)$/;
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/** True for a real calendar day ("2027-02-30" is not). */
+export function isRealIsoDate(iso: string): boolean {
+  if (!ISO_DATE.test(iso)) return false;
+  const [y, m, d] = iso.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+/** "2026-12-05" → "12/05/2026". Anything else is returned untouched. */
+export function isoToUsDate(iso: string): string {
+  if (!ISO_DATE.test(iso)) return iso;
+  const [y, m, d] = iso.split("-");
+  return `${m}/${d}/${y}`;
+}
+
+/** "12/05/2026" → "2026-12-05" when complete and real, else null. */
+export function usDateToIso(us: string): string | null {
+  const m = us.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const iso = `${m[3]}-${pad2(Number(m[1]))}-${pad2(Number(m[2]))}`;
+  return isRealIsoDate(iso) ? iso : null;
+}
+
+/** "15:30" → "3:30 PM". Anything else is returned untouched. */
+export function displayTime(hhmm: string): string {
+  const m = hhmm.match(HHMM);
+  if (!m) return hhmm;
+  const h = Number(m[1]);
+  return `${((h + 11) % 12) + 1}:${m[2]} ${h < 12 ? "AM" : "PM"}`;
+}
+
+/** "2026-12-05" → "Sat, 12/05/2026". */
+export function displayDate(iso: string): string {
+  if (!isRealIsoDate(iso)) return iso;
+  const [y, m, d] = iso.split("-").map(Number);
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+  return `${weekday}, ${isoToUsDate(iso)}`;
+}
+
+export const displayWhen = (date: string, time: string) =>
+  [date && displayDate(date), time && displayTime(time)].filter(Boolean).join(" · ");
+
+/** Time picker options: every 15 minutes, value "HH:MM", label "3:30 PM". */
+export const TIME_OPTIONS: readonly { value: string; label: string }[] = Array.from({ length: 96 }, (_, i) => {
+  const value = `${pad2(Math.floor(i / 4))}:${pad2((i % 4) * 15)}`;
+  return { value, label: displayTime(value) };
+});
+
+/** DC wall clock for an instant: ISO date, "HH:MM" and a comparable stamp. */
+export function serviceClock(now = Date.now()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: SERVICE_TIME_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date(now))
+      .map((p) => [p.type, p.value])
+  );
+  const date = `${parts.year}-${parts.month}-${parts.day}`;
+  const time = `${parts.hour}:${parts.minute}`;
+  return { date, time, stamp: stamp(date, time) };
+}
+
+/** ISO date `days` after `iso`. */
+function addDays(iso: string, days: number): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/**
+ * Wall-clock stamp of a date + time pair. Both sides of every comparison go
+ * through this (pickup and `serviceClock`), so the runtime's own time zone
+ * cancels out: DC wall time is compared with DC wall time.
+ */
+const stamp = (date: string, time: string) => (ISO_DATE.test(date) && HHMM.test(time) ? Date.parse(`${date}T${time}:00`) : NaN);
+
+function dateError(raw: string, today: string): string | undefined {
+  if (!raw) return undefined;
+  // Complete MM/DD/YYYY that did not convert = not a real day (02/30).
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)) return "That date does not exist. Check the month and day (MM/DD/YYYY).";
+  if (!ISO_DATE.test(raw)) return "Enter the date as MM/DD/YYYY (month/day/year).";
+  if (!isRealIsoDate(raw)) return "That date does not exist. Check the month and day (MM/DD/YYYY).";
+  if (raw < today) return "Choose today or a later date.";
+  if (raw > addDays(today, MAX_DAYS_AHEAD)) return "Choose a date within the next two years.";
+  return undefined;
+}
+
+const timeError = (raw: string) => (raw && !HHMM.test(raw) ? "Choose a time from the list." : undefined);
+
+// ─── Validation ──────────────────────────────────────────────
+
+/**
+ * Errors for the visible fields of one step, in form order. Runs in the
+ * browser (per step) and again on the server (all steps, `validateQuote`).
+ * `now` is the instant to compare against (the server passes a few minutes
+ * earlier as grace for slow submits).
+ */
 export function validateStep(step: number, v: QuoteValues, now = Date.now()): QuoteErrors {
   const errors: QuoteErrors = {};
   for (const name of FIELD_NAMES) {
@@ -308,12 +421,30 @@ export function validateStep(step: number, v: QuoteValues, now = Date.now()): Qu
     }
   }
   if (step === 0) {
+    const clock = serviceClock(now);
+    for (const [d, t] of [
+      ["pickup_date", "pickup_time"],
+      ["return_date", "return_time"],
+    ] as const) {
+      if (!isVisible(d, v)) continue;
+      const dErr = errors[d] ? undefined : dateError(v[d].trim(), clock.date);
+      if (dErr) errors[d] = dErr;
+      const tErr = errors[t] ? undefined : timeError(v[t].trim());
+      if (tErr) errors[t] = tErr;
+    }
     const pickupAt = stamp(v.pickup_date, v.pickup_time);
-    if (!errors.pickup_time && Number.isFinite(pickupAt) && pickupAt <= now) {
-      errors.pickup_time = "Pickup must be in the future.";
+    if (!errors.pickup_date && !errors.pickup_time && Number.isFinite(pickupAt) && pickupAt <= clock.stamp) {
+      errors.pickup_time = "Choose a pickup time later than now (Washington, DC time).";
     }
     const returnAt = stamp(v.return_date, v.return_time);
-    if (isVisible("return_time", v) && !errors.return_time && Number.isFinite(returnAt) && Number.isFinite(pickupAt) && returnAt <= pickupAt) {
+    if (
+      isVisible("return_time", v) &&
+      !errors.return_date &&
+      !errors.return_time &&
+      Number.isFinite(returnAt) &&
+      Number.isFinite(pickupAt) &&
+      returnAt <= pickupAt
+    ) {
       errors.return_time = "Return must be after pickup.";
     }
     if (isVisible("flight_number", v) && !errors.flight_number) {
@@ -482,4 +613,184 @@ export function toPayload(v: QuoteValues): QuotePayload {
     payload[name] = "address" in QUOTE_FIELDS[name] ? { address_line_1: value } : value;
   }
   return payload;
+}
+
+// ─── Server-side checks (route handler) ──────────────────────
+
+const LONG_TEXT = new Set<QuoteField>(["airport_instructions", "event_details", "tour_itinerary", "group_requirements", "special_instructions"]);
+/** Character limits: generous for real trips, small enough to stop abuse. */
+export const maxLength = (name: QuoteField) => (LONG_TEXT.has(name) ? 2000 : 200);
+
+const OPTIONS: Partial<Record<QuoteField, readonly string[]>> = {
+  service_type: QUOTE_SERVICE_TYPES,
+  airport_direction: AIRPORT_DIRECTIONS,
+  aviation_type: AVIATION_TYPES,
+  airline: AIRLINES.map((a) => a.value),
+  meeting_preference: MEETING_PREFERENCES,
+  stop_count: STOP_COUNTS,
+  round_trip: ROUND_TRIP,
+  child_seats: CHILD_SEATS,
+  vehicle_category: QUOTE_VEHICLES.map((v) => v.value),
+  different_passenger: ["Yes"],
+  contact_consent: ["Yes"],
+};
+const COUNTS: Partial<Record<QuoteField, [min: number, max: number]>> = {
+  passengers: [1, 999],
+  checked_bags: [0, 999],
+  carry_on_bags: [0, 999],
+  hourly_duration: [1, 99],
+};
+
+/**
+ * Reads an untrusted JSON body into form values. Only known field names,
+ * only strings (addresses as `{ address_line_1 }`), trimmed. Shape problems
+ * come back as field errors, never as exceptions.
+ */
+export function parseUntrustedPayload(input: unknown): { values: QuoteValues; errors: QuoteErrors } {
+  const values = emptyQuote();
+  const errors: QuoteErrors = {};
+  const body = input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
+  for (const name of FIELD_NAMES) {
+    const raw = body[name];
+    let text = "";
+    if (typeof raw === "string") text = raw;
+    else if (raw && typeof raw === "object" && "address_line_1" in raw && typeof (raw as QuoteAddress).address_line_1 === "string") {
+      text = (raw as QuoteAddress).address_line_1;
+    } else if (raw !== undefined && raw !== null) {
+      errors[name] = `${QUOTE_FIELDS[name].label}: invalid value.`;
+    }
+    text = text.trim();
+    if (text.length > maxLength(name)) errors[name] = `${QUOTE_FIELDS[name].label}: please shorten this text.`;
+    values[name] = text;
+  }
+  return { values, errors };
+}
+
+/** Every step plus option lists and number ranges. Used by the API route. */
+export function validateQuote(v: QuoteValues, now = Date.now()): QuoteErrors {
+  const errors: QuoteErrors = {};
+  for (let step = 0; step < QUOTE_STEPS.length; step++) Object.assign(errors, validateStep(step, v, now));
+  for (const name of FIELD_NAMES) {
+    if (errors[name] || !isVisible(name, v) || !v[name]) continue;
+    const list = OPTIONS[name];
+    if (list && !list.includes(v[name])) errors[name] = `${QUOTE_FIELDS[name].label}: choose one of the listed options.`;
+    const range = COUNTS[name];
+    if (range) {
+      const n = Number(v[name]);
+      if (!Number.isInteger(n) || n < range[0] || n > range[1]) errors[name] = `${QUOTE_FIELDS[name].label}: enter a whole number.`;
+    }
+  }
+  return errors;
+}
+
+// ─── Review sections (review step, emails, confirmation) ─────
+
+export type ReviewRow = [label: string, value: string];
+export interface ReviewSection {
+  title: string;
+  /** Step that edits this section. */
+  step: number;
+  rows: ReviewRow[];
+}
+
+/** Same grouping as the client's review step (Trip · Airport / Aviation · Passengers & Vehicle · Contact). */
+export function reviewSections(v: QuoteValues): ReviewSection[] {
+  const vis = (name: QuoteField) => (isVisible(name, v) ? v[name].trim() : "");
+  const airline = AIRLINES.find((a) => a.value === v.airline);
+  const airlineName = v.airline === "OTHER" ? vis("other_airline") : airline ? airline.label : "";
+
+  const trip: ReviewRow[] = [
+    ["Service", v.service_type],
+    ["Pickup", v.pickup],
+    ["Drop-off", v.dropoff],
+    ["Pickup date & time", displayWhen(v.pickup_date, v.pickup_time)],
+    ["Stop 1", vis("stop_1")],
+    ["Stop 2", vis("stop_2")],
+    ["Stop 3", vis("stop_3")],
+    ["Round trip", vis("round_trip")],
+    ["Return date & time", isVisible("return_date", v) ? displayWhen(v.return_date, v.return_time) : ""],
+    ["Return pickup", vis("return_pickup")],
+    ["Return drop-off", vis("return_dropoff")],
+    ["Hours", vis("hourly_duration")],
+    ["Event details", vis("event_details")],
+    ["Tour itinerary", vis("tour_itinerary")],
+    ["Group requirements", vis("group_requirements")],
+  ];
+
+  const airport: ReviewRow[] = isVisible("aviation_type", v)
+    ? [
+        ["Direction", vis("airport_direction")],
+        ["Aviation", vis("aviation_type")],
+        [
+          "Airline / flight",
+          isVisible("airline", v) ? [airlineName, v.flight_number.toUpperCase().replace(/\s+/g, "")].filter(Boolean).join(" · ") : "",
+        ],
+        ["Flight status", isVisible("flight_number", v) ? "Provisional, pending dispatch verification" : ""],
+        ["FBO", vis("fbo_name")],
+        ["Tail number", vis("tail_number")],
+        ["Meeting preference", vis("meeting_preference")],
+        ["Airport instructions", vis("airport_instructions")],
+      ]
+    : [];
+
+  const passengers: ReviewRow[] = [
+    ["Passengers", v.passengers],
+    ["Checked bags", v.checked_bags],
+    ["Carry-on bags", v.carry_on_bags],
+  ];
+  const vehicle: ReviewRow[] = [["Vehicle", v.vehicle_category]];
+
+  const contact: ReviewRow[] = [
+    ["Contact", [v.first_name, v.last_name].map((s) => s.trim()).filter(Boolean).join(" ")],
+    ["Email", v.email],
+    ["Telephone", v.phone],
+    ["Passenger name", vis("passenger_name")],
+    ["Passenger mobile", vis("passenger_mobile")],
+    ["Name sign", v.name_sign],
+    ["Child seats", v.child_seats],
+    ["Special instructions", v.special_instructions],
+  ];
+
+  return [
+    { title: "Trip", step: 0, rows: trip },
+    { title: "Airport / Aviation", step: 0, rows: airport },
+    { title: "Passengers & Luggage", step: 0, rows: passengers },
+    { title: "Vehicle", step: 1, rows: vehicle },
+    { title: "Contact", step: 2, rows: contact },
+  ]
+    .map((s) => ({ ...s, rows: s.rows.filter(([, value]) => value.trim()) }))
+    .filter((s) => s.rows.length);
+}
+
+// ─── Analytics (dataLayer) ───────────────────────────────────
+
+/**
+ * Trip facts for GTM. Never contact data (name, email, phone) nor addresses.
+ * Contract documented in docs/quote-backend.md.
+ */
+export interface QuoteAnalytics {
+  form_id: "quote";
+  service_type: string;
+  vehicle_category: string;
+  passengers: number;
+  round_trip: boolean;
+  aviation_type: string;
+  stop_count: number;
+  /** Whole days from today (DC) to the pickup date; -1 when unknown. */
+  days_until_pickup: number;
+}
+
+export function quoteAnalytics(v: QuoteValues, now = Date.now()): QuoteAnalytics {
+  const today = serviceClock(now).date;
+  const days = isRealIsoDate(v.pickup_date) ? Math.round((Date.parse(v.pickup_date) - Date.parse(today)) / 86_400_000) : -1;
+  return {
+    form_id: "quote",
+    service_type: v.service_type,
+    vehicle_category: v.vehicle_category,
+    passengers: Number(v.passengers) || 0,
+    round_trip: isVisible("round_trip", v) && v.round_trip === "Yes",
+    aviation_type: isVisible("aviation_type", v) ? v.aviation_type : "",
+    stop_count: Number(v.stop_count) || 0,
+    days_until_pickup: days,
+  };
 }
