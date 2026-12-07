@@ -1,219 +1,188 @@
-/* Home credentials: centred head, one paper card per group. */
-.layout {
+/* Credentials inside the home booking sheet (ivory), under the quote card:
+   no card. Title + operating authority, then a full-width logo loop. */
+.wrap {
   display: grid;
-  gap: clamp(28px, 3.5vw, 48px);
+  gap: clamp(28px, 3.5vw, 44px);
+  padding-top: clamp(24px, 3vw, 40px);
+}
+.top {
+  display: grid;
+  gap: 20px;
 }
 .head {
   display: grid;
-  justify-items: center;
-  gap: 12px;
-  text-align: center;
+  gap: 10px;
+  justify-items: start;
 }
 .title {
-  max-width: 20ch;
+  max-width: 18ch;
   font-weight: var(--weight-compact);
   letter-spacing: var(--tracking-compact);
-  line-height: 1.06;
+  line-height: 1.08;
 }
 
-.groups {
+/* Operating authority: type only, hairlines between, no boxes. */
+.authorities {
   display: grid;
-  gap: clamp(12px, 1.6vw, 24px);
-}
-.group {
-  display: grid;
-  align-content: start;
-  gap: 20px;
-  padding: clamp(20px, 2.4vw, 32px);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-panel);
-  background: var(--surface-card);
-}
-.groupHead {
-  display: grid;
-  gap: 6px;
-}
-.groupTitle {
-  font-family: var(--font-display);
-  font-size: var(--type-h3);
-  font-weight: var(--weight-compact);
-  line-height: 1.15;
-  letter-spacing: var(--tracking-heading);
-}
-.groupLead {
-  max-width: 48ch;
-  font-size: var(--type-small);
-  color: var(--text-on-light-muted);
-}
-.items {
-  display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.items > li {
+.authorities > li {
   display: grid;
-  min-width: 0;
+  border-top: 1px solid var(--border-card);
+}
+.authority {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 12px 12px 12px 0;
+  color: var(--text-on-light);
+}
+.authority:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: 8px;
+}
+.agency {
+  font-size: var(--type-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-on-light);
+}
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: var(--weight-compact);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .authority:hover .value {
+    color: var(--accent-on-light);
+  }
 }
 
-/* ─── Typographic marks (regulators) ─── */
-/* Mobile: compact rows (short + number on one line, agency below). */
-.types {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-}
-.type {
-  position: relative;
+/* ─── Member of: endless logo loop, full viewport width ─── */
+.members {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 10px;
-  row-gap: 2px;
-  padding: 14px 44px 14px 16px;
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-card);
-  background: var(--bg-page);
-  color: var(--text-on-light);
-  text-decoration: none;
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+  gap: 18px;
 }
-.typeShort {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: var(--weight-compact);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-compact);
-}
-.typeValue {
-  font-size: var(--type-dispatch);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.typeName {
-  grid-column: 1 / -1;
-  margin-top: 2px;
+.membersLabel {
+  justify-self: center;
   font-size: var(--type-caption);
-  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--text-on-light-muted);
 }
-.go {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-round);
-  background: var(--color-gold);
-  color: var(--color-onyx);
-  transition: transform var(--duration-base) var(--ease-out);
+.loop {
+  --gap: clamp(40px, 5vw, 72px);
+  display: flex;
+  gap: var(--gap);
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  /* The mask isolates this box: give it the page colour so the logos'
+     multiply blend (white file backgrounds) has something to blend into. */
+  background: var(--bg-page);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
-
-/* ─── Logos (associations): B/W at rest, colour on hover/focus ─── */
-.logos {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+.track {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Animated = its own stacking context, so it needs the page colour too. */
+  background: var(--bg-page);
+  animation: loop 40s linear infinite;
+}
+.loop:hover .track,
+.loop:focus-within .track {
+  animation-play-state: paused;
+}
+@keyframes loop {
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
 }
 .logo {
   display: grid;
   place-items: center;
-  height: 88px;
-  padding: 14px;
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  height: 64px;
+  border-radius: 8px;
+}
+.logo:focus-visible {
+  box-shadow: var(--focus-ring);
 }
 .logoImg {
   width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 56px;
+  height: 56px;
+  max-width: 170px;
   object-fit: contain;
   filter: grayscale(1);
-  opacity: 0.82;
+  opacity: 0.7;
+  /* Some official files have a white background: blend it into the page. */
+  mix-blend-mode: multiply;
   transition:
     filter var(--duration-base) var(--ease-out),
     opacity var(--duration-base) var(--ease-out);
 }
-.type:focus-visible,
-.logo:focus-visible {
-  box-shadow: var(--focus-ring);
-}
+.logo:hover .logoImg,
 .logo:focus-visible .logoImg {
   filter: none;
   opacity: 1;
 }
-@media (hover: hover) {
-  .type:hover,
-  .logo:hover {
-    border-color: var(--color-gold-deep);
-  }
-  .type:hover .go {
-    transform: rotate(45deg);
-  }
-  .logo:hover .logoImg {
-    filter: none;
-    opacity: 1;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .type,
-  .go,
-  .logo,
+  .loop {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    margin-inline: 0;
+    mask-image: none;
+  }
+  .track {
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+  .track[aria-hidden] {
+    display: none;
+  }
   .logoImg {
     transition: none;
   }
 }
 
-.more {
-  font-size: var(--type-small);
-  text-align: center;
-  color: var(--text-on-light-muted);
-}
-.moreLink {
-  font-weight: 600;
-  color: var(--accent-on-light);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.moreLink:hover {
-  color: var(--text-on-light);
-}
-
 @media (min-width: 700px) {
-  .types {
+  .authorities {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .type {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    min-height: 112px;
-  }
-  .logo {
-    height: 112px;
-    padding: 18px 20px;
-  }
-  .logoImg {
-    max-height: 64px;
   }
 }
-/* Desktop: each group on one line, its head beside the marks. */
 @media (min-width: 1100px) {
-  .group {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  .top {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     align-items: center;
-    column-gap: 32px;
+    gap: 48px;
   }
-  .types {
+  .authorities {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .logos {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .authorities > li {
+    border-top: 0;
+  }
+  .authorities > li + li {
+    border-left: 1px solid var(--border-card);
+  }
+  .authority {
+    padding: 6px 18px;
   }
 }

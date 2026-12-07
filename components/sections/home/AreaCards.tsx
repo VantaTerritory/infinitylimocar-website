@@ -4,34 +4,20 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 import Heading from "@/components/ui/Heading";
 import LineIcon from "@/components/ui/LineIcon";
 import { getPage } from "@/lib/seo/pages";
-import { cn } from "@/lib/utils/cn";
+import { AREA_MAP_PLACES } from "@/lib/data/area-maps";
 import styles from "./AreaCards.module.css";
 
-const S = "/images/photos/session/";
-
-/** The three state pages that exist (lib/seo/pages.ts); photo = each page's own hero. */
+/** The three state pages that exist (lib/seo/pages.ts); map = public/images/maps/area-<key>.svg. */
 const AREAS = [
-  {
-    href: "/areas/limousine-and-car-services-in-washington-dc",
-    note: "Downtown, Capitol Hill, Georgetown, the Wharf",
-    photo: { src: `${S}infinity-limo-washington-dc-luxury-suv-car-service-0611.webp`, alt: "Black SUV in profile with the U.S. Capitol behind" },
-  },
-  {
-    href: "/areas/limousine-and-car-service-in-virginia",
-    note: "Arlington, Alexandria, Tysons, Reston",
-    // Portrait source: centred, the 4:3 / 16:10 card cut the front Escalade's roof. Frame the cars, not the wet pavement.
-    photo: { src: `${S}infinity-limo-luxury-suv-tall-0582-scaled-1.webp`, alt: "Black Cadillac Escalades parked at night, lights reflected on wet pavement", className: styles.cropVirginia },
-  },
-  {
-    href: "/maryland-chauffeured-transportation",
-    note: "Bethesda, National Harbor, Annapolis, Baltimore",
-    photo: { src: `${S}infinity-limo-washington-dc-luxury-suv-car-service-0227.webp`, alt: "Black GMC Yukon parked on snow beside concrete walls" },
-  },
+  { key: "dc", href: "/areas/limousine-and-car-services-in-washington-dc", note: "Downtown, Capitol Hill, Georgetown, the Wharf" },
+  { key: "va", href: "/areas/limousine-and-car-service-in-virginia", note: "Arlington, Alexandria, Tysons, Reston" },
+  { key: "md", href: "/maryland-chauffeured-transportation", note: "Bethesda, National Harbor, Annapolis, Baltimore" },
 ] as const;
 
 /**
- * "Main service areas" (home v3, after the Premier Limo reference): photo
- * cards with the place name in an ivory tab notched into the top-left corner
+ * "Main service areas" (home v3, after the Premier Limo reference): map
+ * cards (dark map of each area, its main places marked; labels in HTML so they
+ * use the site font, placed in % of the 4:3 card) with the place name in an ivory tab notched into the top-left corner
  * and a gold arrow disc. DC, Virginia and Maryland are the main areas, not the
  * only ones (Intake 3.2: long-distance trips and nationwide/worldwide service
  * through affiliates, no geographic restriction), hence the line below.
@@ -46,13 +32,19 @@ export default function AreaCards() {
         {AREAS.map((a) => (
           <li key={a.href}>
             <Link href={a.href} className={styles.card}>
-              <Image
-                src={a.photo.src}
-                alt={a.photo.alt}
-                fill
-                sizes="(min-width: 900px) 420px, 80vw"
-                className={cn(styles.img, "className" in a.photo && a.photo.className)}
-              />
+              <span className={styles.map} aria-hidden="true">
+                <Image src={`/images/maps/area-${a.key}.svg`} alt="" fill unoptimized className={styles.img} />
+                {AREA_MAP_PLACES[a.key].map((p) => (
+                  <span
+                    key={p.name}
+                    className={styles.place}
+                    data-side={p.side}
+                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  >
+                    <span className={styles.placeLabel}>{p.name}</span>
+                  </span>
+                ))}
+              </span>
               <span className={styles.tab}>{getPage(a.href).label}</span>
               <span className={styles.foot}>
                 <span className={styles.note}>{a.note}</span>

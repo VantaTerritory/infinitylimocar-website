@@ -5,18 +5,16 @@ import FleetShowcase from "@/components/sections/home/FleetShowcase";
 import Hero from "@/components/sections/home/Hero";
 import HomeBooking from "@/components/sections/home/HomeBooking";
 import MeetPoints from "@/components/sections/home/MeetPoints";
-import Memberships from "@/components/sections/home/Memberships";
 import ServiceIndex from "@/components/sections/home/ServiceIndex";
 import Section from "@/components/ui/Section";
 import { SERVICE_CARDS } from "@/lib/data/services";
 import { pageMetadata } from "@/lib/seo/pages";
-import styles from "./page.module.css";
 
 export const metadata = pageMetadata("/");
 
 /** Home v3: hero film → ivory sheet with the booking card and stats (notch
- *  badge) → services (order: lib/data/services.ts) + areas → fleet cards →
- *  airports → chauffeurs → credentials & memberships → closing. */
+ *  badge), credentials card under the quote card (feedback 7 dic) → services (order: lib/data/services.ts) + areas → fleet cards →
+ *  airports → chauffeurs → closing. */
 export default function HomePage() {
   return (
     <main>
@@ -34,14 +32,11 @@ export default function HomePage() {
       <Section tone="onyx" aria-labelledby="fleet-title">
         <FleetShowcase />
       </Section>
-      <Section tone="oxblood" className={styles.airports} aria-labelledby="airports-title">
+      <Section tone="oxblood" aria-labelledby="airports-title">
         <MeetPoints />
       </Section>
       <Section tone="ivory" aria-labelledby="chauffeurs-title">
         <Chauffeurs />
-      </Section>
-      <Section tone="quiet" aria-labelledby="memberships-title">
-        <Memberships />
       </Section>
       <Closing />
     </main>

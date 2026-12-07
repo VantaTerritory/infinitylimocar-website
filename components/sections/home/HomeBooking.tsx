@@ -3,6 +3,7 @@ import QuoteWidget from "@/components/booking/QuoteWidget";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import Heading from "@/components/ui/Heading";
 import Kicker from "@/components/ui/Kicker";
+import Memberships from "./Memberships";
 import LineIcon from "@/components/ui/LineIcon";
 import { siteConfig } from "@/lib/site-config";
 import styles from "./HomeBooking.module.css";
@@ -16,7 +17,7 @@ const RING = "CHAUFFEURED IN WASHINGTON DC · 24/7 OFFICE · ";
  * The ivory sheet that rises over the hero (home v3): large top radius and a
  * centred notch holding a rotating text badge (gold disc + arrow to #quote).
  * Inside: photo collage + gold contact card | quote card with QuoteWidget
- * (step 1, same API as before).
+ * (step 1, same API as before), then the credentials card (Memberships).
  */
 export default function HomeBooking() {
   const { phone } = siteConfig;
@@ -92,6 +93,7 @@ export default function HomeBooking() {
             <QuoteWidget variant="home" tone="light" />
           </div>
         </div>
+        <Memberships />
       </div>
     </section>
   );

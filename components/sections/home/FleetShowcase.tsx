@@ -15,13 +15,15 @@ import styles from "./FleetShowcase.module.css";
 
 /**
  * Home fleet (v3): one card per vehicle with a real photo, in a scroll-snap
- * rail (native scroll, touch and keyboard). Card: name in a notched tab cut
+ * full-bleed rail (100vw, no side padding; native scroll, touch and keyboard)
+ * that loops forever: three copies of the list, recentred on the middle one
+ * after every scroll. Card: name in a notched tab cut
  * into the bottom of the photo, passengers and bags from FLEET, full-width
  * gold "View vehicle" to its card on /fleet. No prices, no curb line, no
  * own-fleet / partner tag (client feedback 4-dec; `partner` stays as data).
  * Vehicles without a real photo yet are named in the note only.
  *
- * Autoplay: one card every AUTOPLAY_MS, looping back to the first. It waits
+ * Autoplay: one card every AUTOPLAY_MS. It waits
  * while the pointer is over the section, focus is inside it, the rail is off
  * screen, the tab is hidden or the visitor just touched the rail; it never
  * starts under prefers-reduced-motion. The pause/play disc (WCAG 2.2.2) and
@@ -29,6 +31,10 @@ import styles from "./FleetShowcase.module.css";
  */
 const STAGED = FLEET.filter((v) => hasPhoto(v.image));
 const TEXT_ONLY = FLEET.filter((v) => !hasPhoto(v.image));
+
+/** Copies of the list in the rail; the view stays in the middle one (infinite loop). */
+const COPIES = 3;
+const MIDDLE = 1;
 
 const AUTOPLAY_MS = 5000;
 /** After a touch or a manual step, wait this long before moving again. */
@@ -55,24 +61,53 @@ export default function FleetShowcase() {
   // Transient reasons to hold still, read by the timer (no re-render needed).
   const hold = useRef({ hover: false, focus: false, visible: false, lastInput: 0 });
 
+  /** Width of one copy of the list (the rail holds COPIES copies). */
+  const setWidth = (el: HTMLElement) => el.scrollWidth / COPIES;
+
+  /** Keep the view inside the middle copy: jump one copy back/forward, instantly (same frame, same snap point). */
+  const recentre = useCallback(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const w = setWidth(el);
+    if (!w) return;
+    if (el.scrollLeft < w * 0.5) el.scrollTo({ left: el.scrollLeft + w, behavior: "instant" });
+    else if (el.scrollLeft >= w * 1.5) el.scrollTo({ left: el.scrollLeft - w, behavior: "instant" });
+  }, []);
+
   const step = useCallback((dir: 1 | -1) => {
     const el = railRef.current;
     const card = el?.querySelector("li");
     if (!el || !card) return;
     const smooth = !window.matchMedia(REDUCE_QUERY).matches;
-    const behavior: ScrollBehavior = smooth ? "smooth" : "auto";
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    const atStart = el.scrollLeft <= 4;
-    if (dir === 1 && atEnd) return el.scrollTo({ left: 0, behavior });
-    if (dir === -1 && atStart) return el.scrollTo({ left: el.scrollWidth, behavior });
     const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + gap), behavior });
+    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + gap), behavior: smooth ? "smooth" : "auto" });
   }, []);
 
   const manualStep = (dir: 1 | -1) => {
     hold.current.lastInput = Date.now();
     step(dir);
   };
+
+  // Infinite loop: start on the middle copy, recentre once each scroll settles.
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    el.scrollTo({ left: setWidth(el), behavior: "instant" });
+    let t = 0;
+    const settle = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(recentre, 140);
+    };
+    const supportsEnd = "onscrollend" in window;
+    el.addEventListener(supportsEnd ? "scrollend" : "scroll", supportsEnd ? recentre : settle);
+    const ro = new ResizeObserver(recentre);
+    ro.observe(el);
+    return () => {
+      window.clearTimeout(t);
+      el.removeEventListener(supportsEnd ? "scrollend" : "scroll", supportsEnd ? recentre : settle);
+      ro.disconnect();
+    };
+  }, [recentre]);
 
   // Visibility of the rail: autoplay only while it is on screen.
   useEffect(() => {
@@ -140,35 +175,43 @@ export default function FleetShowcase() {
           hold.current.lastInput = Date.now();
         }}
       >
-        {STAGED.map((v) => (
-          <li key={v.slug} className={styles.slide}>
-            <article className={styles.card} aria-labelledby={`home-fleet-${v.slug}`}>
-              <div className={styles.media}>
-                <FleetPhoto vehicle={v} sizes="(min-width: 900px) 360px, 80vw" badge={false} />
-                <h3 id={`home-fleet-${v.slug}`} className={styles.nameTab}>
-                  {v.name}
-                </h3>
-              </div>
-              <ul className={styles.specs}>
-                <li>
-                  <LineIcon name="users" size={18} className={styles.specIcon} />
-                  <span>
-                    <b className="tabular">{v.passengers}</b> passengers
-                  </span>
-                </li>
-                <li>
-                  <LineIcon name="bag" size={18} className={styles.specIcon} />
-                  <span>
-                    <b className="tabular">{v.bags}</b> {v.bags === "1" ? "bag" : "bags"}
-                  </span>
-                </li>
-              </ul>
-              <Button href={`/fleet#${v.slug}`} variant="primary" size="md" block className={styles.cta}>
-                View vehicle<span className="srOnly">: {v.name}</span>
-              </Button>
-            </article>
-          </li>
-        ))}
+        {Array.from({ length: COPIES }, (_, copy) =>
+          STAGED.map((v) => {
+            // Only the middle copy is real; the copies on each side are visual
+            // only (inert: no focus, no duplicate links for screen readers).
+            const clone = copy !== MIDDLE;
+            const titleId = clone ? undefined : `home-fleet-${v.slug}`;
+            return (
+              <li key={`${copy}-${v.slug}`} className={styles.slide} inert={clone} aria-hidden={clone || undefined}>
+                <article className={styles.card} aria-labelledby={titleId}>
+                  <div className={styles.media}>
+                    <FleetPhoto vehicle={v} sizes="(min-width: 900px) 340px, 80vw" badge={false} />
+                    <h3 id={titleId} className={styles.nameTab}>
+                      {v.name}
+                    </h3>
+                  </div>
+                  <ul className={styles.specs}>
+                    <li>
+                      <LineIcon name="users" size={18} className={styles.specIcon} />
+                      <span>
+                        <b className="tabular">{v.passengers}</b> passengers
+                      </span>
+                    </li>
+                    <li>
+                      <LineIcon name="bag" size={18} className={styles.specIcon} />
+                      <span>
+                        <b className="tabular">{v.bags}</b> {v.bags === "1" ? "bag" : "bags"}
+                      </span>
+                    </li>
+                  </ul>
+                  <Button href={`/fleet#${v.slug}`} variant="primary" size="md" block className={styles.cta}>
+                    View vehicle<span className="srOnly">: {v.name}</span>
+                  </Button>
+                </article>
+              </li>
+            );
+          }),
+        )}
       </ul>
 
       <div className={styles.foot}>

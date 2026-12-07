@@ -1,9 +1,0 @@
-/* Room under the oxblood band for the photo that crosses into the next one. */
-.airports {
-  padding-bottom: calc(var(--section-pad-y) + 64px);
-}
-@media (min-width: 900px) {
-  .airports {
-    padding-bottom: calc(var(--section-pad-y) + 120px);
-  }
-}

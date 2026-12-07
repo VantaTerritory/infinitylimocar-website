@@ -93,7 +93,7 @@
 /* ─── Booking: collage | card ─── */
 .inner {
   display: grid;
-  gap: clamp(40px, 5vw, 72px);
+  gap: clamp(20px, 2vw, 28px);
 }
 .booking {
   display: grid;

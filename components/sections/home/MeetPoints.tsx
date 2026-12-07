@@ -2,14 +2,14 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Heading from "@/components/ui/Heading";
 import Kicker from "@/components/ui/Kicker";
-import ReviewQuote from "@/components/ui/ReviewQuote";
 import styles from "./MeetPoints.module.css";
 
 /**
  * "Where your chauffeur waits" (spec §3.5): the dispatch board, rows not
  * boxes. Meeting points from the Intake via the feedback; Union Station's
  * exact point is pending with the client, so its row does not name one.
- * Reused by the Arrival archetype in the service-page pass.
+ * Reused by the Arrival archetype in the service-page pass. No review here:
+ * the section stays on where the chauffeur waits (feedback 7 dic).
  */
 export const MEET_POINTS = [
   { code: "DCA", name: "Reagan National", point: "Baggage claim, with a name sign", href: "/dca-airport-limousine-car-service" },
@@ -53,14 +53,6 @@ export default function MeetPoints() {
           </li>
         ))}
       </ul>
-
-      <ReviewQuote
-        className={styles.review}
-        tone="dark"
-        clamp
-        author="Steve Howard"
-        excerpt="One of the smoothest airport transfers I have ever experienced. [Our chauffeur] texted me when I landed at DCA and told me exactly where he would be and the type of vehicle and plate number."
-      />
     </div>
   );
 }

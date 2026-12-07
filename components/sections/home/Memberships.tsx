@@ -1,83 +1,78 @@
 import Image from "next/image";
-import Link from "next/link";
-import ArrowIcon from "@/components/ui/ArrowIcon";
 import Heading from "@/components/ui/Heading";
 import Kicker from "@/components/ui/Kicker";
-import { MEMBERSHIPS_WITHOUT_LOGO, TRUST_GROUPS, type TrustItem } from "@/lib/data/memberships";
-import { cn } from "@/lib/utils/cn";
+import { TRUST_GROUPS } from "@/lib/data/memberships";
 import styles from "./Memberships.module.css";
 
+const AUTHORITY = TRUST_GROUPS.find((g) => g.id === "authority")!;
+const LOGOS = TRUST_GROUPS.find((g) => g.id === "members")!.items.filter((m) => m.logo);
+/** Copies of the logo row in the loop: enough to cover a wide screen twice. */
+const COPIES = 4;
+
 /**
- * Home: operating authority and memberships (client request 4-dec). One
- * paper card per group (lib/data/memberships.ts). Regulators render as type
- * (no official logos for them), associations as their official logos, B/W
- * at rest like the photography and in colour on hover/focus. Every mark links
- * to the organization's own site in a new tab.
+ * Credentials and memberships, inside the home booking sheet under the quote
+ * card (feedback 7 dic). No card, no button: the title with the operating
+ * authority beside it (type only: regulators have no official logo), then
+ * "Member of" as an endless, auto-starting logo loop across the full width.
+ * Only the first copy of the row is real; the rest are aria-hidden + inert.
+ * The loop pauses on hover/focus and stands still under reduced motion.
  */
 export default function Memberships() {
   return (
-    <div className={styles.layout}>
-      <header className={styles.head} data-reveal="">
-        <Kicker icon="award">Credentials</Kicker>
-        <Heading level="h2" id="memberships-title" className={styles.title}>
-          Licensed to operate, and members of the industry
-        </Heading>
-      </header>
-
-      <div className={styles.groups} data-reveal-stagger="">
-        {TRUST_GROUPS.map((g) => (
-          <section key={g.id} className={cn(styles.group, g.kind === "logo" && styles.groupLogos)} aria-labelledby={`trust-${g.id}`}>
-            <div className={styles.groupHead}>
-              <h3 id={`trust-${g.id}`} className={styles.groupTitle}>
-                {g.title}
-              </h3>
-              <p className={styles.groupLead}>{g.lead}</p>
-            </div>
-            <ul className={cn(styles.items, g.kind === "logo" ? styles.logos : styles.types)}>
-              {g.items.map((item) => (
-                <li key={item.short}>{g.kind === "logo" ? <LogoMark item={item} /> : <TypeMark item={item} />}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
+    <section className={styles.wrap} aria-labelledby="memberships-title" data-reveal="">
+      <div className={styles.top}>
+        <div className={styles.head}>
+          <Kicker icon="award">Credentials</Kicker>
+          <Heading level="h3" as="h2" id="memberships-title" className={styles.title}>
+            Licensed to operate, members of the industry
+          </Heading>
+        </div>
+        <ul className={styles.authorities} aria-label={AUTHORITY.title}>
+          {AUTHORITY.items.map((a) => (
+            <li key={a.short}>
+              <a href={a.href} target="_blank" rel="noopener noreferrer" className={styles.authority} title={a.name}>
+                <span className={styles.agency}>{a.short}</span>
+                <span className={styles.value}>{a.value}</span>
+                <span className="srOnly">
+                  , {a.name} (opens the agency&rsquo;s site in a new tab)
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <p className={styles.more}>
-        {MEMBERSHIPS_WITHOUT_LOGO > 0 ? <>Plus {MEMBERSHIPS_WITHOUT_LOGO} chambers, hospitality and meeting-planner memberships. </> : null}
-        <Link href="/memberships-affiliations" className={styles.moreLink}>
-          All memberships and credentials
-        </Link>
-      </p>
-    </div>
-  );
-}
-
-function TypeMark({ item }: { item: TrustItem }) {
-  return (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" className={styles.type}>
-      <span className={styles.typeShort}>{item.short}</span>
-      <span className={styles.typeValue}>{item.value}</span>
-      <span className={styles.typeName}>{item.name}</span>
-      <span className={styles.go} aria-hidden="true">
-        <ArrowIcon size={11} />
-      </span>
-      <span className="srOnly"> (opens the agency&rsquo;s site in a new tab)</span>
-    </a>
-  );
-}
-
-function LogoMark({ item }: { item: TrustItem }) {
-  if (!item.logo) return null;
-  return (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" className={styles.logo} title={item.name}>
-      <Image
-        src={item.logo.src}
-        alt={`${item.name} (opens in a new tab)`}
-        width={item.logo.width}
-        height={item.logo.height}
-        sizes="160px"
-        className={styles.logoImg}
-      />
-    </a>
+      <div className={styles.members}>
+        <p className={styles.membersLabel} id="members-label">
+          Member of
+        </p>
+        <div className={styles.loop}>
+          {Array.from({ length: COPIES }, (_, copy) => (
+            <ul
+              key={copy}
+              className={styles.track}
+              aria-labelledby={copy === 0 ? "members-label" : undefined}
+              aria-hidden={copy > 0 || undefined}
+              inert={copy > 0}
+            >
+              {LOGOS.map((m) => (
+                <li key={m.short}>
+                  <a href={m.href} target="_blank" rel="noopener noreferrer" className={styles.logo} title={m.name}>
+                    <Image
+                      src={m.logo!.src}
+                      alt={`${m.name} (opens in a new tab)`}
+                      width={m.logo!.width}
+                      height={m.logo!.height}
+                      sizes="200px"
+                      className={styles.logoImg}
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

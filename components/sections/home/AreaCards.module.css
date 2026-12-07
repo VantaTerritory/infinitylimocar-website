@@ -16,7 +16,8 @@
 .card {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  /* 4:3 on every width: the map labels sit in % of this box. */
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-panel);
   /* The name tab fills this corner with the page colour; rounding it too
@@ -28,18 +29,57 @@
 .card:focus-visible {
   box-shadow: var(--focus-ring);
 }
-.img {
-  object-fit: cover;
+/* Map + its place markers zoom together on hover. */
+.map {
+  position: absolute;
+  inset: 0;
   transition: transform var(--duration-reveal) var(--ease-out);
 }
-.cropVirginia {
-  object-position: 50% 28%;
+.img {
+  object-fit: cover;
+}
+.place {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.place::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  box-shadow: 0 0 0 3px rgb(234 206 112 / 0.25);
+}
+.placeLabel {
+  position: absolute;
+  top: 0;
+  left: 11px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ivory);
+  text-shadow: 0 1px 3px var(--color-onyx), 0 0 8px var(--color-onyx);
+}
+.place[data-side="left"] .placeLabel {
+  left: auto;
+  right: 11px;
+}
+.place[data-side="below"] .placeLabel {
+  top: 11px;
+  left: 0;
+  transform: translateX(-50%);
 }
 .card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, var(--scrim-onyx-strong) 100%);
+  background: linear-gradient(180deg, transparent 62%, var(--scrim-onyx-strong) 100%);
 }
 /* Name tab cut into the top-left corner: page-colored, concave fillets to
    the right of it and below it. */
@@ -103,7 +143,7 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 @media (hover: hover) {
-  .card:hover .img {
+  .card:hover .map {
     transform: scale(1.04);
   }
   .card:hover .go {
@@ -111,7 +151,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .img,
+  .map,
   .go {
     transition: none;
   }
@@ -139,9 +179,6 @@
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(12px, 1.6vw, 24px);
-  }
-  .card {
-    aspect-ratio: 4 / 3;
   }
 }
 
