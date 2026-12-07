@@ -13,9 +13,12 @@
   border-radius: var(--radius-panel);
   background: var(--surface-dark);
 }
+/* Mobile frame is near square: the 4:3 source loses its sides, so pull the
+   Lincoln Navigator (right half of the photo) into frame; it was cut in half
+   at 390px. Desktop keeps the original 60% framing. */
 .img {
   object-fit: cover;
-  object-position: 60% 70%;
+  object-position: 88% 70%;
 }
 .frame::after {
   content: "";
@@ -42,6 +45,9 @@
   gap: 10px;
 }
 @media (min-width: 900px) {
+  .img {
+    object-position: 60% 70%;
+  }
   .frame {
     height: min(64vh, 560px);
     min-height: 480px;

@@ -6,6 +6,7 @@
    ============================================================ */
 
 import type { Metadata } from "next";
+import { DESTINATIONS } from "@/lib/data/destinations";
 import { siteConfig } from "@/lib/site-config";
 
 export type PageGroup =
@@ -128,6 +129,16 @@ const ENTRIES: Entry[] = [
   // ─── Nationwide & Worldwide ───
   ["/nationwide-worldwide-chauffeured-transportation", "Nationwide & Worldwide", "Nationwide & Worldwide Chauffeured Transportation",
     "Chauffeured service across the US, Canada, Europe, the Middle East and Asia-Pacific through vetted affiliates.", "worldwide"],
+  // Destination pages (app/[destination]): generated from lib/data/destinations.ts.
+  ...DESTINATIONS.map((d): Entry => [
+    `/${d.slug}`,
+    d.label,
+    d.h1,
+    d.kind === "airport"
+      ? `Chauffeured transfers at ${d.airports}, coordinated by Infinity Limo Car with vetted local affiliates.`
+      : `Chauffeured car service in ${d.name} (${d.places}), coordinated by Infinity Limo Car with vetted local affiliates.`,
+    "worldwide",
+  ]),
 
   // ─── Fleet ───
   ["/fleet", "Fleet", "Our Fleet",

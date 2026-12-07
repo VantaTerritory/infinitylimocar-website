@@ -204,6 +204,9 @@ const RENDER: Record<ServiceContent["archetype"], (c: ServiceContent, hero: Hero
         {c.trips ? (
           <Rows id="trips-title" kicker="Coverage" icon="pin" title={c.trips.title} lead={c.trips.lead} items={c.trips.items} layout="columns" />
         ) : null}
+        {c.regions?.map((r) => (
+          <Rows key={r.id} id={r.id} kicker="Destinations" icon="route" title={r.title} lead={r.lead} items={r.items} layout="columns" />
+        ))}
       </Sheet>
       {c.process ? (
         <Section tone="onyx" aria-labelledby="process-title">
@@ -261,6 +264,7 @@ function Children({ c }: { c: ServiceContent }) {
       fact: l.text,
       href: l.href,
       photo: { src: child.src, alt: child.alt, className: child.bw ? "bw" : undefined },
+      featured: l.featured,
     };
   });
   return <ServiceIndex id="children-title" kicker={kicker} title={c.children.title} lead={c.children.lead} rows={rows} />;

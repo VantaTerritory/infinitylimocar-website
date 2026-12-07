@@ -30,23 +30,6 @@
 .media {
   position: relative;
 }
-.tag {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  height: 26px;
-  padding-inline: 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-onyx);
-  color: var(--color-ivory);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
 /* Name in a tab cut into the photo's bottom edge: card-colored, concave
    fillets where it meets the photo. */
 .nameTab {

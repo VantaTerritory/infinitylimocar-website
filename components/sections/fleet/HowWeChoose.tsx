@@ -40,7 +40,7 @@ export default function HowWeChoose() {
           <InfoCards items={CHOOSE_STEPS} icons={["users", "bag", "route", "star"]} />
           <div className={styles.actions}>
             <Button href="/get-a-quote" size="lg" arrow>
-              {siteConfig.cta.quote}
+              {siteConfig.cta.plan}
             </Button>
             <Button href="/group-transportation-in-washington-dc" variant="outline" tone="dark" size="lg">
               Plan group transportation

@@ -21,12 +21,6 @@
 }
 .author {
   font-size: var(--type-caption);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-on-light-muted);
-}
-.onDark .author {
-  color: var(--text-on-dark-muted);
 }
 
 .more {

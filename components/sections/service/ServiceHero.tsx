@@ -107,7 +107,7 @@ export default function ServiceHero({
             {actions ?? (
               <>
                 <Button href="#quote" variant="primary" size="lg" arrow>
-                  {siteConfig.cta.quoteShort}
+                  {siteConfig.cta.availability}
                 </Button>
                 <Button href={`tel:${siteConfig.phone.tel}`} variant="outline" tone={dark ? "dark" : "light"} size="lg">
                   {siteConfig.cta.call}

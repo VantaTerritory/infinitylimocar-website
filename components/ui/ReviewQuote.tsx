@@ -1,5 +1,6 @@
 import { REVIEWS } from "@/lib/data/testimonials";
 import { cn } from "@/lib/utils/cn";
+import ReviewMeta from "./ReviewMeta";
 import styles from "./ReviewQuote.module.css";
 
 /**
@@ -8,7 +9,8 @@ import styles from "./ReviewQuote.module.css";
  * chauffeur whose name is not cleared for publication yet (spec §10): use
  * brackets for any editorial change, never reword the client.
  * size "large": Urbanist 400 28px max 48ch. `clamp`: 3 lines on mobile with a
- * native "Read more" (<details>, no JS).
+ * native "Read more" (<details>, no JS). Attribution: ReviewMeta (Google
+ * "G", author, stars, date and review link when the data has them).
  */
 export default function ReviewQuote({
   author,
@@ -16,6 +18,7 @@ export default function ReviewQuote({
   size = "large",
   tone = "light",
   clamp = false,
+  showAll = false,
   className,
 }: {
   author: string;
@@ -23,6 +26,8 @@ export default function ReviewQuote({
   size?: "large" | "small";
   tone?: "light" | "dark";
   clamp?: boolean;
+  /** "See all on Google" after the attribution. */
+  showAll?: boolean;
   className?: string;
 }) {
   const review = REVIEWS.find((r) => r.author === author);
@@ -37,7 +42,9 @@ export default function ReviewQuote({
           <summary>Read more</summary>
         </details>
       ) : null}
-      <figcaption className={styles.author}>{review.author} · Google review</figcaption>
+      <figcaption className={styles.author}>
+        <ReviewMeta review={review} tone={tone} showAll={showAll} />
+      </figcaption>
     </figure>
   );
 }

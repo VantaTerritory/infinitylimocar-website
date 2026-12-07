@@ -30,9 +30,16 @@ export const siteConfig = {
 
   serviceArea: "Washington DC · Nationwide · Worldwide",
 
+  // CTA copy by context (client feedback 4-dec: "Get a quote" repeated too
+  // often). "Get a quote" stays only on the global nav button; each screen
+  // keeps one evident primary CTA with a label that fits its context.
   cta: {
     quote: "Get a quote",
     quoteShort: "Get a quote",
+    plan: "Plan your trip",
+    pricing: "Request pricing",
+    availability: "Check availability",
+    match: "Match my vehicle",
     call: "Call 703-310-6160",
   },
 
@@ -45,18 +52,23 @@ export const siteConfig = {
     { value: "24/7", label: "Office, replies in minutes" },
   ],
 
-  // Logo strip on the home ("Member of"). Same set the live site showed as
-  // "Our Partners"; its files are gone from the server, so these are the
-  // official logos (redesign uploads + each organization's site).
+  // Logo strip on the home ("Members", components/sections/home/Memberships).
+  // Same set the live site showed as "Our Partners"; its files are gone from
+  // the server, so these are the official logos (redesign uploads + each
+  // organization's site). `href` = the organization's official site (checked
+  // with curl on 4-dec-2026). The full list of 18 memberships, in Hamid's four
+  // groups, lives in lib/content/company.ts (MEMBERSHIPS).
   // Pending from the client: SWaM certified logo (only downloadable from
-  // their SBSD account).
+  // their SBSD account) and official logos for the other 12 memberships.
+  // public/images/memberships/us-small-business-chamber.webp exists but that
+  // organization is not in Hamid's list, so it is not shown.
   memberships: [
-    { short: "NLA", label: "National Limousine Association · Ride Responsibly", logo: "/images/memberships/nla-ride-responsibly.webp", width: 444, height: 200 },
-    { short: "GBTA", label: "Global Business Travel Association", logo: "/images/memberships/gbta.webp", width: 814, height: 200 },
-    { short: "CTANJ", label: "Chauffeured Transportation Association of New Jersey", logo: "/images/memberships/ctanj.webp", width: 400, height: 200 },
-    { short: "VLA", label: "Virginia Limousine Association", logo: "/images/memberships/vla.webp", width: 202, height: 200 },
-    { short: "MLA", label: "Maryland Livery Association", logo: "/images/memberships/mla.webp", width: 206, height: 200 },
-    { short: "PAX", label: "PAX Chauffeur Training", logo: "/images/memberships/pax.svg", width: 221, height: 221 },
+    { short: "NLA", label: "National Limousine Association · Ride Responsibly", logo: "/images/memberships/nla-ride-responsibly.webp", width: 444, height: 200, href: "https://www.limo.org/" },
+    { short: "GBTA", label: "Global Business Travel Association", logo: "/images/memberships/gbta.webp", width: 814, height: 200, href: "https://www.gbta.org/" },
+    { short: "CTANJ", label: "Chauffeured Transportation Association of New Jersey", logo: "/images/memberships/ctanj.webp", width: 400, height: 200, href: "https://ctanj.org/" },
+    { short: "VLA", label: "Virginia Limousine Association", logo: "/images/memberships/vla.webp", width: 202, height: 200, href: "https://virginialimousineassociation.org/" },
+    { short: "MLA", label: "Maryland Livery Association", logo: "/images/memberships/mla.webp", width: 206, height: 200, href: "https://marylandliveryassociation.org/" },
+    { short: "PAX", label: "PAX Chauffeur Training", logo: "/images/memberships/pax.svg", width: 221, height: 221, href: "https://paxtraining.com/" },
   ],
 
   // Operating authority (Intake, question 1.2). MWAA: no permit number given
@@ -66,6 +78,16 @@ export const siteConfig = {
     fmcsaMc: "MC-61190-C",
     wmatc: "2932",
     virginiaDmv: "1101",
+    /** Structured, for the home "Operating authority" tiles. No official
+     *  logos are used for regulators: they render as type. `href` = the
+     *  issuing agency (USDOT: the public FMCSA carrier snapshot). */
+    authorities: [
+      { short: "USDOT", value: "3071239", name: "U.S. Department of Transportation", href: "https://safer.fmcsa.dot.gov/query.asp?query_param=USDOT&query_string=3071239&query_type=queryCarrierSnapshot" },
+      { short: "FMCSA", value: "MC-61190-C", name: "Federal Motor Carrier Safety Administration", href: "https://www.fmcsa.dot.gov/" },
+      { short: "WMATC", value: "No. 2932", name: "Washington Metropolitan Area Transit Commission", href: "https://www.wmatc.gov/" },
+      { short: "Virginia DMV", value: "#1101", name: "Virginia DMV Operating Authority", href: "https://www.dmv.virginia.gov/" },
+      { short: "MWAA", value: "Permitted", name: "Metropolitan Washington Airports Authority", href: "https://www.mwaa.com/" },
+    ],
     /** Display order for one-line credential strips. */
     list: [
       "USDOT 3071239",

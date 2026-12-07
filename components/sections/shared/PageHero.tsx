@@ -91,7 +91,7 @@ export default function PageHero({
               {actions ?? (
                 <>
                   <Button href="/get-a-quote" variant="primary" size="lg" arrow>
-                    {siteConfig.cta.quote}
+                    {siteConfig.cta.plan}
                   </Button>
                   <Button href={`tel:${siteConfig.phone.tel}`} variant="outline" tone="dark" size="lg">
                     {siteConfig.cta.call}

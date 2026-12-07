@@ -64,23 +64,6 @@
 .media {
   position: relative;
 }
-.tag {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  height: 26px;
-  padding-inline: 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-onyx);
-  color: var(--color-ivory);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
 /* The name sits in a tab cut into the bottom of the photo: card-colored, top
    corners rounded, concave fillets where it meets the photo's bottom edge. */
 .nameTab {
@@ -169,7 +152,7 @@
   color: var(--text-on-dark);
 }
 .nav {
-  display: none;
+  display: flex;
   gap: 8px;
 }
 .navBtn {
@@ -187,17 +170,45 @@
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
-.navBtn:hover:not(:disabled) {
+.navBtn:hover {
   border-color: var(--color-gold);
   background: var(--color-gold);
   color: var(--color-onyx);
 }
-.navBtn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
 .navBtn:focus-visible {
   box-shadow: 0 0 0 2px var(--color-onyx), 0 0 0 4px var(--color-gold);
+}
+/* Pause (two bars) / play (triangle), drawn in currentColor. */
+.playIcon {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 14px;
+}
+.isPause::before,
+.isPause::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.isPause::before {
+  left: 1px;
+}
+.isPause::after {
+  right: 1px;
+}
+.isPlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent currentColor;
 }
 .navPrev {
   transform: rotate(-135deg);
@@ -215,8 +226,5 @@
   .rail {
     grid-auto-columns: minmax(300px, calc((100% - 3 * 16px) / 3.3));
     gap: 16px;
-  }
-  .nav {
-    display: flex;
   }
 }

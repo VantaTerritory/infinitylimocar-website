@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import FleetPhoto from "@/components/sections/fleet/FleetPhoto";
 import { hasPhoto } from "@/components/sections/fleet/fleetPhotos";
 import ArrowIcon from "@/components/ui/ArrowIcon";
@@ -15,49 +15,104 @@ import styles from "./FleetShowcase.module.css";
 
 /**
  * Home fleet (v3): one card per vehicle with a real photo, in a scroll-snap
- * rail (native scroll, touch and keyboard; the prev/next discs only help on
- * desktop). Card: dark tag (own fleet / partner), name in a notched tab cut
+ * rail (native scroll, touch and keyboard). Card: name in a notched tab cut
  * into the bottom of the photo, passengers and bags from FLEET, full-width
- * gold "View vehicle" to its card on /fleet. No prices, no curb line.
- * Vehicles without a real photo yet (Maybach) are named in the note only.
+ * gold "View vehicle" to its card on /fleet. No prices, no curb line, no
+ * own-fleet / partner tag (client feedback 4-dec; `partner` stays as data).
+ * Vehicles without a real photo yet are named in the note only.
+ *
+ * Autoplay: one card every AUTOPLAY_MS, looping back to the first. It waits
+ * while the pointer is over the section, focus is inside it, the rail is off
+ * screen, the tab is hidden or the visitor just touched the rail; it never
+ * starts under prefers-reduced-motion. The pause/play disc (WCAG 2.2.2) and
+ * the prev/next discs stay available on every width.
  */
 const STAGED = FLEET.filter((v) => hasPhoto(v.image));
 const TEXT_ONLY = FLEET.filter((v) => !hasPhoto(v.image));
 
+const AUTOPLAY_MS = 5000;
+/** After a touch or a manual step, wait this long before moving again. */
+const IDLE_AFTER_INPUT_MS = 8000;
+
+const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
+function subscribeReduce(onChange: () => void) {
+  const mq = window.matchMedia(REDUCE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+const getReduce = () => window.matchMedia(REDUCE_QUERY).matches;
+/** Server and first paint: treat as reduced (nothing moves before hydration). */
+const getReduceServer = () => true;
+
 export default function FleetShowcase() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const reduce = useSyncExternalStore(subscribeReduce, getReduce, getReduceServer);
+  /** null = no choice yet: autoplay unless reduced motion. */
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !reduce;
 
-  const measure = useCallback(() => {
-    const el = railRef.current;
-    if (!el) return;
-    const start = el.scrollLeft <= 4;
-    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    setEdge((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
-  }, []);
+  // Transient reasons to hold still, read by the timer (no re-render needed).
+  const hold = useRef({ hover: false, focus: false, visible: false, lastInput: 0 });
 
-  useEffect(() => {
-    const el = railRef.current;
-    if (!el) return;
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => {
-      el.removeEventListener("scroll", measure);
-      window.removeEventListener("resize", measure);
-    };
-  }, [measure]);
-
-  const step = (dir: 1 | -1) => {
+  const step = useCallback((dir: 1 | -1) => {
     const el = railRef.current;
     const card = el?.querySelector("li");
     if (!el || !card) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + 16), behavior: reduce ? "auto" : "smooth" });
+    const smooth = !window.matchMedia(REDUCE_QUERY).matches;
+    const behavior: ScrollBehavior = smooth ? "smooth" : "auto";
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    const atStart = el.scrollLeft <= 4;
+    if (dir === 1 && atEnd) return el.scrollTo({ left: 0, behavior });
+    if (dir === -1 && atStart) return el.scrollTo({ left: el.scrollWidth, behavior });
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + gap), behavior });
+  }, []);
+
+  const manualStep = (dir: 1 | -1) => {
+    hold.current.lastInput = Date.now();
+    step(dir);
   };
 
+  // Visibility of the rail: autoplay only while it is on screen.
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      hold.current.visible = entry.isIntersecting;
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => {
+      const h = hold.current;
+      if (h.hover || h.focus || !h.visible || document.hidden) return;
+      if (Date.now() - h.lastInput < IDLE_AFTER_INPUT_MS) return;
+      step(1);
+    }, AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [playing, step]);
+
   return (
-    <div className={styles.layout}>
+    <div
+      ref={rootRef}
+      className={styles.layout}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") hold.current.hover = true;
+      }}
+      onPointerLeave={() => {
+        hold.current.hover = false;
+      }}
+      onFocus={() => {
+        hold.current.focus = true;
+      }}
+      onBlur={(e) => {
+        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) hold.current.focus = false;
+      }}
+    >
       <header className={styles.head} data-reveal="">
         <Kicker icon="car" tone="dark">
           Our fleet
@@ -71,13 +126,25 @@ export default function FleetShowcase() {
         </p>
       </header>
 
-      <ul ref={railRef} className={styles.rail} aria-label="Vehicles" tabIndex={0} data-reveal="">
+      <ul
+        ref={railRef}
+        id="home-fleet-rail"
+        className={styles.rail}
+        aria-label="Vehicles"
+        tabIndex={0}
+        data-reveal=""
+        onPointerDown={() => {
+          hold.current.lastInput = Date.now();
+        }}
+        onWheel={() => {
+          hold.current.lastInput = Date.now();
+        }}
+      >
         {STAGED.map((v) => (
           <li key={v.slug} className={styles.slide}>
             <article className={styles.card} aria-labelledby={`home-fleet-${v.slug}`}>
               <div className={styles.media}>
                 <FleetPhoto vehicle={v} sizes="(min-width: 900px) 360px, 80vw" badge={false} />
-                <span className={styles.tag}>{v.partner ? "Through a partner" : "Infinity fleet"}</span>
                 <h3 id={`home-fleet-${v.slug}`} className={styles.nameTab}>
                   {v.name}
                 </h3>
@@ -106,7 +173,7 @@ export default function FleetShowcase() {
 
       <div className={styles.foot}>
         <p className={styles.note}>
-          {TEXT_ONLY.length ? <>Also through a partner: {TEXT_ONLY.map((v) => v.name).join(", ")}, on request. </> : null}
+          {TEXT_ONLY.length ? <>Also available: {listNames(TEXT_ONLY.map((v) => v.name))}. </> : null}
           <Link href="/fleet" className={styles.noteLink}>
             See the full fleet
           </Link>
@@ -115,8 +182,18 @@ export default function FleetShowcase() {
           <button
             type="button"
             className={styles.navBtn}
-            onClick={() => step(-1)}
-            disabled={edge.start}
+            onClick={() => setChoice(!playing)}
+            aria-controls="home-fleet-rail"
+            aria-pressed={!playing}
+            aria-label={playing ? "Pause the vehicle carousel" : "Play the vehicle carousel"}
+          >
+            <span className={cn(styles.playIcon, playing ? styles.isPause : styles.isPlay)} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={styles.navBtn}
+            onClick={() => manualStep(-1)}
+            aria-controls="home-fleet-rail"
             aria-label="Previous vehicles"
           >
             <ArrowIcon size={16} className={cn(styles.navArrow, styles.navPrev)} />
@@ -124,8 +201,8 @@ export default function FleetShowcase() {
           <button
             type="button"
             className={styles.navBtn}
-            onClick={() => step(1)}
-            disabled={edge.end}
+            onClick={() => manualStep(1)}
+            aria-controls="home-fleet-rail"
             aria-label="Next vehicles"
           >
             <ArrowIcon size={16} className={cn(styles.navArrow, styles.navNext)} />
@@ -134,4 +211,9 @@ export default function FleetShowcase() {
       </div>
     </div>
   );
+}
+
+/** "A", "A and B", "A, B and C". */
+function listNames(names: string[]) {
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }

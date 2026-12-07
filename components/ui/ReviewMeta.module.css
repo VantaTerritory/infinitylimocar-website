@@ -1,0 +1,67 @@
+.meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--type-caption);
+  color: var(--text-on-light-muted);
+}
+.g {
+  flex: none;
+  margin-top: 1px;
+}
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.author {
+  font-weight: 600;
+  color: var(--text-on-light);
+}
+a.author {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+a.author:hover {
+  text-decoration-color: currentColor;
+}
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--accent-on-light);
+}
+.off {
+  opacity: 0.25;
+}
+.source {
+  font-variant-numeric: tabular-nums;
+}
+.all {
+  font-weight: 600;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.all:hover {
+  color: var(--text-on-light);
+}
+.onDark {
+  color: var(--text-on-dark-muted);
+}
+.onDark .author {
+  color: var(--text-on-dark);
+}
+.onDark .stars,
+.onDark .all {
+  color: var(--accent-on-dark);
+}
+.onDark .all:hover {
+  color: var(--text-on-dark);
+}

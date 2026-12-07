@@ -8,7 +8,8 @@ import styles from "./FleetPhoto.module.css";
  * One vehicle on the curb: real photo at the uniform 3:2 crop with the curb
  * line at 82% (spec §5.1), or, when there is no real photo yet (Maybach), a
  * typographic card on the same frame and line. Never an empty box.
- * Partner vehicles carry a "Through a partner" badge.
+ * The "Through a partner" badge is off by default (client feedback 4-dec:
+ * no own-fleet / partner labels on the cards).
  */
 export default function FleetPhoto({
   vehicle,
@@ -16,7 +17,7 @@ export default function FleetPhoto({
   tone = "dark",
   showCaption = false,
   arrive = false,
-  badge = true,
+  badge = false,
   typeName = true,
   className,
 }: {

@@ -13,7 +13,7 @@ import styles from "./VehicleGrid.module.css";
 
 /**
  * /fleet in the home v3 language: the same card as the home FleetShowcase
- * (paper card, dark tag, name in a notched tab cut into the photo, passengers
+ * (paper card, name in a notched tab cut into the photo, passengers
  * and bags, full-width gold CTA), here with the models and the use line.
  * Own vehicles on ivory, partner vehicles on onyx. Each card keeps the slug
  * as its id (/fleet/#sedan), the anchor the nav and the home use.
@@ -32,7 +32,6 @@ function Card({ v }: { v: Vehicle }) {
           typeName={false}
           sizes={v.partner ? "(min-width: 1100px) 320px, (min-width: 700px) 45vw, 100vw" : "(min-width: 1100px) 430px, (min-width: 700px) 48vw, 100vw"}
         />
-        <span className={styles.tag}>{v.partner ? "Through a partner" : "Infinity fleet"}</span>
         <h3 id={`${v.slug}-name`} className={styles.nameTab}>
           {v.name}
         </h3>
@@ -76,7 +75,7 @@ export default function VehicleGrid() {
           <BlockHead
             id="own-title"
             icon="car"
-            kicker="Infinity fleet"
+            kicker="Sedans, SUVs and Sprinters"
             title="Our own fleet"
             lead="Driven by Infinity chauffeurs. Tell us your preference and we confirm the exact model for your date."
           />
@@ -86,7 +85,8 @@ export default function VehicleGrid() {
                 <Card v={v} />
               </li>
             ))}
-            <li className={styles.slot}>
+            {/* 3-column desktop grid: the help card fills the last row. */}
+            <li className={cn(styles.slot, OWN_FLEET.length % 3 === 1 && styles.helpWide)}>
               <aside className={styles.help} aria-labelledby="fleet-help-title" data-tone="onyx">
                 <Kicker icon="route" tone="dark">
                   Not sure which one?
@@ -96,7 +96,7 @@ export default function VehicleGrid() {
                 </p>
                 <div className={styles.helpActions}>
                   <Button href="/get-a-quote" variant="primary" size="lg" arrow block>
-                    {siteConfig.cta.quote}
+                    {siteConfig.cta.match}
                   </Button>
                   <a href={`tel:${siteConfig.phone.tel}`} className={styles.helpPhone}>
                     <span className={styles.helpIcon} aria-hidden="true">

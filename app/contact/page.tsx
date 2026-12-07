@@ -77,7 +77,7 @@ export default function Page() {
             <div className={styles.quote}>
               <p className={styles.quoteText}>Booking a trip? The quote form asks for everything dispatch needs.</p>
               <Button href="/get-a-quote" arrow>
-                {siteConfig.cta.quote}
+                {siteConfig.cta.pricing}
               </Button>
             </div>
           </div>

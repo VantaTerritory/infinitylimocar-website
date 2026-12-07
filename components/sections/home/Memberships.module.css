@@ -1,0 +1,219 @@
+/* Home credentials: centred head, one paper card per group. */
+.layout {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+.head {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.title {
+  max-width: 20ch;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+
+.groups {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.group {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+}
+.groupHead {
+  display: grid;
+  gap: 6px;
+}
+.groupTitle {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-compact);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+}
+.groupLead {
+  max-width: 48ch;
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+.items {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.items > li {
+  display: grid;
+  min-width: 0;
+}
+
+/* ─── Typographic marks (regulators) ─── */
+/* Mobile: compact rows (short + number on one line, agency below). */
+.types {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.type {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 14px 44px 14px 16px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--bg-page);
+  color: var(--text-on-light);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+.typeShort {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: var(--weight-compact);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-compact);
+}
+.typeValue {
+  font-size: var(--type-dispatch);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.typeName {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  font-size: var(--type-caption);
+  line-height: 1.4;
+  color: var(--text-on-light-muted);
+}
+.go {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* ─── Logos (associations): B/W at rest, colour on hover/focus ─── */
+.logos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  padding: 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.logoImg {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 56px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.82;
+  transition:
+    filter var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+.type:focus-visible,
+.logo:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+.logo:focus-visible .logoImg {
+  filter: none;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .type:hover,
+  .logo:hover {
+    border-color: var(--color-gold-deep);
+  }
+  .type:hover .go {
+    transform: rotate(45deg);
+  }
+  .logo:hover .logoImg {
+    filter: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .type,
+  .go,
+  .logo,
+  .logoImg {
+    transition: none;
+  }
+}
+
+.more {
+  font-size: var(--type-small);
+  text-align: center;
+  color: var(--text-on-light-muted);
+}
+.moreLink {
+  font-weight: 600;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.moreLink:hover {
+  color: var(--text-on-light);
+}
+
+@media (min-width: 700px) {
+  .types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .type {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 112px;
+  }
+  .logo {
+    height: 112px;
+    padding: 18px 20px;
+  }
+  .logoImg {
+    max-height: 64px;
+  }
+}
+/* Desktop: each group on one line, its head beside the marks. */
+@media (min-width: 1100px) {
+  .group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    align-items: center;
+    column-gap: 32px;
+  }
+  .types {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .logos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

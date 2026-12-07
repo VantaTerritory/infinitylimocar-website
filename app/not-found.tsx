@@ -24,7 +24,7 @@ export default function NotFound() {
             actions={
               <>
                 <Button href="/get-a-quote" size="lg" arrow>
-                  {siteConfig.cta.quote}
+                  {siteConfig.cta.plan}
                 </Button>
                 <Button href="/" variant="outline" size="lg">
                   Back to home

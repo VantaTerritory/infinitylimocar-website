@@ -52,14 +52,19 @@ export const ABOUT = {
       href: "/corporate-travel-services-in-washington-dc",
     },
     {
+      title: "Meetings & events",
+      text: "Coordination between airports, hotels, venues and scheduled activities.",
+      href: "/meetings-conferences-transportation",
+    },
+    {
       title: "Group transportation",
       text: "Sprinters, minibuses and coaches matched to the people traveling together.",
       href: "/group-transportation-in-washington-dc",
     },
     {
-      title: "Meetings & events",
-      text: "Coordination between airports, hotels, venues and scheduled activities.",
-      href: "/meetings-conferences-transportation",
+      title: "Wine tours",
+      text: "Loudoun, Middleburg and Virginia wine country, with every stop and the ride home planned.",
+      href: "/wine-tour-services-in-washington-dc",
     },
     {
       title: "Tours & special occasions",

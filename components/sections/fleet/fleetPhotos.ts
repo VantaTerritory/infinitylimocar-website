@@ -34,6 +34,11 @@ export const FLEET_PHOTOS: Record<string, FleetPhotoMeta> = {
     alt: "Black Cadillac Escalade, front three-quarter view, in a parking lot",
     width: 1200,
   },
+  "lincoln-navigator": {
+    className: styles.cropNavigator,
+    alt: "Black Lincoln Navigator from the Infinity fleet, front view, at a hotel entrance",
+    width: 1920,
+  },
   "cadillac-escalade-iql": {
     className: styles.cropIql,
     alt: "Black all-electric Cadillac Escalade IQ at the curb, front view",

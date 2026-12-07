@@ -17,12 +17,15 @@ import styles from "./ServiceIndex.module.css";
  *    name + fact below it and a gold arrow disc. Hover/focus: the card lifts
  *    2px and the photo eases in; nothing overlaps neighbouring sections.
  * The whole card is one link; the arrow disc sits beside the name, never in it.
+ * `featured` (one per grid): spans two columns on desktop, its photo filling
+ * the height of the row (home: Wine tours, see lib/data/services.ts).
  */
 export interface IndexRow {
   name: string;
   fact: string;
   href: string;
   photo: { src: string; alt: string; className?: string };
+  featured?: boolean;
 }
 
 export default function ServiceIndex({
@@ -55,14 +58,14 @@ export default function ServiceIndex({
 
       <ul className={styles.grid} data-reveal-stagger="">
         {rows.map((r) => (
-          <li key={r.href} className={styles.item}>
+          <li key={r.href} className={cn(styles.item, r.featured && styles.featured)}>
             <Link href={r.href} className={styles.card}>
               <span className={styles.media}>
                 <Image
                   src={r.photo.src}
                   alt={r.photo.alt}
                   fill
-                  sizes="(min-width: 1100px) 420px, (min-width: 700px) 46vw, 78vw"
+                  sizes={r.featured ? "(min-width: 1100px) 860px, (min-width: 700px) 46vw, 78vw" : "(min-width: 1100px) 420px, (min-width: 700px) 46vw, 78vw"}
                   className={cn(styles.img, r.photo.className)}
                 />
               </span>

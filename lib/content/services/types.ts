@@ -84,12 +84,17 @@ export interface ServiceContent {
   /** Typical trips / places, as ruled rows (no cards). Index: coverage columns. */
   trips?: { title: string; lead?: string; items: readonly Item[] };
 
+  /** Worldwide hub: linked destination groups; `id` is the heading id, so
+   *  menu anchors (#us-locations) land on the group. */
+  regions?: readonly { id: string; title: string; lead?: string; items: readonly Item[] }[];
+
   /** Hubs: child routes for the typographic index; name from the registry,
    *  photo from the child's own hero. */
   children?: {
     title: string;
     lead?: string;
-    links: readonly { href: string; text: string }[];
+    /** `featured`: double-width card on desktop (one per hub). */
+    links: readonly { href: string; text: string; featured?: boolean }[];
   };
 
   /** A real Google review (lib/data/reviews.json) that names this place or

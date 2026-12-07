@@ -281,3 +281,8 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* In-page anchors (mega-menu links such as #us-locations) clear the fixed nav. */
+:target {
+  scroll-margin-top: calc(var(--nav-h) + 32px);
+}

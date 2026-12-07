@@ -29,20 +29,21 @@
   overflow-wrap: anywhere;
 }
 .author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--border-card);
-  font-size: var(--type-caption);
+}
+.all {
+  margin-top: -12px;
+  font-size: var(--type-small);
   font-weight: 600;
 }
-.g {
-  flex: none;
+.all a {
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.source {
-  font-weight: 400;
-  color: var(--text-on-light-muted);
+.all a:hover {
+  color: var(--text-on-light);
 }
 @media (min-width: 640px) {
   .wall {

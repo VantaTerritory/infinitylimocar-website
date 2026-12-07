@@ -8,8 +8,8 @@ import styles from "./VehicleRow.module.css";
 
 /**
  * Vehicles that fit (home v3 fleet cards): paper card, real photo with the
- * name in a tab notched into its bottom edge, an "Infinity fleet / Through a
- * partner" tag, passengers and bags with line icons, and a link to the
+ * name in a tab notched into its bottom edge (no own-fleet / partner tag,
+ * client feedback 4-dec), passengers and bags with line icons, and a link to the
  * vehicle on /fleet. Three vehicles, two on the quiet archetype; order
  * follows the content. Mobile: a native scroll-snap rail.
  */
@@ -52,8 +52,7 @@ export default function VehicleRow({
             <article className={styles.card} aria-labelledby={`vehicle-${v.slug}`}>
               <div className={styles.media}>
                 <FleetPhoto vehicle={v} sizes="(min-width: 900px) 420px, 80vw" badge={false} arrive />
-                <span className={styles.tag}>{v.partner ? "Through a partner" : "Infinity fleet"}</span>
-                <h3 id={`vehicle-${v.slug}`} className={styles.nameTab}>
+                        <h3 id={`vehicle-${v.slug}`} className={styles.nameTab}>
                   {v.name}
                 </h3>
               </div>

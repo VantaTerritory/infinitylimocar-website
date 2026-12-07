@@ -16,6 +16,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
         "Send it by email or call. The office is staffed 24/7 and usually replies within minutes.",
       ],
     },
+    // Order: Strategic Intake 1.3 / 2.2 (same criterion as lib/data/services.ts).
     children: {
       title: "Choose your service",
       links: [
@@ -23,14 +24,14 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
         { href: "/corporate-travel-services-in-washington-dc", text: "Executive car service, corporate accounts, roadshows, meetings and conventions." },
         { href: "/point-to-point-transportation", text: "A direct, prearranged transfer between two addresses at a set time." },
         { href: "/hourly-as-directed-chauffeur-service", text: "A chauffeur and vehicle by the hour for meetings, errands and multi-stop days." },
+        { href: "/wine-tour-services-in-washington-dc", text: "Loudoun and Virginia wine country with a planned, comfortable return.", featured: true },
         { href: "/group-transportation-in-washington-dc", text: "One plan for every passenger, vehicle and stop, from a single Sprinter to a coach program." },
         { href: "/charter-bus-service-washington-dc", text: "Minibuses and motor coaches for groups, events and corporate programs." },
-        { href: "/wedding-transportation-in-washington-dc", text: "The couple, the wedding party and guests, timed to the ceremony and reception." },
-        { href: "/washingtondc-city-tour-private", text: "Monuments, museums and neighborhoods on your own schedule." },
-        { href: "/wine-tour-services-in-washington-dc", text: "Loudoun and Virginia wine country with a planned, comfortable return." },
-        { href: "/prom-services-in-washington-dc", text: "A clear pickup, photo-stop and return plan for prom night." },
-        { href: "/arlington-cemetery-professional-funeral-transportation-in-washington-dc", text: "Family and guest transportation handled with care, including Arlington National Cemetery." },
         { href: "/event-transportation-washington-dc", text: "Commanders and Ravens games, concerts, galas and holiday parties, with the ride home arranged in advance." },
+        { href: "/arlington-cemetery-professional-funeral-transportation-in-washington-dc", text: "Family and guest transportation handled with care, including Arlington National Cemetery." },
+        { href: "/washingtondc-city-tour-private", text: "Monuments, museums and neighborhoods on your own schedule." },
+        { href: "/wedding-transportation-in-washington-dc", text: "The couple, the wedding party and guests, timed to the ceremony and reception." },
+        { href: "/prom-services-in-washington-dc", text: "A clear pickup, photo-stop and return plan for prom night." },
         { href: "/nationwide-worldwide-chauffeured-transportation", text: "Beyond the DC region through vetted affiliates, with one point of contact." },
       ],
     },

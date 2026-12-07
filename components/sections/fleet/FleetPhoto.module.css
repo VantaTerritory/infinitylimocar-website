@@ -33,6 +33,11 @@
 .cropSuv {
   object-position: 50% 85%;
 }
+.cropNavigator {
+  object-position: 50% 100%;
+  transform: scale(1.18);
+  transform-origin: 50% 94%;
+}
 .cropIql {
   object-position: 50% 100%;
   transform: scale(1.25);

@@ -32,23 +32,6 @@
 .media {
   position: relative;
 }
-.tag {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  height: 26px;
-  padding-inline: 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-onyx);
-  color: var(--color-ivory);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
 /* Name in a card-colored tab cut into the bottom of the photo, with concave
    fillets where it meets the photo edge (same gesture as the home). */
 .nameTab {
@@ -201,5 +184,8 @@
   }
   .partner {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .helpWide {
+    grid-column: span 2;
   }
 }

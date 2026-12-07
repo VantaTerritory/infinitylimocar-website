@@ -1,6 +1,7 @@
 import { AIRPORTS_CONTENT } from "./airports";
 import { AREAS_CONTENT } from "./areas";
 import { CORPORATE_CONTENT } from "./corporate";
+import { DESTINATIONS_CONTENT } from "./destinations";
 import { GROUP_CONTENT } from "./group";
 import { SERVICES_CONTENT } from "./services";
 import type { ServiceContent } from "./types";
@@ -13,6 +14,7 @@ const ALL: Record<string, ServiceContent> = {
   ...GROUP_CONTENT,
   ...AIRPORTS_CONTENT,
   ...AREAS_CONTENT,
+  ...DESTINATIONS_CONTENT,
 };
 
 export const hasServiceContent = (path: string) => path in ALL;

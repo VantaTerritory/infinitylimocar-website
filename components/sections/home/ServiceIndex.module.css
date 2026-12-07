@@ -167,4 +167,17 @@
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* Featured: two columns, the photo takes the row height set by its 4:3
+     neighbour, so the row stays even. */
+  .featured {
+    grid-column: span 2;
+  }
+  .featured .card {
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+  }
+  .featured .media {
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
 }

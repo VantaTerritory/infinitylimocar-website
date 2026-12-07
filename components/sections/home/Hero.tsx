@@ -81,7 +81,7 @@ export default function Hero() {
           </p>
           <div className={styles.actions}>
             <Button href="#quote" variant="primary" size="lg" arrow>
-              {siteConfig.cta.quoteShort}
+              {siteConfig.cta.plan}
             </Button>
             <Button href={`tel:${phone.tel}`} variant="outline" tone="dark" size="lg">
               {siteConfig.cta.call}

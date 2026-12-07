@@ -32,6 +32,9 @@
   object-fit: cover;
   transition: transform var(--duration-reveal) var(--ease-out);
 }
+.cropVirginia {
+  object-position: 50% 28%;
+}
 .card::after {
   content: "";
   position: absolute;
@@ -140,4 +143,29 @@
   .card {
     aspect-ratio: 4 / 3;
   }
+}
+
+/* Main areas are not the only ones (Intake 3.2). */
+.beyond {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 72ch;
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--text-on-light-muted);
+}
+.beyondIcon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent-on-light);
+}
+.beyondLink {
+  font-weight: 600;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.beyondLink:hover {
+  color: var(--text-on-light);
 }

@@ -9,9 +9,6 @@
 .reviews {
   order: 1;
 }
-.members {
-  order: 2;
-}
 .img {
   object-fit: cover;
 }
@@ -117,8 +114,7 @@
   border-radius: var(--radius-panel);
   background: var(--surface-card);
 }
-.allReviews,
-.membersLink {
+.allReviews {
   justify-self: start;
   font-size: var(--type-small);
   font-weight: 600;
@@ -128,15 +124,8 @@
   text-underline-offset: 4px;
   transition: text-decoration-color var(--duration-fast) var(--ease-out);
 }
-.allReviews:hover,
-.membersLink:hover {
+.allReviews:hover {
   text-decoration-color: currentColor;
-}
-.members {
-  padding-top: 16px;
-  border-top: 1px solid var(--border-on-light);
-  font-size: var(--type-small);
-  color: var(--text-on-light-muted);
 }
 
 @media (min-width: 900px) {
@@ -179,10 +168,5 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: visible;
     gap: 32px;
-  }
-  .members {
-    grid-column: 8 / -1;
-    grid-row: 3;
-    align-self: end;
   }
 }

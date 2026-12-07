@@ -4,7 +4,9 @@
  *
  * Own fleet (14 vehicles): 2 sedans (2026), 1 Mercedes-Benz S-Class, 4 SUVs,
  * 4 luxury SUVs, 1 Cadillac Escalade IQL, 2 Mercedes Sprinters. SUVs are
- * 2024 to 2026 models. Through partner operators: Mercedes-Maybach, stretch
+ * 2024 to 2026 models. Added 4-dec-2026 (client request): the Lincoln
+ * Navigator and two new Chevrolet Suburbans get their own cards. Whether they
+ * are part of the 14 or additions is not confirmed, so no counts change here. Through partner operators: Mercedes-Maybach, stretch
  * limousines, minibuses (22 to 38 passengers) and motorcoaches.
  * The published fleet total is pending AD/client confirmation, so unit counts
  * stay out of visible copy.
@@ -14,6 +16,10 @@
  * slug in components/sections/fleet/fleetPhotos.ts) until the matched
  * left-profile set arrives. A vehicle never borrows another vehicle's photo:
  * `photo-pending.png` marks a vehicle with no real photo (typographic card).
+ * Pending from the client: a photo of the new Chevrolet Suburbans (the Drive
+ * upload of 4-dec, IMG_5538 to IMG_5553, is all Sprinter and Capitol shots).
+ * `partner` stays as data (quote form, grouping on /fleet) but is no longer
+ * printed as a tag on the cards (client feedback, 4-dec).
  */
 export interface Vehicle {
   slug: string;
@@ -53,11 +59,31 @@ export const FLEET: Vehicle[] = [
   {
     slug: "suv-and-luxury-suv",
     name: "SUV & Luxury SUV",
-    models: "2024 to 2026 Chevrolet Suburban, Ford Expedition, Cadillac Escalade, Lincoln Navigator",
+    models: "2024 to 2026 Cadillac Escalade and Ford Expedition",
     passengers: "2–6",
     bags: "5",
     text: "The usual choice for airport pickups with luggage and small executive parties.",
     image: "/images/photos/session/infinity-limo-washington-dc-luxury-suv-car-service-dc-landmark-0022.webp",
+    quoteCategory: "SUV",
+  },
+  {
+    slug: "lincoln-navigator",
+    name: "Lincoln Navigator",
+    models: "Lincoln Navigator",
+    passengers: "2–6",
+    bags: "5",
+    text: "A full-size luxury SUV for executives, families and airport runs with luggage.",
+    image: "/images/photos/session/infinity-limo-washington-dc-luxury-suv-car-service-exterior-0014.webp",
+    quoteCategory: "Luxury SUV",
+  },
+  {
+    slug: "chevrolet-suburban",
+    name: "Chevrolet Suburban",
+    models: "New Chevrolet Suburban",
+    passengers: "2–6",
+    bags: "5",
+    text: "Room for six and their bags, for airport pickups, teams and family travel.",
+    image: "/images/fleet/photo-pending.png",
     quoteCategory: "SUV",
   },
   {

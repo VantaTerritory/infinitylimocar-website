@@ -29,8 +29,9 @@ const link = (path: string): NavLink => {
 /**
  * Header menu = the mega menu of the client's redesign
  * (infinitylimocarnewwebsite.kinsta.cloud), same items, groups and URLs.
- * Many destinations are not built yet (city/airport/worldwide/fleet detail
- * pages): they 404 until their templates exist (see docs/sitemap.md).
+ * U.S., Canada and worldwide destinations are built from
+ * lib/data/destinations.ts (app/[destination]); "#...-locations" anchors land
+ * on the groups of the nationwide & worldwide hub.
  */
 export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/", columns: [] },
@@ -41,15 +42,16 @@ export const MAIN_NAV: NavItem[] = [
       {
         title: { label: "Services Overview", href: "/services" },
         links: [
+          // Order: Strategic Intake 1.3 (see lib/data/services.ts).
           { label: "Point-to-Point", href: "/point-to-point-transportation" },
           { label: "Hourly / As Directed", href: "/hourly-as-directed-chauffeur-service" },
+          { label: "Wine Tours", href: "/wine-tour-services-in-washington-dc" },
           { label: "Charter Bus", href: "/charter-bus-service-washington-dc" },
+          { label: "Events & Sports", href: "/event-transportation-washington-dc" },
+          { label: "Funeral & Memorial", href: "/arlington-cemetery-professional-funeral-transportation-in-washington-dc" },
           { label: "Private Tours", href: "/washingtondc-city-tour-private" },
           { label: "Weddings", href: "/wedding-transportation-in-washington-dc" },
           { label: "Prom", href: "/prom-services-in-washington-dc" },
-          { label: "Wine Tours", href: "/wine-tour-services-in-washington-dc" },
-          { label: "Events & Sports", href: "/event-transportation-washington-dc" },
-          { label: "Funeral & Memorial", href: "/arlington-cemetery-professional-funeral-transportation-in-washington-dc" },
         ],
       },
       {
@@ -241,8 +243,10 @@ export const FOOTER_NAV: NavColumn[] = [
     links: [
       { label: "Airport", href: "/airport-pick-and-drop-in-washington-dc" },
       { label: "Corporate", href: "/corporate-travel-services-in-washington-dc" },
-      { label: "Group", href: "/group-transportation-in-washington-dc" },
       { label: "Hourly", href: "/hourly-as-directed-chauffeur-service" },
+      { label: "Wine Tours", href: "/wine-tour-services-in-washington-dc" },
+      { label: "Group", href: "/group-transportation-in-washington-dc" },
+      { label: "Events & Sports", href: "/event-transportation-washington-dc" },
       { label: "Fleet", href: "/fleet" },
     ],
   },

@@ -1,4 +1,5 @@
 import { COVERAGE } from "@/lib/data/coverage";
+import { destinationRows } from "./destinations";
 import { STEPS_TRIP, photo } from "./shared";
 import type { ServiceContent } from "./types";
 
@@ -16,7 +17,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
     hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-dc-landmark-0022.webp", "Black Cadillac Escalade, front three-quarter view, in a parking lot under trees"),
     quotePreset: {},
     lead:
-      "Direct car and limousine service across Washington DC, Northern Virginia and Maryland, plus coordinated service nationwide and worldwide.",
+      "Washington DC, Northern Virginia and Maryland are our main service areas. Long-distance trips, and nationwide and worldwide service through vetted affiliates, are arranged with the same office.",
     intro: {
       title: "Transportation across the Washington region",
       body: [
@@ -42,7 +43,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
       { question: "Do you provide service throughout the DC region?", answer: "Yes. We operate directly across Washington DC, Northern Virginia and Maryland." },
       { question: "Which airports are included?", answer: "Reagan National (DCA), Washington Dulles (IAD) and Baltimore/Washington (BWI), plus private aviation FBOs and Union Station." },
       { question: "Can a trip include several cities or stops?", answer: "Yes. Multi-stop itineraries usually fit hourly service; a simple two-address trip fits point-to-point." },
-      { question: "Do you serve areas outside the DMV?", answer: "Yes. Nationwide and worldwide trips are coordinated through vetted affiliate providers." },
+      { question: "Do you serve areas outside the DMV?", answer: "Yes. The DMV is our main area, not a limit: we take long-distance trips from the region, and coordinate nationwide and worldwide service through vetted affiliate providers." },
     ],
   },
 
@@ -211,6 +212,26 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
       title: "Where we coordinate service",
       items: COVERAGE.map((c) => ({ title: `${c.region} · ${c.mode}`, text: c.places })),
     },
+    // Ids match the mega-menu anchors (lib/navigation.ts).
+    regions: [
+      {
+        id: "us-locations",
+        title: "United States",
+        lead: "Cities and airports we coordinate most often. Other U.S. destinations: send the itinerary.",
+        items: destinationRows((d) => d.region === "us"),
+      },
+      {
+        id: "canada-locations",
+        title: "Canada",
+        items: destinationRows((d) => d.region === "canada"),
+      },
+      {
+        id: "worldwide-locations",
+        title: "Europe, Middle East & Asia-Pacific",
+        lead: "Countries, cities and airports, each confirmed with a local provider.",
+        items: destinationRows((d) => d.region === "europe" || d.region === "middle-east" || d.region === "asia-pacific"),
+      },
+    ],
     process: {
       title: "How coordinated service works",
       items: [

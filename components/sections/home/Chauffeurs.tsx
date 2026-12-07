@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import Caption from "@/components/ui/Caption";
 import Button from "@/components/ui/Button";
 import Heading from "@/components/ui/Heading";
@@ -21,11 +20,11 @@ const FACTS: { icon: LineIconName; text: string }[] = [
 /**
  * Chauffeurs and office (spec §3.6). Reviews here describe the chauffeur
  * without naming one: chauffeur names wait for the client's OK (spec §10).
- * Memberships stay text until the official logo files arrive.
+ * Memberships moved to their own section (home Memberships, 4-dec).
  * The first photo crosses up into the oxblood band above (spec §3.1).
  */
 export default function Chauffeurs() {
-  const { reviews, memberships } = siteConfig;
+  const { reviews } = siteConfig;
   return (
     <div className={styles.layout}>
       <figure className={styles.cross} data-parallax="cross">
@@ -64,7 +63,7 @@ export default function Chauffeurs() {
             </li>
           </ul>
           <a href={reviews.google} target="_blank" rel="noopener noreferrer" className={styles.allReviews}>
-            All {reviews.googleCount} reviews on Google
+            See all {reviews.googleCount} reviews on Google
             <span className="srOnly"> (opens in a new tab)</span>
           </a>
         </div>
@@ -90,12 +89,6 @@ export default function Chauffeurs() {
         </Button>
       </div>
 
-      <p className={styles.members}>
-        Member of {memberships.map((m) => m.short).join(" · ")}.{" "}
-        <Link href="/memberships-affiliations" className={styles.membersLink}>
-          Memberships and credentials
-        </Link>
-      </p>
     </div>
   );
 }
