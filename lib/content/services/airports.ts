@@ -2,7 +2,7 @@ import { AIRPORT_PLACES } from "@/lib/data/quote";
 import { FACT_FLIGHT, FACT_OFFICE, photo } from "./shared";
 import type { ServiceContent } from "./types";
 
-const AIRPORT_VEHICLES = ["mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-sprinter"] as const;
+const AIRPORT_VEHICLES = ["mercedes-benz-s-class", "luxury-suv", "mercedes-sprinter"] as const;
 
 /** Airports: hub + DCA, IAD, BWI, private aviation and Union Station. */
 export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
@@ -88,7 +88,7 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
       { question: "Where does the chauffeur meet me at DCA?", answer: "With meet & greet, at baggage claim, holding a sign with your name. Otherwise curbside, following the pickup instructions in your confirmation." },
       { question: "Are early-morning and late-night DCA pickups available?", answer: "Yes. Service runs 24/7." },
       { question: "Do you track my flight?", answer: "Yes. The pickup time follows the actual arrival, early or delayed." },
-      { question: "What vehicles are available at DCA?", answer: "Sedans, the Mercedes-Benz S-Class, luxury SUVs including the 2026 Cadillac Escalade IQL, Sprinters and larger group vehicles." },
+      { question: "What vehicles are available at DCA?", answer: "Sedans, the Mercedes-Benz S-Class, luxury SUVs including the all-electric Cadillac Escalade IQL, Sprinters and larger group vehicles." },
       { question: "What affects the price of a DCA ride?", answer: "The vehicle, the distance to your pickup or drop-off, and any stops or wait time." },
     ],
   },
@@ -223,7 +223,7 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for private aviation",
-      slugs: ["mercedes-benz-s-class", "cadillac-escalade-iql", "suv-and-luxury-suv"],
+      slugs: ["mercedes-benz-s-class", "cadillac-escalade-iql", "luxury-suv"],
     },
     related: ["/executive-car-service-washington-dc", "/corporate-roadshow-transportation", "/nationwide-worldwide-chauffeured-transportation"],
     faqTitle: "Private Aviation Questions",
@@ -261,7 +261,7 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for station transfers",
-      slugs: ["sedan", "suv-and-luxury-suv", "mercedes-sprinter"],
+      slugs: ["sedan", "luxury-suv", "mercedes-sprinter"],
     },
     related: ["/point-to-point-transportation", "/airport-pick-and-drop-in-washington-dc", "/areas/limousine-and-car-services-in-washington-dc"],
     faqTitle: "Union Station Questions",

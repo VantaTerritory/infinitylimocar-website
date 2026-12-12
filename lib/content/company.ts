@@ -109,8 +109,8 @@ export const SAFETY = {
   ],
   operations: [
     {
-      title: "Recent, well-kept vehicles",
-      text: "Our own sedans are 2026 models and our SUVs are 2024 to 2026. Maybach, stretch limousines, minibuses and motorcoaches come from partner operators.",
+      title: "Late Model Fleet",
+      text: "Our own executive sedans, S-Class, SUVs and Sprinters are late-model and kept to a high standard. Maybach, stretch limousines, minibuses and motorcoaches come from partner operators.",
     },
     {
       title: "Licensed & insured",

@@ -57,7 +57,7 @@ on the new site.
 ### On the live WordPress, only at launch
 
 - Stop the Site Kit gtag (duplicate GA4 page_view) or disconnect Site Kit.
-- Retire `GTM-TJTQ5H9S` once its call conversion lives in MBB3MMHL.
+- Done 8 Dec 2026: `GTM-TJTQ5H9S` removed from the WordPress (Elementor Custom Code "ads"/"ads2", trashed). It was blocking most `BsUPCM` quote conversions. Its call conversion `C0BNCP…` must be recreated in MBB3MMHL.
 - Known WordPress issue fixed by the move: a direct visit to `/thank-you/`
   fires two Ads conversions (`xjy2…` and `EvNUCL…`).
 

@@ -19,6 +19,11 @@ const S = "/images/photos/session/";
  * frame, where nothing moves) and gets a slow push-in rendered at 4K so the
  * zoom never steps. No vidstab tripod mode (it tracks the passing cars).
  * 1920 (desktop) and 960 (mobile), muted; poster = first frame.
+ * v5: the road shots were filmed through a car window with a speck of dirt
+ * on it (a dark dot that wandered over the road, lower right). It is tracked
+ * per frame and inpainted in both renditions; same encode settings, same
+ * 492 frames, so the loop seam is untouched. The first shot never had it, so
+ * the v4 poster stays.
  */
 const STILLS: HeroStill[] = [
   {
@@ -30,8 +35,8 @@ const STILLS: HeroStill[] = [
 ];
 
 const VIDEO = {
-  desktop: "/videos/hero-infinity-dc-v4-1920.mp4",
-  mobile: "/videos/hero-infinity-dc-v4-960.mp4",
+  desktop: "/videos/hero-infinity-dc-v5-1920.mp4",
+  mobile: "/videos/hero-infinity-dc-v5-960.mp4",
 };
 
 /** "Luxury Car Service &" / "Chauffeur Service" (two lines on desktop). */

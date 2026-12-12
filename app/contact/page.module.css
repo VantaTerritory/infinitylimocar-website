@@ -108,6 +108,15 @@
   font-weight: 400;
   color: var(--text-on-light-muted);
 }
+.social {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.socialLabel {
+  font-size: var(--type-caption);
+  color: var(--text-on-light-muted);
+}
 .quote {
   display: grid;
   justify-items: start;

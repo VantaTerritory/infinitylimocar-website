@@ -5,6 +5,7 @@ import PageHero from "@/components/sections/shared/PageHero";
 import Button from "@/components/ui/Button";
 import LineIcon, { type LineIconName } from "@/components/ui/LineIcon";
 import Section from "@/components/ui/Section";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { CONTACT } from "@/lib/content/company";
 import { getPage, pageMetadata } from "@/lib/seo/pages";
 import { siteConfig } from "@/lib/site-config";
@@ -74,6 +75,12 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+            <div className={styles.social}>
+              <p className={styles.socialLabel}>
+                Reviews and social
+              </p>
+              <SocialLinks tone="light" label="Reviews and social" />
+            </div>
             <div className={styles.quote}>
               <p className={styles.quoteText}>Booking a trip? The quote form asks for everything dispatch needs.</p>
               <Button href="/get-a-quote" arrow>

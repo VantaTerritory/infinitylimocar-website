@@ -79,7 +79,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     process: { title: "Plan the route in four steps", items: STEPS_TRIP },
     vehicles: {
       title: "Pick the vehicle for the trip",
-      slugs: ["sedan", "mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-sprinter"],
+      slugs: ["sedan", "mercedes-benz-s-class", "luxury-suv", "mercedes-sprinter"],
     },
     related: ["/hourly-as-directed-chauffeur-service", "/airport-pick-and-drop-in-washington-dc", "/group-transportation-in-washington-dc"],
     faqTitle: "Point-to-Point Questions",
@@ -129,7 +129,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for hourly service",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
+      slugs: ["mercedes-benz-s-class", "luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
     },
     related: ["/point-to-point-transportation", "/executive-car-service-washington-dc", "/washingtondc-city-tour-private"],
     faqTitle: "Hourly Service Questions",
@@ -225,7 +225,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for private tours",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-sprinter", "stretch-limo"],
+      slugs: ["mercedes-benz-s-class", "luxury-suv", "mercedes-sprinter", "stretch-limo"],
     },
     related: ["/hourly-as-directed-chauffeur-service", "/wine-tour-services-in-washington-dc", "/group-transportation-in-washington-dc"],
     faqTitle: "Private Tour Questions",
@@ -281,7 +281,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Wedding vehicles",
-      slugs: ["stretch-limo", "mercedes-sprinter", "suv-and-luxury-suv", "mini-bus"],
+      slugs: ["stretch-limo", "mercedes-sprinter", "luxury-suv", "mini-bus"],
     },
     related: ["/hotel-event-shuttle-service", "/group-transportation-in-washington-dc", "/charter-bus-service-washington-dc"],
     faqTitle: "Wedding Transportation Questions",
@@ -336,7 +336,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Prom vehicles",
-      slugs: ["stretch-limo", "suv-and-luxury-suv", "mercedes-sprinter"],
+      slugs: ["stretch-limo", "luxury-suv", "mercedes-sprinter"],
     },
     related: ["/wedding-transportation-in-washington-dc", "/group-transportation-in-washington-dc", "/hourly-as-directed-chauffeur-service"],
     faqTitle: "Prom Transportation Questions",
@@ -393,7 +393,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for wine tours",
-      slugs: ["suv-and-luxury-suv", "mercedes-sprinter", "stretch-limo", "mini-bus"],
+      slugs: ["luxury-suv", "mercedes-sprinter", "stretch-limo", "mini-bus"],
     },
     related: ["/hourly-as-directed-chauffeur-service", "/washingtondc-city-tour-private", "/group-transportation-in-washington-dc"],
     faqTitle: "Wine Tour Questions",
@@ -449,7 +449,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for events",
-      slugs: ["suv-and-luxury-suv", "mercedes-sprinter", "stretch-limo", "mini-bus"],
+      slugs: ["luxury-suv", "mercedes-sprinter", "stretch-limo", "mini-bus"],
     },
     related: ["/group-transportation-in-washington-dc", "/hotel-event-shuttle-service", "/corporate-travel-services-in-washington-dc"],
     faqTitle: "Event Transportation Questions",
@@ -496,7 +496,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for family and guests",
-      slugs: ["suv-and-luxury-suv", "mercedes-sprinter"],
+      slugs: ["luxury-suv", "mercedes-sprinter"],
     },
     related: ["/airport-pick-and-drop-in-washington-dc", "/group-transportation-in-washington-dc", "/hourly-as-directed-chauffeur-service"],
     faqTitle: "Funeral Transportation Questions",

@@ -13,6 +13,8 @@
   position: relative;
   z-index: 1;
   display: grid;
+  /* minmax(0, 1fr): an implicit auto column grows to the longest word/table and overflowed at 360-390 px. */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(40px, 5vw, 72px);
   padding-bottom: var(--section-pad-y);
 }
@@ -36,6 +38,7 @@
 
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 
@@ -50,6 +53,7 @@
   gap: 16px;
   min-width: 0;
   max-width: 72ch;
+  overflow-wrap: break-word;
   font-size: var(--type-body);
   line-height: 1.7;
   color: var(--text-on-light-muted);
@@ -107,6 +111,7 @@
 /* ─── Closing CTA: onyx object on the ivory page ─── */
 .cta {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   padding: clamp(24px, 4vw, 56px);
   border-radius: var(--radius-panel);
@@ -132,6 +137,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  min-width: 0;
+}
+/* Long secondary labels ("Airport transfers at DCA, IAD and BWI") wrap instead of overflowing at 360 px. */
+.ctaActions > * {
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: var(--btn-h);
+  white-space: normal;
+  line-height: 1.25;
+  text-align: left;
 }
 
 /* ─── Keep reading ─── */

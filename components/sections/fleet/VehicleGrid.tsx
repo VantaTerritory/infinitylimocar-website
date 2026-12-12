@@ -85,8 +85,16 @@ export default function VehicleGrid() {
                 <Card v={v} />
               </li>
             ))}
-            {/* 3-column desktop grid: the help card fills the last row. */}
-            <li className={cn(styles.slot, OWN_FLEET.length % 3 === 1 && styles.helpWide)}>
+            {/* The help card fills the last row: 2 of 3 columns after a row of
+                one, or a full-width band when the cards fill every row (2 and
+                3 columns). */}
+            <li
+              className={cn(
+                styles.slot,
+                OWN_FLEET.length % 3 === 1 && styles.helpWide,
+                OWN_FLEET.length % 6 === 0 && styles.helpRow,
+              )}
+            >
               <aside className={styles.help} aria-labelledby="fleet-help-title" data-tone="onyx">
                 <Kicker icon="route" tone="dark">
                   Not sure which one?

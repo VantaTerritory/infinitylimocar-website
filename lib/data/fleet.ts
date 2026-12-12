@@ -2,12 +2,14 @@
  * Fleet: single source for the home carousel, the fleet page, the nav and the
  * quote form. Source: the client's Strategic Intake (Part A, question 3.1).
  *
- * Own fleet (14 vehicles): 2 sedans (2026), 1 Mercedes-Benz S-Class, 4 SUVs,
- * 4 luxury SUVs, 1 Cadillac Escalade IQL, 2 Mercedes Sprinters. SUVs are
- * 2024 to 2026 models. Added 4-dec-2026 (client request): the Lincoln
- * Navigator and two new Chevrolet Suburbans get their own cards. Whether they
- * are part of the 14 or additions is not confirmed, so no counts change here. Through partner operators: Mercedes-Maybach, stretch
+ * Own fleet (14 vehicles): 2 executive sedans, 1 Mercedes-Benz S-Class,
+ * 4 SUVs, 4 luxury SUVs, 1 Cadillac Escalade IQL, 2 Mercedes Sprinters, all
+ * late-model. Through partner operators: Mercedes-Maybach, stretch
  * limousines, minibuses (22 to 38 passengers) and motorcoaches.
+ * Client feedback (12-dec-2026): no model years anywhere ("Late Model Fleet"
+ * wording instead); the sedan seats up to 2; SUVs split into Executive SUV and
+ * Luxury SUV, which absorb the former standalone Lincoln Navigator and
+ * Chevrolet Suburban cards.
  * The published fleet total is pending AD/client confirmation, so unit counts
  * stay out of visible copy.
  *
@@ -16,8 +18,9 @@
  * slug in components/sections/fleet/fleetPhotos.ts) until the matched
  * left-profile set arrives. A vehicle never borrows another vehicle's photo:
  * `photo-pending.png` marks a vehicle with no real photo (typographic card).
- * Pending from the client: a photo of the new Chevrolet Suburbans (the Drive
- * upload of 4-dec, IMG_5538 to IMG_5553, is all Sprinter and Capitol shots).
+ * Pending from the client: a photo for Executive SUV (Expedition, Suburban or
+ * Yukon); the Drive upload of 4-dec, IMG_5538 to IMG_5553, is all Sprinter and
+ * Capitol shots.
  * `partner` stays as data (quote form, grouping on /fleet) but is no longer
  * printed as a tag on the cards (client feedback, 4-dec).
  */
@@ -39,12 +42,12 @@ export const FLEET: Vehicle[] = [
   {
     slug: "sedan",
     name: "Executive Sedan",
-    models: "2026 executive sedan",
-    passengers: "2–3",
+    models: "Lincoln Continental, Volvo S90, Lincoln Nautilus or similar",
+    passengers: "Up to 2",
     bags: "2",
     text: "Airport runs and business appointments for one or two travelers.",
     image: "/images/photos/session/infinity-limo-washington-dc-mercedes-s-class-car-service-0129.webp",
-    quoteCategory: "Sedan",
+    quoteCategory: "Executive Sedan",
   },
   {
     slug: "mercedes-benz-s-class",
@@ -57,19 +60,19 @@ export const FLEET: Vehicle[] = [
     quoteCategory: "Mercedes S-Class",
   },
   {
-    slug: "suv-and-luxury-suv",
-    name: "SUV & Luxury SUV",
-    models: "2024 to 2026 Cadillac Escalade and Ford Expedition",
+    slug: "executive-suv",
+    name: "Executive SUV",
+    models: "Ford Expedition, Chevrolet Suburban, GMC Yukon or similar",
     passengers: "2–6",
     bags: "5",
-    text: "The usual choice for airport pickups with luggage and small executive parties.",
-    image: "/images/photos/session/infinity-limo-washington-dc-luxury-suv-car-service-dc-landmark-0022.webp",
-    quoteCategory: "SUV",
+    text: "Room for six and their bags, for airport pickups, teams and family travel.",
+    image: "/images/photos/session/infinity-limo-washington-dc-luxury-suv-car-service-0227.webp",
+    quoteCategory: "Executive SUV",
   },
   {
-    slug: "lincoln-navigator",
-    name: "Lincoln Navigator",
-    models: "Lincoln Navigator",
+    slug: "luxury-suv",
+    name: "Luxury SUV",
+    models: "Lincoln Navigator, Cadillac Escalade or similar",
     passengers: "2–6",
     bags: "5",
     text: "A full-size luxury SUV for executives, families and airport runs with luggage.",
@@ -77,19 +80,9 @@ export const FLEET: Vehicle[] = [
     quoteCategory: "Luxury SUV",
   },
   {
-    slug: "chevrolet-suburban",
-    name: "Chevrolet Suburban",
-    models: "New Chevrolet Suburban",
-    passengers: "2–6",
-    bags: "5",
-    text: "Room for six and their bags, for airport pickups, teams and family travel.",
-    image: "/images/fleet/photo-pending.png",
-    quoteCategory: "SUV",
-  },
-  {
     slug: "cadillac-escalade-iql",
     name: "Cadillac Escalade IQL",
-    models: "2026 Cadillac Escalade IQL (electric)",
+    models: "Cadillac Escalade IQL (electric)",
     passengers: "2–6",
     bags: "5",
     text: "The extended, all-electric Escalade: quiet cabin, full SUV space.",

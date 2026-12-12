@@ -2,6 +2,7 @@ import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import LineIcon from "@/components/ui/LineIcon";
 import Logo from "@/components/ui/Logo";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { FOOTER_NAV, LEGAL_NAV } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
 import FooterCta from "./FooterCta";
@@ -9,8 +10,8 @@ import styles from "./Footer.module.css";
 
 /**
  * Footer band (home v3): onyx, full width. Brand + address, sitemap columns,
- * and a contact column (phone / email rows + a small gold quote card, hidden
- * on the quote flow itself). Then credentials and memberships in text
+ * and a contact column (phone / email rows, review and social icons, and a
+ * small gold quote card hidden on the quote flow itself). Then credentials and memberships in text
  * (official logo files pending) and the legal line.
  */
 export default function Footer() {
@@ -63,6 +64,7 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
+            <SocialLinks className={styles.social} />
             <FooterCta>
               <Link href="/get-a-quote" className={styles.cta}>
                 <span className={styles.ctaTitle}>Book your chauffeur</span>

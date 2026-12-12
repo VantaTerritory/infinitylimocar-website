@@ -59,12 +59,19 @@ export const STOP_COUNTS = ["0", "1", "2", "3"] as const;
 export const ROUND_TRIP = ["No", "Yes"] as const;
 export const CHILD_SEATS = ["None", "1", "2", "3", "More (describe below)"] as const;
 
-/** vehicle_category with the capacity copy of the client's form script. */
+/**
+ * vehicle_category with the capacity copy of the client's form script.
+ * 12-dec-2026 (client fleet feedback): "Sedan" and "SUV" became "Executive
+ * Sedan" and "Executive SUV" to match the fleet categories; map both values
+ * when the payload is wired to Fluent Forms #34.
+ */
+const LEGACY_VEHICLE_VALUES: Record<string, string> = { Sedan: "Executive Sedan", SUV: "Executive SUV" };
+
 export const QUOTE_VEHICLES = [
-  { value: "Sedan", models: "2026 executive sedan", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "SUV", models: "Suburban · Expedition", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
+  { value: "Executive Sedan", models: "Continental · S90 · Nautilus", passengers: "Up to 2 passengers", bags: "1 checked + 1 carry-on" },
+  { value: "Executive SUV", models: "Expedition · Suburban · Yukon", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
   { value: "Mercedes S-Class", models: "Mercedes-Benz S-Class", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "Luxury SUV", models: "Escalade · Navigator · Escalade IQL", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
+  { value: "Luxury SUV", models: "Navigator · Escalade · Escalade IQL", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
   { value: "Sprinter Van", models: "Mercedes-Benz Sprinter", passengers: "14 passengers", bags: "Up to 14 bags total" },
   { value: "Mercedes-Maybach", models: "Through a partner operator", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
   { value: "Stretch Limo", models: "Through partner operators", passengers: "8 to 14 passengers", bags: "Configuration dependent" },
@@ -580,7 +587,11 @@ export function parsePrefill(params: { get(key: string): string | null } | null)
         if (/^\d{2}:\d{2}$/.test(raw)) values.pickup_time = raw;
         break;
       case "vehicle_category":
-        if (QUOTE_VEHICLES.some((v) => v.value === raw)) values.vehicle_category = raw;
+        {
+          // Pre-12-dec links (ads, emails) still carry the old values.
+          const value = LEGACY_VEHICLE_VALUES[raw] ?? raw;
+          if (QUOTE_VEHICLES.some((v) => v.value === value)) values.vehicle_category = value;
+        }
         break;
       case "hourly_duration":
         if (/^\d{1,2}$/.test(raw) && Number(raw) > 0) values.hourly_duration = raw;

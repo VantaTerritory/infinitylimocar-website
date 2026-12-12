@@ -56,7 +56,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for business travel",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
+      slugs: ["mercedes-benz-s-class", "luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
     },
     related: ["/airport-pick-and-drop-in-washington-dc", "/hourly-as-directed-chauffeur-service", "/nationwide-worldwide-chauffeured-transportation"],
     faqTitle: "Corporate Travel Questions",
@@ -104,7 +104,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for executive travel",
-      slugs: ["mercedes-benz-s-class", "sedan", "suv-and-luxury-suv", "cadillac-escalade-iql"],
+      slugs: ["mercedes-benz-s-class", "sedan", "luxury-suv", "cadillac-escalade-iql"],
     },
     related: ["/corporate-transportation-accounts", "/hourly-as-directed-chauffeur-service", "/private-aviation-fbo-transportation"],
     faqTitle: "Executive Car Service Questions",
@@ -146,7 +146,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     process: { title: "How account setup works", items: STEPS_PROGRAM },
     vehicles: {
       title: "Vehicles across company travel",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-sprinter", "mini-bus"],
+      slugs: ["mercedes-benz-s-class", "luxury-suv", "mercedes-sprinter", "mini-bus"],
     },
     related: ["/executive-car-service-washington-dc", "/employee-transportation-services", "/corporate-roadshow-transportation"],
     faqTitle: "Corporate Account Questions",
@@ -193,7 +193,7 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     },
     vehicles: {
       title: "Vehicles for roadshow teams",
-      slugs: ["mercedes-benz-s-class", "suv-and-luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
+      slugs: ["mercedes-benz-s-class", "luxury-suv", "cadillac-escalade-iql", "mercedes-sprinter"],
     },
     related: ["/hourly-as-directed-chauffeur-service", "/executive-car-service-washington-dc", "/nationwide-worldwide-chauffeured-transportation"],
     faqTitle: "Roadshow Questions",

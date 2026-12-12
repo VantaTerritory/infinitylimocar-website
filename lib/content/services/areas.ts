@@ -8,7 +8,7 @@ const AREA_STEPS = {
   items: STEPS_TRIP,
 };
 
-const AREA_VEHICLES = ["mercedes-benz-s-class", "suv-and-luxury-suv", "mercedes-sprinter", "mini-bus"] as const;
+const AREA_VEHICLES = ["mercedes-benz-s-class", "luxury-suv", "mercedes-sprinter", "mini-bus"] as const;
 
 /** Areas hub, DC, Virginia, Baltimore, Maryland and nationwide/worldwide. */
 export const AREAS_CONTENT: Record<string, ServiceContent> = {

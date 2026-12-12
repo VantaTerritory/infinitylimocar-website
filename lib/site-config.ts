@@ -101,8 +101,13 @@ export const siteConfig = {
   social: {
     facebook: "https://www.facebook.com/infinitylimocar",
     instagram: "https://www.instagram.com/infinitylimocar",
-    pinterest: "https://www.pinterest.com/infinitylimocar",
+    pinterest: "https://www.pinterest.com/infinitylimocar/",
     x: "https://x.com/infinitylimocar",
+    // Pending from client: TikTok and YouTube URLs. The icon shows once set.
+    tiktok: "",
+    youtube: "",
+    // Main business line on WhatsApp. Confirm the number is on WhatsApp.
+    whatsapp: "https://wa.me/17033106160",
   },
 
   reviews: {

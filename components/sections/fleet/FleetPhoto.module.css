@@ -30,13 +30,15 @@
 .cropSClass {
   object-position: 50% 21%;
 }
-.cropSuv {
-  object-position: 50% 85%;
-}
 .cropNavigator {
   object-position: 50% 100%;
   transform: scale(1.18);
   transform-origin: 50% 94%;
+}
+.cropYukon {
+  object-position: 50% 100%;
+  transform: scale(1.12);
+  transform-origin: 50% 96%;
 }
 .cropIql {
   object-position: 50% 100%;

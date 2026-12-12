@@ -1,0 +1,47 @@
+/* Row of outlined icon discs. Dark tone = footer contact-row disc; light tone
+   = the same object on ivory/paper. 44px on touch widths, 40px from 900px. */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-round);
+  color: var(--text-on-dark-muted);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.link:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.list[data-tone="light"] .link {
+  border-color: var(--border-on-light);
+  color: var(--text-on-light);
+}
+.list[data-tone="light"] .link:hover {
+  border-color: var(--accent-on-light);
+  color: var(--accent-on-light);
+}
+
+@media (min-width: 900px) {
+  .link {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

@@ -29,12 +29,12 @@ export const FLEET_PHOTOS: Record<string, FleetPhotoMeta> = {
     alt: "Black Mercedes-Benz S-Class from the Infinity fleet, front three-quarter view",
     width: 1024,
   },
-  "suv-and-luxury-suv": {
-    className: styles.cropSuv,
-    alt: "Black Cadillac Escalade, front three-quarter view, in a parking lot",
-    width: 1200,
+  "executive-suv": {
+    className: styles.cropYukon,
+    alt: "Black GMC Yukon from the Infinity fleet, front three-quarter view, parked on snow",
+    width: 1920,
   },
-  "lincoln-navigator": {
+  "luxury-suv": {
     className: styles.cropNavigator,
     alt: "Black Lincoln Navigator from the Infinity fleet, front view, at a hotel entrance",
     width: 1920,

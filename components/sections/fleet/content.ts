@@ -6,9 +6,8 @@
 export const BEST_FOR: Record<string, string> = {
   sedan: "Airport transfers, business meetings, solo travelers",
   "mercedes-benz-s-class": "Executives, VIP guests, special occasions",
-  "suv-and-luxury-suv": "Airport runs with luggage, families, executive parties",
-  "lincoln-navigator": "Executives, families, airport runs with luggage",
-  "chevrolet-suburban": "Airport pickups, teams, family travel",
+  "executive-suv": "Airport pickups with luggage, teams, family travel",
+  "luxury-suv": "Executives, families, airport runs with luggage",
   "cadillac-escalade-iql": "Executive and airport travel in an all-electric SUV",
   "mercedes-sprinter": "Teams, roadshows, wedding parties, airport groups",
   "mercedes-maybach": "VIP arrivals, milestone occasions (through a partner)",
@@ -18,7 +17,7 @@ export const BEST_FOR: Record<string, string> = {
 };
 
 export const FLEET_INTRO =
-  "Our own sedans, S-Class, SUVs including the Lincoln Navigator and Chevrolet Suburban, the Escalade IQL and Sprinters, plus a Maybach, stretch limousines, minibuses and motorcoaches through partner operators. Every vehicle is chauffeur-driven, and the exact model is confirmed for your date.";
+  "Our own late-model executive sedans, S-Class, Executive and Luxury SUVs, the Escalade IQL and Sprinters, plus a Maybach, stretch limousines, minibuses and motorcoaches through partner operators. Every vehicle is chauffeur-driven, and the exact model is confirmed for your date.";
 
 export const CHOOSE_STEPS = [
   {
