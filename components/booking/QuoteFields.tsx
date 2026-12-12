@@ -167,7 +167,17 @@ export function AddressField({ f, placeholder }: { f: FieldBinding; placeholder:
   );
 }
 
-export function TextAreaField({ f, help, rows = 3 }: { f: FieldBinding; help?: ReactNode; rows?: number }) {
+export function TextAreaField({
+  f,
+  help,
+  rows = 3,
+  placeholder,
+}: {
+  f: FieldBinding;
+  help?: ReactNode;
+  rows?: number;
+  placeholder?: string;
+}) {
   return (
     <div className={cn(styles.field, styles.wide, f.error && styles.invalid)}>
       <Label f={f} />
@@ -175,6 +185,7 @@ export function TextAreaField({ f, help, rows = 3 }: { f: FieldBinding; help?: R
         {...controlProps(f, help)}
         className={cn(styles.control, styles.textarea)}
         rows={rows}
+        placeholder={placeholder}
         value={f.value}
         onChange={(e) => f.onValue(e.target.value)}
       />

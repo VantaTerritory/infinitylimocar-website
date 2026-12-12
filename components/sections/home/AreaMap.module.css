@@ -1,0 +1,55 @@
+/* Static area map (public/images/maps/area-*.svg) and its place labels, in %
+   of a 4:3 box. Shared by the home area cards and the area pages. */
+.img {
+  object-fit: cover;
+}
+.place {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.place::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  box-shadow: 0 0 0 3px rgb(234 206 112 / 0.25);
+}
+.placeLabel {
+  position: absolute;
+  top: 0;
+  left: 11px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ivory);
+  text-shadow: 0 1px 3px var(--color-onyx), 0 0 8px var(--color-onyx);
+}
+.place[data-side="left"] .placeLabel {
+  left: auto;
+  right: 11px;
+}
+.place[data-side="below"] .placeLabel {
+  top: 11px;
+  left: 0;
+  transform: translateX(-50%);
+}
+
+/* Area pages: the map on its own, as a dark 4:3 panel. */
+.panel {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-onyx-800);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+}

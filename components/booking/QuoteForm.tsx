@@ -321,13 +321,13 @@ export default function QuoteForm({
               {show("flight_number") ? (
                 <TextField f={bind("flight_number")} placeholder="e.g. AA123" autoComplete="off" />
               ) : null}
-              {show("other_airline") ? <TextField f={bind("other_airline")} wide /> : null}
-              {show("fbo_name") ? <TextField f={bind("fbo_name")} /> : null}
-              {show("tail_number") ? <TextField f={bind("tail_number")} autoComplete="off" /> : null}
+              {show("other_airline") ? <TextField f={bind("other_airline")} placeholder="Airline name" wide /> : null}
+              {show("fbo_name") ? <TextField f={bind("fbo_name")} placeholder="e.g. Signature, Jet Aviation" /> : null}
+              {show("tail_number") ? <TextField f={bind("tail_number")} placeholder="e.g. N123AB" autoComplete="off" /> : null}
               {show("meeting_preference") ? (
                 <SelectField f={bind("meeting_preference")} options={MEETING_PREFERENCES} help={MEETING_PREFERENCE_HELP} wide />
               ) : null}
-              <TextAreaField f={bind("airport_instructions")} rows={2} />
+              <TextAreaField f={bind("airport_instructions")} rows={2} placeholder="Terminal, door or anything the chauffeur should know" />
             </Group>
           ) : null}
 
@@ -353,11 +353,11 @@ export default function QuoteForm({
           ) : null}
 
           {show("hourly_duration") ? (
-            <TextField f={bind("hourly_duration")} type="number" inputMode="numeric" min={1} />
+            <TextField f={bind("hourly_duration")} type="number" inputMode="numeric" min={1} placeholder="e.g. 3" />
           ) : null}
-          {show("event_details") ? <TextAreaField f={bind("event_details")} /> : null}
-          {show("tour_itinerary") ? <TextAreaField f={bind("tour_itinerary")} /> : null}
-          {show("group_requirements") ? <TextAreaField f={bind("group_requirements")} /> : null}
+          {show("event_details") ? <TextAreaField f={bind("event_details")} placeholder="Venue, start and end time, and the return pickup" /> : null}
+          {show("tour_itinerary") ? <TextAreaField f={bind("tour_itinerary")} placeholder="Places you want to see, in any order, and how long you have" /> : null}
+          {show("group_requirements") ? <TextAreaField f={bind("group_requirements")} placeholder="Group size, pickup points and the schedule" /> : null}
         </div>
       ) : null}
 
@@ -369,18 +369,18 @@ export default function QuoteForm({
 
       {step === 2 ? (
         <div className={styles.grid}>
-          <TextField f={bind("first_name")} autoComplete="given-name" />
-          <TextField f={bind("last_name")} autoComplete="family-name" />
-          <TextField f={bind("email")} type="email" placeholder="Email Address" autoComplete="email" inputMode="email" />
-          <TextField f={bind("phone")} type="tel" placeholder="Mobile Number" autoComplete="tel" inputMode="tel" />
+          <TextField f={bind("first_name")} placeholder="e.g. Jane" autoComplete="given-name" />
+          <TextField f={bind("last_name")} placeholder="e.g. Smith" autoComplete="family-name" />
+          <TextField f={bind("email")} type="email" placeholder="you@company.com" autoComplete="email" inputMode="email" />
+          <TextField f={bind("phone")} type="tel" placeholder="(202) 555-0123" autoComplete="tel" inputMode="tel" />
           <CheckboxField f={bind("different_passenger")} legend="Passenger" text={QUOTE_FIELDS.different_passenger.label} />
-          {show("passenger_name") ? <TextField f={bind("passenger_name")} autoComplete="off" /> : null}
+          {show("passenger_name") ? <TextField f={bind("passenger_name")} placeholder="Full name of the passenger" autoComplete="off" /> : null}
           {show("passenger_mobile") ? (
-            <TextField f={bind("passenger_mobile")} type="tel" placeholder="Passenger mobile (optional)" inputMode="tel" autoComplete="off" />
+            <TextField f={bind("passenger_mobile")} type="tel" placeholder="(202) 555-0123" inputMode="tel" autoComplete="off" />
           ) : null}
-          <TextField f={bind("name_sign")} autoComplete="off" />
+          <TextField f={bind("name_sign")} placeholder="Name on the sign at arrivals" autoComplete="off" />
           <SelectField f={bind("child_seats")} options={CHILD_SEATS} />
-          <TextAreaField f={bind("special_instructions")} />
+          <TextAreaField f={bind("special_instructions")} placeholder="Accessibility, extra luggage, a preferred route or anything else" />
         </div>
       ) : null}
 

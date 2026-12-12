@@ -34,7 +34,6 @@ export default function Page() {
         lead={ABOUT.lead}
         image={`${S}infinity-limo-washington-dc-professional-chauffeur-service-0121.webp`}
         imageAlt="Infinity chauffeurs in dark suits beside a row of black Cadillac Escalades"
-        caption="Infinity chauffeurs · Cadillac Escalade"
       >
         <dl className={styles.stats}>
           {siteConfig.stats.map((s) => (

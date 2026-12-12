@@ -16,6 +16,10 @@ import styles from "./PlacesInput.module.css";
  * passes through, so FormData keeps working. One session token per typing
  * session, renewed after a pick (Places billing). Results are biased to the
  * DC area and limited to the US.
+ *
+ * `onPlace` reports the picked suggestion (with the session token it closed,
+ * so a Place Details call can end the same billing session) and `null` on the
+ * first edit after a pick: it fires only on the picked/unpicked edge.
  */
 const API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "").trim();
 const ENDPOINT = "https://places.googleapis.com/v1/places:autocomplete";
@@ -23,6 +27,15 @@ const MIN_CHARS = 3;
 const DEBOUNCE_MS = 220;
 /** Washington DC, ~80 km: airports, VA and MD suburbs. */
 const BIAS = { circle: { center: { latitude: 38.9072, longitude: -77.0369 }, radius: 50000 } };
+
+export interface PickedPlace {
+  id: string;
+  /** First line of the suggestion (place or street name). */
+  main: string;
+  text: string;
+  /** The session token used for this pick (already renewed in the input). */
+  sessionToken: string;
+}
 
 interface Suggestion {
   id: string;
@@ -35,6 +48,8 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue
   value?: string;
   defaultValue?: string;
   onValue?: (value: string) => void;
+  /** Picked suggestion, or null when the text is edited after a pick. */
+  onPlace?: (place: PickedPlace | null) => void;
   /** Extra class for the suggestions panel (position it in its context). */
   listClassName?: string;
 };
@@ -42,7 +57,7 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue
 const newToken = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now());
 
-export default function PlacesInput({ value, defaultValue, onValue, listClassName, className, id, ...rest }: Props) {
+export default function PlacesInput({ value, defaultValue, onValue, onPlace, listClassName, className, id, ...rest }: Props) {
   const controlled = value !== undefined;
   const [inner, setInner] = useState(defaultValue ?? "");
   const text = controlled ? value : inner;
@@ -52,6 +67,7 @@ export default function PlacesInput({ value, defaultValue, onValue, listClassNam
   const [disabled, setDisabled] = useState(!API_KEY);
   const token = useRef(newToken());
   const typed = useRef(false);
+  const picked = useRef(false);
   const uid = useId();
   const listId = `${id ?? uid}-places`;
 
@@ -120,7 +136,10 @@ export default function PlacesInput({ value, defaultValue, onValue, listClassNam
     setText(s.text);
     setItems([]);
     setOpen(false);
+    const used = token.current;
     token.current = newToken();
+    picked.current = true;
+    onPlace?.({ id: s.id, main: s.main, text: s.text, sessionToken: used });
   };
 
   const showList = open && items.length > 0 && !disabled && text.trim().length >= MIN_CHARS;
@@ -141,6 +160,10 @@ export default function PlacesInput({ value, defaultValue, onValue, listClassNam
         onChange={(e) => {
           typed.current = true;
           setText(e.target.value);
+          if (picked.current) {
+            picked.current = false;
+            onPlace?.(null);
+          }
         }}
         onKeyDown={(e) => {
           if (!showList) return;

@@ -2,35 +2,142 @@
   display: grid;
   gap: clamp(28px, 3.5vw, 48px);
 }
-.wall {
+.pager {
+  display: grid;
+  gap: 20px;
+  scroll-margin-top: calc(var(--nav-h, 80px) + 24px);
+}
+.count {
+  font-size: var(--type-small);
+  color: var(--text-on-light-muted);
+}
+.grid {
   margin: 0;
   padding: 0;
   list-style: none;
+  /* Masonry columns: short and long reviews sit at their own height, no gaps. */
   columns: 1;
   column-gap: 16px;
+  animation: pageIn 320ms var(--ease-out) both;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 .item {
   break-inside: avoid;
   padding-bottom: 16px;
 }
 .card {
+  position: relative;
   display: grid;
-  gap: 16px;
+  gap: 14px;
   margin: 0;
-  padding: 22px;
+  padding: clamp(22px, 2.4vw, 30px);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-panel);
   background: var(--surface-card);
 }
+.mark {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 0.6;
+  height: 0.6em;
+  color: var(--color-gold);
+}
 .quote {
   margin: 0;
-  font-size: var(--type-body);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-on-light);
   overflow-wrap: anywhere;
+}
+.clamped p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+.more {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.more:hover {
+  color: var(--text-on-light);
 }
 .author {
   padding-top: 14px;
   border-top: 1px solid var(--border-card);
+}
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* Mobile: Previous · 3 / 12 · Next; the numbered list from 640px. */
+.compact {
+  min-width: 64px;
+  text-align: center;
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.numbers {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.number,
+.step {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  color: var(--text-on-light);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.number:hover,
+.step:hover:not(:disabled) {
+  border-color: var(--color-gold);
+}
+.numberCurrent {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+}
+.step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    animation: none;
+  }
 }
 .all {
   margin-top: -12px;
@@ -46,12 +153,18 @@
   color: var(--text-on-light);
 }
 @media (min-width: 640px) {
-  .wall {
+  .grid {
     columns: 2;
+  }
+  .numbers {
+    display: flex;
+  }
+  .compact {
+    display: none;
   }
 }
 @media (min-width: 1000px) {
-  .wall {
+  .grid {
     columns: 3;
   }
 }

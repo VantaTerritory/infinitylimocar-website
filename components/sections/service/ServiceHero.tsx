@@ -84,12 +84,6 @@ export default function ServiceHero({
             data-parallax="top"
           />
         </div>
-        {photo.caption ? (
-          <figcaption className={styles.caption}>
-            <LineIcon name="pin" size={14} className={styles.captionIcon} />
-            {photo.caption}
-          </figcaption>
-        ) : null}
       </figure>
 
       <div className={cn("container", styles.inner)}>

@@ -16,7 +16,7 @@ import styles from "./Nav.module.css";
  *  with a dark photo hero (home, PageHero, ServiceHero). Not on the pages that
  *  open on a light band, nor on unregistered paths (404). Blog pages open on
  *  the onyx BlogHeader band. */
-const LIGHT_TOP = new Set(["/get-a-quote", "/arlington-cemetery-professional-funeral-transportation-in-washington-dc"]);
+const LIGHT_TOP = new Set(["/get-a-quote"]);
 const OVERLAY_PATHS = new Set([...SITE_PAGES.map((p) => p.path).filter((p) => !LIGHT_TOP.has(p)), ...BLOG_NAV_PATHS]);
 
 function subscribeScroll(cb: () => void) {
@@ -79,6 +79,13 @@ export default function Nav() {
   const active = MAIN_NAV.find((item) => item.label === open && item.columns.length > 0);
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const overlay = OVERLAY_PATHS.has(path);
+  /** Current page, ignoring the trailing slash (hrefs are written without it). */
+  const here = (href: string) => (href.length > 1 ? href.replace(/\/+$/, "") : href) === path;
+  /** A top item is current when the page is its own or any page in its menu. */
+  const inMenu = (item: (typeof MAIN_NAV)[number]) =>
+    here(item.href) ||
+    pathname.startsWith(`${item.href}/`) ||
+    item.columns.some((col) => here(col.title.href) || col.links.some((l) => here(l.href)));
   // Dark bar: over the hero (transparent at the top, onyx once scrolled).
   const dark = overlay;
 
@@ -103,7 +110,7 @@ export default function Nav() {
             <ul className={styles.list}>
               {MAIN_NAV.map((item) => {
                 const isOpen = open === item.label;
-                const isCurrent = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const isCurrent = inMenu(item);
                 return (
                   <li key={item.label} onMouseEnter={() => enter(item.label)}>
                     {item.columns.length > 0 ? (
@@ -164,13 +171,15 @@ export default function Nav() {
             <div className={cn(styles.megaGrid, active.columns.length === 1 && styles.megaSingle)}>
               {active.columns.map((col) => (
                 <div key={col.title.label} className={styles.megaCol}>
-                  <Link href={col.title.href} className={styles.megaTitle}>
+                  <Link href={col.title.href} className={styles.megaTitle} aria-current={here(col.title.href) ? "page" : undefined}>
                     {col.title.label}
                   </Link>
                   <ul className={styles.megaLinks}>
                     {col.links.map((l) => (
                       <li key={l.label}>
-                        <Link href={l.href}>{l.label}</Link>
+                        <Link href={l.href} aria-current={here(l.href) ? "page" : undefined}>
+                          {l.label}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -195,7 +204,7 @@ export default function Nav() {
             <ul className={styles.sheetList}>
               {MAIN_NAV.map((item) => {
                 const expanded = mobileSection === item.label;
-                const isCurrent = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const isCurrent = inMenu(item);
                 const subId = `${panelId}-m-${item.label.toLowerCase()}`;
                 return (
                   <li key={item.label}>
@@ -224,13 +233,15 @@ export default function Nav() {
                           <div id={subId} className={styles.sheetSub}>
                             {item.columns.map((col) => (
                               <div key={col.title.label}>
-                                <Link href={col.title.href} className={styles.sheetSubTitle}>
+                                <Link href={col.title.href} className={styles.sheetSubTitle} aria-current={here(col.title.href) ? "page" : undefined}>
                                   {col.title.label}
                                 </Link>
                                 <ul>
                                   {col.links.map((l) => (
                                     <li key={l.label}>
-                                      <Link href={l.href}>{l.label}</Link>
+                                      <Link href={l.href} aria-current={here(l.href) ? "page" : undefined}>
+                          {l.label}
+                        </Link>
                                     </li>
                                   ))}
                                 </ul>

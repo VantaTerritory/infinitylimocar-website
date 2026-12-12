@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import Heading from "@/components/ui/Heading";
 import Kicker from "@/components/ui/Kicker";
-import LineIcon, { type LineIconName } from "@/components/ui/LineIcon";
+import { type LineIconName } from "@/components/ui/LineIcon";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils/cn";
 import styles from "./PageHero.module.css";
@@ -17,7 +17,7 @@ import styles from "./PageHero.module.css";
  * default) with the large top radius, so the content seems to rise over the
  * hero as on the home. The lip follows the next band's `data-tone` by itself
  * (quiet → stone, onyx/oxblood → no lip); `sheet` forces it when needed.
- * `caption` adds the "Place · Vehicle" chip; `imageClassName` tunes the crop
+ * No "Place · Vehicle" chip on heroes (removed 12 Dec 2026, read as AI). `imageClassName` tunes the crop
  * (or adds `bw`). Service pages use components/sections/service/ServiceHero.
  */
 export default function PageHero({
@@ -27,7 +27,6 @@ export default function PageHero({
   image,
   imageAlt = "",
   imageClassName,
-  caption,
   actions,
   sheet = "ivory",
   icon = "pin",
@@ -35,7 +34,6 @@ export default function PageHero({
 }: {
   /** Kept for callers written against v1; every hero is a band now. */
   layout?: "band";
-  caption?: string;
   imageClassName?: string;
   eyebrow?: ReactNode;
   title: ReactNode;
@@ -67,12 +65,6 @@ export default function PageHero({
             className={cn(styles.img, imageClassName)}
             data-parallax="top"
           />
-          {caption ? (
-            <p className={styles.caption}>
-              <LineIcon name="pin" size={14} className={styles.captionIcon} />
-              {caption}
-            </p>
-          ) : null}
         </div>
       ) : null}
       <div className={cn("container", styles.bandInner)}>

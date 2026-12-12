@@ -24,7 +24,6 @@ export default function Page() {
         image="/images/photos/session/infinity-limo-washington-dc-professional-chauffeur-service-0724.webp"
         imageAlt="Infinity chauffeurs in dark suits standing by black Cadillac Escalades"
         imageClassName={styles.heroImg}
-        caption="Infinity chauffeurs · Cadillac Escalade"
         actions={
           <>
             <Button href={siteConfig.reviews.google} arrow target="_blank" rel="noopener noreferrer">

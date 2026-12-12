@@ -49,6 +49,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
 
   "/areas/limousine-and-car-services-in-washington-dc": {
     archetype: "index",
+    areaMap: "dc",
     hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-0611.webp", "Black SUV in profile with the U.S. Capitol behind", { caption: "U.S. Capitol · SUV" }),
     quotePreset: {},
     lead:
@@ -85,6 +86,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
 
   "/areas/limousine-and-car-service-in-virginia": {
     archetype: "index",
+    areaMap: "va",
     hero: photo("infinity-limo-luxury-suv-tall-0582-scaled-1.webp", "Black Cadillac Escalades parked at night, lights reflected on wet pavement"),
     quotePreset: {},
     lead:
@@ -160,6 +162,7 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
 
   "/maryland-chauffeured-transportation": {
     archetype: "index",
+    areaMap: "md",
     hero: photo("infinity-limo-washington-dc-luxury-suv-car-service-0227.webp", "Black GMC Yukon parked on snow beside concrete walls"),
     quotePreset: {},
     lead:
@@ -235,9 +238,9 @@ export const AREAS_CONTENT: Record<string, ServiceContent> = {
     process: {
       title: "How coordinated service works",
       items: [
-        { title: "Share the full itinerary", text: "Cities, dates, flight or rail details, passengers, luggage and vehicle preferences." },
-        { title: "We review each market", text: "Every segment is matched with an appropriate vetted provider." },
-        { title: "Confirm and stay connected", text: "We confirm each segment and handle changes as one contact." },
+        { title: "Share the full itinerary", kind: "route", text: "Cities, dates, flight or rail details, passengers, luggage and vehicle preferences." },
+        { title: "We review each market", kind: "segments", text: "Every segment is matched with an appropriate vetted provider." },
+        { title: "Confirm and stay connected", kind: "review", text: "We confirm each segment and handle changes as one contact." },
       ],
       note: "Outside the DC region, vehicles are operated by vetted affiliate providers; each segment is confirmed before travel.",
     },

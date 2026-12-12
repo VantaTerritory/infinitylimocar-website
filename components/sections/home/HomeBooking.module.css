@@ -167,7 +167,6 @@
   border-radius: var(--radius-card);
   background: var(--color-gold);
   color: var(--color-onyx);
-  transition: background-color var(--duration-fast) var(--ease-out);
 }
 .contact:hover {
   background: var(--color-gold-hover);
@@ -197,6 +196,39 @@
   letter-spacing: var(--tracking-heading);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* ─── Collage ⇄ trip map (HomeCollage sets data-trip) ───
+   Out (map in): the phone card leaves first, the photos 40ms later, 220ms.
+   Back (photos): 200ms, photos first, the card 40ms later. */
+.photoMain,
+.photoSmall,
+.contact {
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out,
+    filter 200ms ease-out,
+    background-color var(--duration-fast) var(--ease-out);
+}
+.contact {
+  transition-delay: 40ms, 40ms, 40ms, 0ms;
+}
+.collage[data-trip="map"] :is(.photoMain, .photoSmall, .contact) {
+  opacity: 0;
+  transform: scale(0.97);
+  filter: blur(4px);
+  pointer-events: none;
+  transition-duration: 220ms, 220ms, 220ms, var(--duration-fast);
+  transition-delay: 40ms, 40ms, 40ms, 0ms;
+}
+.collage[data-trip="map"] .contact {
+  transition-delay: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .collage[data-trip="map"] :is(.photoMain, .photoSmall, .contact) {
+    transform: none;
+    filter: none;
+  }
 }
 
 /* Phones: one photo only, framed on the S-Class, and a compact phone card

@@ -1,3 +1,4 @@
+import type { PlaceMapKey } from "@/lib/data/airport-maps";
 import type { QuotePreset } from "@/lib/data/quote";
 
 /**
@@ -19,10 +20,32 @@ import type { QuotePreset } from "@/lib/data/quote";
 
 export type Archetype = "arrival" | "business" | "occasion" | "quiet" | "index";
 
+/**
+ * What a process step adds to the trip plan, drawn as a small UI fragment
+ * above the step (ProcessLine). `review` stacks the steps before it into the
+ * assembled plan. A step without a kind (or with one ProcessLine does not
+ * know) renders as a plain text card.
+ */
+export type StepKind =
+  | "route" // pickup A ··· B drop-off, + stop
+  | "schedule" // date + time
+  | "event" // date + time + meeting / dinner / event
+  | "flight" // flight number + date, arrival to drop-off
+  | "window" // hourly: start + hours
+  | "party" // passengers, bags, vehicle
+  | "fleet" // group vehicle mix
+  | "service" // point-to-point / hourly / group
+  | "contact" // trip contact + mobile
+  | "account" // booker + billing
+  | "segments" // per-segment vetted provider
+  | "review"; // the assembled plan, confirmed by the office
+
 export interface Item {
   title: string;
   text: string;
   href?: string;
+  /** Process steps only: the plan fragment this step adds. */
+  kind?: StepKind;
 }
 
 export interface FaqItem {
@@ -68,6 +91,12 @@ export interface ServiceContent {
   };
   /** Arrival hub: the full board of meeting points (DCA, IAD, BWI, FBO, WAS). */
   meetBoard?: boolean;
+  /** Arrival: the place on a map beside its common destinations
+   *  (lib/data/airport-maps.ts). */
+  placeMap?: PlaceMapKey;
+  /** Arrival: terminals / station layout and where we meet. Facts only from
+   *  the official airport or station sites (sources cited in airports.ts). */
+  terminals?: { title: string; lead?: string; items: readonly Item[] };
 
   /** Business: the company's own response story, set as a statement. */
   statement?: boolean;
@@ -80,6 +109,10 @@ export interface ServiceContent {
   gallery?: readonly [Photo, Photo, Photo];
   /** Occasion: the day in order, on the oxblood band. Quiet: what to expect. */
   day?: { title: string; items: readonly Item[]; note?: string };
+
+  /** Index (area pages): the home's static area map (public/images/maps/
+   *  area-<key>.svg) beside the coverage list. */
+  areaMap?: "dc" | "va" | "md";
 
   /** Typical trips / places, as ruled rows (no cards). Index: coverage columns. */
   trips?: { title: string; lead?: string; items: readonly Item[] };

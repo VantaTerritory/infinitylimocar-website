@@ -28,15 +28,26 @@
   display: grid;
   padding-left: 28px;
 }
+/* The node: a gold ring, filled gold (the fill is what the motion grows). */
 .node {
   position: absolute;
   top: 24px;
   left: 0;
+  display: grid;
   width: 11px;
   height: 11px;
   border-radius: var(--radius-round);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gold),
+    0 0 0 4px var(--surface-dark);
+  background: var(--surface-dark);
+}
+.nodeFill {
+  border-radius: inherit;
   background: var(--color-gold);
-  box-shadow: 0 0 0 4px var(--surface-dark);
+}
+.drop {
+  display: none;
 }
 .card {
   display: grid;
@@ -48,6 +59,14 @@
   border-radius: var(--radius-panel);
   background: var(--surface-card);
   color: var(--text-on-light);
+}
+.cardPlan {
+  padding-top: 12px;
+}
+.body {
+  display: grid;
+  align-content: start;
+  gap: 8px;
 }
 .stepTitle {
   font-family: var(--font-display);
@@ -71,7 +90,195 @@
 }
 :global([data-tone="ivory"]) .node,
 :global([data-tone="quiet"]) .node {
-  box-shadow: 0 0 0 4px var(--bg-page);
+  background: var(--bg-page);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gold-deep),
+    0 0 0 4px var(--bg-page);
+}
+
+/* ─── Plan fragment: a quiet ivory well, the form's field ground ─── */
+.plan {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 -8px 10px;
+  padding: 12px;
+  border-radius: calc(var(--radius-panel) - 10px);
+  background: var(--bg-page);
+  font-family: var(--font-sans);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-on-light);
+  user-select: none;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  white-space: nowrap;
+}
+.chipGold {
+  border-color: transparent;
+  background: var(--color-gold);
+  color: var(--color-onyx);
+}
+.chipGhost {
+  border-style: dashed;
+  border-color: var(--color-line);
+  background: transparent;
+  color: var(--text-on-light-muted);
+}
+.chipOutline {
+  min-height: 22px;
+  padding: 0 8px;
+  border-color: var(--color-gold-deep);
+  background: transparent;
+  color: var(--color-gold-deep);
+}
+.field {
+  display: grid;
+  gap: 2px;
+  min-width: 76px;
+  padding: 6px 10px 7px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-field);
+  background: var(--surface-card);
+}
+.fieldLabel {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-on-light-muted);
+}
+.fieldValue {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Route: A ··· B, the booking map's gold pins. */
+.route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.disc {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.place {
+  flex: none;
+}
+.dots {
+  flex: 1 1 auto;
+  min-width: 16px;
+  height: 2px;
+  margin-inline: 2px;
+  background: radial-gradient(circle, var(--color-gold-deep) 0.9px, transparent 1.1px) 0 50% / 6px 2px repeat-x;
+}
+
+/* Service type: the form's segmented control. */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+}
+.segment {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  color: var(--text-on-light-muted);
+  white-space: nowrap;
+}
+.segmentOn {
+  background: var(--color-gold);
+  color: var(--color-onyx);
+}
+
+/* Segments: one line per leg, each with its vetted provider. */
+.segmentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-field);
+  background: var(--surface-card);
+}
+.segmentName {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Review: the plan assembled, each earlier step ticked, the office's pill last. */
+.sheet {
+  display: grid;
+  justify-items: start;
+  width: 100%;
+  min-width: 0;
+}
+.sheetHead {
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: var(--type-small);
+  letter-spacing: var(--tracking-heading);
+}
+.tickRow {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-card);
+}
+.tick {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+}
+.tickNote {
+  overflow: hidden;
+  font-weight: 500;
+  color: var(--text-on-light-muted);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.confirmed {
+  margin-top: 6px;
 }
 
 @media (min-width: 900px) {
@@ -85,22 +292,40 @@
     border-left: 0;
     border-top: var(--curb-line);
   }
+  /* Equal heights per row: the plan wells share one track across the cards
+     (subgrid), so every title starts on the same line. */
   .steps {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    row-gap: 0;
   }
   .step {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     padding-left: 0;
     padding-top: 32px;
+  }
+  .card {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  /* A card without a plan keeps its title on the shared title line. */
+  .plan {
+    margin-bottom: 18px;
+  }
+  .card:not(.cardPlan) > .body {
+    grid-row: 2;
   }
   .node {
     top: 0;
     left: 24px;
   }
   /* A short drop from the node to its card. */
-  .step::before {
-    content: "";
+  .drop {
+    display: block;
     position: absolute;
     top: 11px;
     left: 29px;

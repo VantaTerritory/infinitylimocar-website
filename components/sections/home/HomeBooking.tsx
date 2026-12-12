@@ -1,8 +1,10 @@
 import Image from "next/image";
 import QuoteWidget from "@/components/booking/QuoteWidget";
+import { TripPointsProvider } from "@/components/booking/TripPoints";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import Heading from "@/components/ui/Heading";
 import Kicker from "@/components/ui/Kicker";
+import HomeCollage from "./HomeCollage";
 import Memberships from "./Memberships";
 import LineIcon from "@/components/ui/LineIcon";
 import { siteConfig } from "@/lib/site-config";
@@ -18,6 +20,8 @@ const RING = "CHAUFFEURED IN WASHINGTON DC · 24/7 OFFICE · ";
  * centred notch holding a rotating text badge (gold disc + arrow to #quote).
  * Inside: photo collage + gold contact card | quote card with QuoteWidget
  * (step 1, same API as before), then the credentials card (Memberships).
+ * Once pickup and drop-off are both picked from Google, the collage gives
+ * way to a map of the trip (HomeCollage + TripPoints).
  */
 export default function HomeBooking() {
   const { phone } = siteConfig;
@@ -48,51 +52,53 @@ export default function HomeBooking() {
       </a>
 
       <div className={`container ${styles.inner}`}>
-        <div className={styles.booking}>
-          <div className={styles.collage} data-reveal="">
-            <div className={styles.photoMain}>
-              <Image
-                src={`${S}infinity-limo-mercedes-s-class-tall-0018.webp`}
-                alt="Black Mercedes-Benz S-Class at the Waldorf Astoria entrance in Washington DC"
-                fill
-                sizes="(min-width: 1100px) 520px, (min-width: 900px) 42vw, 100vw"
-                className={styles.img}
-              />
-            </div>
-            <div className={styles.photoSmall}>
-              <Image
-                src={`${S}infinity-limo-washington-dc-professional-chauffeur-service-0724.webp`}
-                alt="Infinity chauffeurs beside black Cadillac Escalades"
-                fill
-                sizes="(min-width: 900px) 220px, 40vw"
-                className={styles.img}
-              />
-            </div>
-            <a href={`tel:${phone.tel}`} className={styles.contact}>
-              <span className={styles.contactIcon} aria-hidden="true">
-                <LineIcon name="phone" size={20} />
-              </span>
-              <span className={styles.contactText}>
-                <span className={styles.contactLabel}>24/7 office</span>
-                <span className={styles.contactPhone}>{phone.display}</span>
-              </span>
-            </a>
-          </div>
+        <TripPointsProvider>
+          <div className={styles.booking}>
+            <HomeCollage className={styles.collage}>
+              <div className={styles.photoMain}>
+                <Image
+                  src={`${S}infinity-limo-mercedes-s-class-tall-0018.webp`}
+                  alt="Black Mercedes-Benz S-Class at the Waldorf Astoria entrance in Washington DC"
+                  fill
+                  sizes="(min-width: 1100px) 520px, (min-width: 900px) 42vw, 100vw"
+                  className={styles.img}
+                />
+              </div>
+              <div className={styles.photoSmall}>
+                <Image
+                  src={`${S}infinity-limo-washington-dc-professional-chauffeur-service-0724.webp`}
+                  alt="Infinity chauffeurs beside black Cadillac Escalades"
+                  fill
+                  sizes="(min-width: 900px) 220px, 40vw"
+                  className={styles.img}
+                />
+              </div>
+              <a href={`tel:${phone.tel}`} className={styles.contact}>
+                <span className={styles.contactIcon} aria-hidden="true">
+                  <LineIcon name="phone" size={20} />
+                </span>
+                <span className={styles.contactText}>
+                  <span className={styles.contactLabel}>24/7 office</span>
+                  <span className={styles.contactPhone}>{phone.display}</span>
+                </span>
+              </a>
+            </HomeCollage>
 
-          <div className={styles.card}>
-            <header className={styles.head}>
-              <Kicker icon="calendar">Request a quote</Kicker>
-              <Heading level="h2" id="quote-title" className={styles.title}>
-                Book your chauffeur
-              </Heading>
-              <p className={styles.lead}>
-                Start with the trip. Vehicle, contact details and review come next, and the office replies with your
-                quote.
-              </p>
-            </header>
-            <QuoteWidget variant="home" tone="light" />
+            <div className={styles.card}>
+              <header className={styles.head}>
+                <Kicker icon="calendar">Request a quote</Kicker>
+                <Heading level="h2" id="quote-title" className={styles.title}>
+                  Book your chauffeur
+                </Heading>
+                <p className={styles.lead}>
+                  Start with the trip. Vehicle, contact details and review come next, and the office replies with your
+                  quote.
+                </p>
+              </header>
+              <QuoteWidget variant="home" tone="light" />
+            </div>
           </div>
-        </div>
+        </TripPointsProvider>
         <Memberships />
       </div>
     </section>

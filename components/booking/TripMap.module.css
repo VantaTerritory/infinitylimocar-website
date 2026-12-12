@@ -1,0 +1,44 @@
+/* Trip map (home booking): fills its parent's footprint (the photo collage). */
+
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: #ece7dd;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(5% 5% 5% 5% round var(--radius-panel));
+  transform: scale(0.98);
+  /* Leaving: fast, no delay. */
+  transition:
+    opacity 200ms ease-out,
+    clip-path 200ms ease-out,
+    transform 200ms ease-out;
+}
+.frame[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: inset(0 0 0 0 round var(--radius-panel));
+  transform: none;
+  /* Entering: starts while the collage is on its way out. */
+  transition-duration: 420ms;
+  transition-delay: 120ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pins: components/maps/MapPins.module.css (shared with the airport maps). */
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .frame[data-shown] {
+    clip-path: none;
+    transform: none;
+    transition: opacity 200ms ease-out;
+  }
+}

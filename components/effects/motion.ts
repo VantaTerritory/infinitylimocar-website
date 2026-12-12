@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { hideProcess, processPlayer, processTracks } from "./process";
 
 /**
  * Scroll motion for one page (spec §7), driven by data attributes so sections
@@ -12,6 +13,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *   data-reveal            block: y 16 → 0 + opacity, once, on entering (IO −12%)
  *   data-reveal-stagger    list: its direct children reveal in order (60ms apart)
  *   data-curb              the gold curb line draws in, scaleX 0 → 1 from the left
+ *   data-process           process line: line draws, nodes fill, the plan builds (./process.ts)
  *   data-arrive            fleet photo arrives in profile: xPercent 8 → 0 + fade
  *   data-count             integer counts up from 0 (suffix kept: "13+")
  *   data-parallax          photo drifts yPercent −6 → 6 at scale 1.12 (scrub)
@@ -166,8 +168,16 @@ export function setupMotion(root: HTMLElement) {
     )
   );
 
+  /* ─── Process line: the plan builds up step by step (below the fold only) ─── */
+  const tracks = processTracks(root).filter((pt) => pt.steps.length > 0 && hideable([pt.track]).length > 0);
+  ctx.add(() => tracks.forEach(hideProcess));
+  tracks.forEach((pt) => {
+    const play = processPlayer(pt, t.expo);
+    disposers.push(onEnter(pt.steps, (step) => ctx.add(() => play(step))));
+  });
+
   /* ─── Curb line draws in (also when already on screen: it is 1px and decorative) ─── */
-  const curbs = q("[data-curb]").filter((el) => el.getClientRects().length > 0 && !inRail(el));
+  const curbs = q("[data-curb]").filter((el) => el.getClientRects().length > 0 && !inRail(el) && !el.closest("[data-process]"));
   ctx.add(() => gsap.set(curbs, { scaleX: 0, transformOrigin: "0% 50%" }));
   disposers.push(
     onEnter(curbs, (el, fast) =>

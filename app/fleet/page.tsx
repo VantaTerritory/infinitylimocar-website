@@ -23,7 +23,6 @@ export default function Page() {
         lead={FLEET_INTRO}
         image="/images/photos/session/infinity-limo-washington-dc-luxury-vehicle-fleet-0186.webp"
         imageAlt="Infinity fleet lined up: Mercedes-Benz S-Class, Cadillac, Mercedes EQ and Sprinter vans"
-        caption="Infinity fleet · S-Class, Cadillac and Sprinters"
       />
       <VehicleGrid />
       <FleetTable />

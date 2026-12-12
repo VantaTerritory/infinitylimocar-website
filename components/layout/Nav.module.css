@@ -242,6 +242,18 @@
 .megaTitle:hover {
   color: var(--text-on-light);
 }
+/* The page you are on: same gold pill as the active top item. */
+.megaLinks a[aria-current="page"] {
+  display: inline-block;
+  margin: -3px 0 -3px -10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+}
+.megaTitle[aria-current="page"] {
+  color: var(--text-on-light);
+}
 
 /* ─── Mobile menu: floating onyx panel with blur (feedback 7 dic) ─── */
 .sheet {
@@ -350,6 +362,10 @@
 }
 .sheetSub ul a:hover {
   color: var(--color-ivory);
+}
+.sheetSub ul a[aria-current="page"] {
+  color: var(--color-gold);
+  font-weight: 600;
 }
 .sheetSubTitle {
   font-size: var(--type-caption);

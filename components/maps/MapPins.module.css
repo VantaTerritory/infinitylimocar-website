@@ -1,0 +1,157 @@
+/* Pins drawn as HTML overlays on the site's Google maps (home trip map,
+   airport maps). Gold disc = the trip's point or the airport; small onyx disc
+   = a numbered destination whose label shows when its row is active. */
+
+.anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.anchor.active {
+  z-index: 2;
+}
+.pin {
+  --disc: 34px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  /* The disc centre sits on the point. */
+  transform: translate(-50%, calc(var(--disc) / -2));
+}
+/* Label to the right of the disc (several hubs close together). */
+.side .pin {
+  display: flex;
+  align-items: center;
+  transform: translate(calc(var(--disc) / -2), -50%);
+}
+.side .chip {
+  transform-origin: left center;
+}
+.dest .pin {
+  --disc: 22px;
+  gap: 5px;
+}
+.disc,
+.chip {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out;
+  transition-delay: var(--pop-delay, 0ms);
+}
+.disc {
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border: 2px solid var(--color-paper);
+  border-radius: var(--radius-round);
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 14px -6px rgba(21, 18, 15, 0.45);
+}
+/* Airport / station: a gold disc with an onyx centre. */
+.hub .disc::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--color-onyx);
+}
+.dest .disc {
+  background: var(--color-onyx);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+.chip {
+  max-width: 200px;
+  overflow: hidden;
+  text-align: left;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-onyx);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px -6px rgba(21, 18, 15, 0.35);
+  transform-origin: top center;
+}
+/* Trip map: caption + name, and the origin drawn in onyx so start and end read apart. */
+.kicker,
+.name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kicker {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+.start .disc {
+  background: var(--color-onyx);
+  color: var(--color-gold);
+}
+.in .disc,
+.in .chip {
+  opacity: 1;
+  transform: none;
+}
+/* Destination labels only for the active row (they would crowd the city). */
+.in.dest:not(.active) .chip {
+  opacity: 0;
+  transform: scale(0.6);
+  transition-delay: 0ms;
+}
+.in.dest.active .disc {
+  background: var(--color-gold);
+  color: var(--color-onyx);
+  transform: scale(1.15);
+  transition-delay: 0ms;
+}
+.in.dest.active .chip,
+.in.hub.active .chip {
+  transition-delay: 0ms;
+}
+.in.hub.active .chip {
+  background: var(--color-onyx);
+  color: var(--color-ivory);
+}
+/* Leaving: everything goes with the frame, no stagger. */
+.anchor:not(.in) .disc,
+.anchor:not(.in) .chip {
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .chip {
+    transform: none;
+    transition: none;
+  }
+  .in.dest:not(.active) .chip {
+    transform: none;
+  }
+  .in.dest.active .disc {
+    transform: none;
+  }
+}

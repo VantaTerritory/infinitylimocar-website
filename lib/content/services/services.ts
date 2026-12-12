@@ -120,10 +120,10 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     process: {
       title: "Define hours, stops and finish",
       items: [
-        { title: "Set the service window", text: "Start time, expected duration and finish location." },
-        { title: "Share known stops", text: "Addresses and approximate times, even if they may change." },
-        { title: "Confirm passengers and vehicle", text: "Headcount, luggage and preferred vehicle class." },
-        { title: "Name a trip contact", text: "One reachable person to direct changes during service." },
+        { title: "Set the service window", kind: "window", text: "Start time, expected duration and finish location." },
+        { title: "Share known stops", kind: "route", text: "Addresses and approximate times, even if they may change." },
+        { title: "Confirm passengers and vehicle", kind: "party", text: "Headcount, luggage and preferred vehicle class." },
+        { title: "Name a trip contact", kind: "review", text: "One reachable person to direct changes during service." },
       ],
       note: "Parking, tolls and extended time beyond the reserved window are confirmed in your quote.",
     },

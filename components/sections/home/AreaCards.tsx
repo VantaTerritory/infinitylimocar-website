@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import Heading from "@/components/ui/Heading";
 import LineIcon from "@/components/ui/LineIcon";
 import { getPage } from "@/lib/seo/pages";
-import { AREA_MAP_PLACES } from "@/lib/data/area-maps";
+import AreaMapArt from "./AreaMap";
 import styles from "./AreaCards.module.css";
 
 /** The three state pages that exist (lib/seo/pages.ts); map = public/images/maps/area-<key>.svg. */
@@ -33,17 +32,7 @@ export default function AreaCards() {
           <li key={a.href}>
             <Link href={a.href} className={styles.card}>
               <span className={styles.map} aria-hidden="true">
-                <Image src={`/images/maps/area-${a.key}.svg`} alt="" fill unoptimized className={styles.img} />
-                {AREA_MAP_PLACES[a.key].map((p) => (
-                  <span
-                    key={p.name}
-                    className={styles.place}
-                    data-side={p.side}
-                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
-                  >
-                    <span className={styles.placeLabel}>{p.name}</span>
-                  </span>
-                ))}
+                <AreaMapArt area={a.key} />
               </span>
               <span className={styles.tab}>{getPage(a.href).label}</span>
               <span className={styles.foot}>

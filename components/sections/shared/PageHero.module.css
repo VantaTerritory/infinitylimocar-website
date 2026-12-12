@@ -31,30 +31,6 @@
     var(--color-onyx) 80%
   );
 }
-/* "Place · Vehicle" chip, glass on the photo. */
-.caption {
-  position: absolute;
-  z-index: 2;
-  top: calc(12px + var(--nav-offset, 0px));
-  right: var(--gutter);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 2 * var(--gutter));
-  padding: 6px 12px 6px 10px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-pill);
-  background: var(--glass-onyx);
-  backdrop-filter: blur(10px);
-  color: var(--text-on-dark);
-  font-size: var(--type-caption);
-  font-weight: 500;
-  line-height: 1.3;
-}
-.captionIcon {
-  flex: none;
-  color: var(--accent-on-dark);
-}
 
 /* ─── Text ─── */
 .bandInner {
@@ -149,9 +125,6 @@
     background:
       linear-gradient(90deg, var(--scrim-onyx-strong) 0%, var(--scrim-onyx-strong) 22%, var(--scrim-onyx-soft) 52%, transparent 80%),
       linear-gradient(180deg, var(--scrim-onyx-soft) 0%, transparent 22%, transparent 60%, var(--scrim-onyx-strong) 100%);
-  }
-  .caption {
-    top: calc(24px + var(--nav-offset, 0px));
   }
   .bandInner {
     padding-block: calc(72px + var(--nav-offset, 0px)) 72px;

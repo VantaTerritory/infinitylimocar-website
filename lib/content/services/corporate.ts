@@ -49,9 +49,9 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     process: {
       title: "From schedule to coordinated transportation",
       items: [
-        { title: "Share the schedule", text: "Travelers, flights, hotels, meetings and events." },
-        { title: "Match the service", text: "Point-to-point, hourly or group movements for each part." },
-        { title: "Confirm the movement plan", text: "Vehicles, timing and contacts for every traveler." },
+        { title: "Share the schedule", kind: "event", text: "Travelers, flights, hotels, meetings and events." },
+        { title: "Match the service", kind: "service", text: "Point-to-point, hourly or group movements for each part." },
+        { title: "Confirm the movement plan", kind: "review", text: "Vehicles, timing and contacts for every traveler." },
       ],
     },
     vehicles: {
@@ -97,9 +97,9 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     process: {
       title: "How executive transportation is arranged",
       items: [
-        { title: "Share the traveler and schedule", text: "Name, contact, flights and the day's appointments." },
-        { title: "Confirm the service structure", text: "Point-to-point transfers or an hourly window." },
-        { title: "Coordinate each movement", text: "Pickups, waiting time and changes through one contact." },
+        { title: "Share the traveler and schedule", kind: "schedule", text: "Name, contact, flights and the day's appointments." },
+        { title: "Confirm the service structure", kind: "service", text: "Point-to-point transfers or an hourly window." },
+        { title: "Coordinate each movement", kind: "review", text: "Pickups, waiting time and changes through one contact." },
       ],
     },
     vehicles: {
@@ -186,9 +186,9 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     process: {
       title: "How a roadshow is coordinated",
       items: [
-        { title: "Share the full itinerary", text: "Every meeting, address and target arrival time." },
-        { title: "Review timing and routing", text: "Buffers between stops based on real drive times." },
-        { title: "Keep an update channel", text: "The traveler or assistant reaches dispatch directly." },
+        { title: "Share the full itinerary", kind: "route", text: "Every meeting, address and target arrival time." },
+        { title: "Review timing and routing", kind: "schedule", text: "Buffers between stops based on real drive times." },
+        { title: "Keep an update channel", kind: "review", text: "The traveler or assistant reaches dispatch directly." },
       ],
     },
     vehicles: {
@@ -313,9 +313,9 @@ export const CORPORATE_CONTENT: Record<string, ServiceContent> = {
     process: {
       title: "How the service is planned",
       items: [
-        { title: "Establish scope", text: "Dates, hotels, venues, sessions and estimated ridership." },
-        { title: "Design the movement plan", text: "Loops, frequencies, vehicle mix and staging." },
-        { title: "Confirm final details", text: "Manifests, signage, contacts and day-of changes." },
+        { title: "Establish scope", kind: "event", text: "Dates, hotels, venues, sessions and estimated ridership." },
+        { title: "Design the movement plan", kind: "fleet", text: "Loops, frequencies, vehicle mix and staging." },
+        { title: "Confirm final details", kind: "review", text: "Manifests, signage, contacts and day-of changes." },
       ],
       note: "We provide passenger transportation only; venue access and loading zones follow the convention center's rules.",
     },

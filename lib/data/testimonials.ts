@@ -46,3 +46,32 @@ export const REVIEW_SUMMARY = {
   count: String(siteConfig.reviews.googleCount),
   source: "Google",
 };
+
+/** Topic words per kind of page, matched against the page title. */
+const TOPICS: readonly [RegExp, RegExp][] = [
+  [/wine|winer|vineyard/i, /wine|winer|vineyard|tasting/i],
+  [/airport|dca|iad|bwi|dulles|reagan|aviation|fbo/i, /airport|flight|dulles|reagan|bwi|dca|iad|terminal|landed|baggage/i],
+  [/wedding/i, /wedding|bride|groom|ceremony/i],
+  [/prom|homecoming/i, /prom|homecoming|kids|daughter|son/i],
+  [/funeral|arlington|cemetery/i, /funeral|arlington|memorial|service for|family/i],
+  [/corporate|executive|roadshow|employee|business|meeting|convention|conference/i, /business|corporate|client|meeting|executive|conference|team|company/i],
+  [/group|charter|bus|shuttle|sprinter|event|sport/i, /group|bus|sprinter|van|people|event|game|concert|party/i],
+  [/tour|city/i, /tour|monument|sights|city/i],
+  [/hourly|directed/i, /hours|day|schedule|stops|waited|wait/i],
+];
+
+/**
+ * Short reviews that fit a page (topic words from its title), excluding the
+ * ones already shown. Deterministic; falls back to the shortest general
+ * reviews so the block is never half empty.
+ */
+export function relatedReviews(title: string, exclude: readonly string[], count = 2, maxLength = 340): Review[] {
+  const pool = REVIEWS.filter((r) => !exclude.includes(r.author) && r.text.length >= 60 && r.text.length <= maxLength && !r.text.includes("[our chauffeur]"));
+  const words = TOPICS.filter(([page]) => page.test(title)).map(([, review]) => review);
+  const score = (r: Review) => words.reduce((n, re) => n + (re.test(r.text) ? 1 : 0), 0);
+  return [...pool]
+    .map((r, i) => ({ r, i, s: score(r) }))
+    .sort((a, b) => b.s - a.s || a.r.text.length - b.r.text.length || a.i - b.i)
+    .slice(0, count)
+    .map(({ r }) => r);
+}

@@ -116,23 +116,23 @@ export default function ContactForm() {
         Send us a message
       </h2>
       <div className={styles.row}>
-        {wrap("name", "Name", <input {...control("name")} onChange={set("name")} className={styles.control} type="text" autoComplete="name" required />)}
+        {wrap("name", "Name", <input {...control("name")} onChange={set("name")} className={styles.control} type="text" autoComplete="name" placeholder="Your full name" required />)}
         {wrap(
           "email",
           "Email",
-          <input {...control("email")} onChange={set("email")} className={styles.control} type="email" autoComplete="email" inputMode="email" required />
+          <input {...control("email")} onChange={set("email")} className={styles.control} type="email" autoComplete="email" inputMode="email" placeholder="you@company.com" required />
         )}
       </div>
       {wrap(
         "phone",
         "Phone",
-        <input {...control("phone")} onChange={set("phone")} className={styles.control} type="tel" autoComplete="tel" inputMode="tel" />,
+        <input {...control("phone")} onChange={set("phone")} className={styles.control} type="tel" autoComplete="tel" inputMode="tel" placeholder="(202) 555-0123" />,
         true
       )}
       {wrap(
         "message",
         "Message",
-        <textarea {...control("message")} onChange={set("message")} rows={5} className={cn(styles.control, styles.textarea)} required />
+        <textarea {...control("message")} onChange={set("message")} rows={5} className={cn(styles.control, styles.textarea)} placeholder="How can we help? For an existing trip, include the date and reference." required />
       )}
       <div className={styles.footer}>
         <Button type="submit" variant="primary" size="lg" block disabled={status === "sending"} aria-disabled={status === "sending"}>

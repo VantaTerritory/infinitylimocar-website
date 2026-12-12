@@ -18,6 +18,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { DateInput, TimeSelect } from "./DateTimeInputs";
 import PlacesInput from "./PlacesInput";
+import { useTripPoints } from "./TripPoints";
 import styles from "./QuoteWidget.module.css";
 
 /**
@@ -46,11 +47,17 @@ export interface QuoteWidgetProps {
 const CHECKED = ["pickup", "dropoff", "pickup_date", "pickup_time"] as const;
 type Checked = (typeof CHECKED)[number];
 
+/** True when the numeric extra at `i` has no numeric partner on its row (odd one out). */
+function isLoneNumeric(extras: readonly WidgetExtraField[], i: number) {
+  const numeric = extras.filter((n) => EXTRA_INPUT[n].type === "number");
+  return numeric.length % 2 === 1 && numeric[numeric.length - 1] === extras[i];
+}
+
 const EXTRA_INPUT: Record<WidgetExtraField, { type: "text" | "number"; placeholder?: string; min?: number }> = {
   fbo_name: { type: "text", placeholder: "e.g. Signature, Jet Aviation" },
   tail_number: { type: "text", placeholder: "e.g. N123AB" },
-  hourly_duration: { type: "number", min: 1 },
-  passengers: { type: "number", min: 1 },
+  hourly_duration: { type: "number", placeholder: "e.g. 3", min: 1 },
+  passengers: { type: "number", placeholder: "e.g. 4", min: 1 },
 };
 
 /** Short labels for the compact widget (the full form keeps Fluent's). */
@@ -62,6 +69,7 @@ const EXTRA_LABEL: Partial<Record<WidgetExtraField, string>> = {
 export default function QuoteWidget({ variant = "home", preset = {}, tone = "dark", className }: QuoteWidgetProps) {
   const router = useRouter();
   const uid = useId();
+  const tripPoints = useTripPoints();
   const locked = variant === "page" && Boolean(preset.service_type);
   const [service, setService] = useState<QuoteServiceType>(preset.service_type ?? QUOTE_SERVICES[0].value);
   const [pending, setPending] = useState(false);
@@ -153,6 +161,7 @@ export default function QuoteWidget({ variant = "home", preset = {}, tone = "dar
                 aria-invalid={errors.pickup ? true : undefined}
                 aria-describedby={errors.pickup ? idOf("pickup-error") : undefined}
                 onValue={() => clearError("pickup")}
+                onPlace={tripPoints ? (p) => tripPoints.setPlace("pickup", p) : undefined}
                 listClassName={styles.placesList}
               />
             </label>
@@ -169,6 +178,7 @@ export default function QuoteWidget({ variant = "home", preset = {}, tone = "dar
                 aria-invalid={errors.dropoff ? true : undefined}
                 aria-describedby={errors.dropoff ? idOf("dropoff-error") : undefined}
                 onValue={() => clearError("dropoff")}
+                onPlace={tripPoints ? (p) => tripPoints.setPlace("dropoff", p) : undefined}
                 listClassName={styles.placesList}
               />
             </label>
@@ -210,8 +220,17 @@ export default function QuoteWidget({ variant = "home", preset = {}, tone = "dar
               />
             </label>
           </Cell>
-          {extras.map((n) => (
-            <label key={n} className={cn(styles.field, styles.extra)} htmlFor={idOf(n)}>
+          {extras.map((n, i) => (
+            <label
+              key={n}
+              className={cn(
+                styles.field,
+                styles.extra,
+                // A numeric extra left alone on its row takes the full width (no empty half).
+                EXTRA_INPUT[n].type === "number" && isLoneNumeric(extras, i) && styles.extraWide,
+              )}
+              htmlFor={idOf(n)}
+            >
               <span className={styles.label}>{EXTRA_LABEL[n] ?? QUOTE_FIELDS[n].label}</span>
               <input
                 id={idOf(n)}

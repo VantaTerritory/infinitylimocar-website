@@ -17,15 +17,22 @@ const HERO = photo(
   { small: true }
 );
 
-const PROCESS = {
-  title: "How coordinated service works",
-  items: [
-    { title: "Share the itinerary", text: "Dates in local time, flights or trains, addresses, passengers, luggage and the vehicle you prefer." },
-    { title: "We match a local provider", text: "Each segment goes to a vetted affiliate with the right vehicle class and local licensing." },
-    { title: "Confirm and stay in touch", text: "You get the confirmation and the chauffeur's details before travel; changes go through our office." },
-  ],
-  note: "Outside Washington DC, Virginia and Maryland, vehicles and chauffeurs are provided by vetted affiliate operators; each segment is confirmed before travel.",
-} as const;
+/** Same steps everywhere; an airport page's first fragment is the flight, a city's the route. */
+function process(d: Destination): ServiceContent["process"] {
+  return {
+    title: "How coordinated service works",
+    items: [
+      {
+        title: "Share the itinerary",
+        kind: d.kind === "airport" ? "flight" : "route",
+        text: "Dates in local time, flights or trains, addresses, passengers, luggage and the vehicle you prefer.",
+      },
+      { title: "We match a local provider", kind: "segments", text: "Each segment goes to a vetted affiliate with the right vehicle class and local licensing." },
+      { title: "Confirm and stay in touch", kind: "review", text: "You get the confirmation and the chauffeur's details before travel; changes go through our office." },
+    ],
+    note: "Outside Washington DC, Virginia and Maryland, vehicles and chauffeurs are provided by vetted affiliate operators; each segment is confirmed before travel.",
+  };
+}
 
 function lead(d: Destination): string {
   if (d.kind === "airport") {
@@ -108,7 +115,7 @@ function build(d: Destination): ServiceContent {
             items: destinationRows((x) => x.region === d.region && x.slug !== d.slug),
           }
         : trips(d),
-    process: PROCESS,
+    process: process(d),
     related,
     faqTitle: `${d.label} Questions`,
     faq: faq(d),

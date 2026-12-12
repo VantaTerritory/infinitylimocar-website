@@ -44,9 +44,12 @@
   .solo .text {
     grid-column: 1 / -1;
   }
-  .solo .body:has(.p + .p) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
+  /* Without an aside: title left, paragraphs right, so the row is filled
+     (feedback 12 dic: title over a two-column body left the right side empty). */
+  .solo .text {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(32px, 5vw, 80px);
+    align-items: end;
   }
   .flip .text {
     grid-column: 7 / -1;

@@ -4,7 +4,34 @@ import type { ServiceContent } from "./types";
 
 const AIRPORT_VEHICLES = ["mercedes-benz-s-class", "luxury-suv", "mercedes-sprinter"] as const;
 
-/** Airports: hub + DCA, IAD, BWI, private aviation and Union Station. */
+/**
+ * Airports: hub + DCA, IAD, BWI, private aviation and Union Station.
+ *
+ * `terminals` and the layout FAQs use only facts published by the airports
+ * and the station (checked 12 Dec 2026). No gate counts: they change.
+ *  DCA: https://www.flyreagan.com/airport-overview (Terminal 1 "formerly
+ *       Terminal A", Terminal 2 "formerly Terminal B/C", connector, Metrorail)
+ *       https://www.flyreagan.com/travel-information/meeting-passengers
+ *       (suggested meeting location: baggage claim; T2 baggage claim one
+ *       level down from the garage/Metro walkways; T1 pickup at ground level)
+ *  IAD: https://www.flydulles.com/airport-overview (concourses A, B, C, D;
+ *       AeroTrain; mobile lounges serve concourses A and D)
+ *       https://www.flydulles.com/photos/aerotrain-system (Main Terminal
+ *       station, A/B and C stations)
+ *       https://www.flydulles.com/Customs (CBP-cleared passengers exit by the
+ *       International Arrivals area near Baggage Claim 15; precleared
+ *       passengers exit between claims 4 and 12 with domestic flights)
+ *  BWI: https://bwiairport.com/flying-with-us/baggage/ (carousels on the
+ *       terminal's lower level, reachable from each concourse, by the pickup lane)
+ *       https://bwiairport.com/frequently-asked-questions/ (concourses A/B, C,
+ *       D and E; Arrivals/Lower Level roadway for pickups)
+ *       https://bwiairport.com/wp-content/uploads/2024/02/2023_BWI_Community_Annual_Report_2.13.2024-sm.pdf
+ *       (Concourse E international baggage claim)
+ *  WAS: https://www.amtrak.com/content/amtrak/en-us/stations/was.html
+ *       (50 Massachusetts Avenue NE; pick up/drop off via the Massachusetts
+ *       Avenue exit; MARC, VRE, Metro connections)
+ *       https://www.unionstationdc.com/parking/ (address)
+ */
 export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
   "/airport-pick-and-drop-in-washington-dc": {
     archetype: "arrival",
@@ -12,6 +39,7 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
     hero: photo("infinity-limo-washington-dc-professional-chauffeur-service-0121.webp", "Infinity chauffeurs in dark suits beside a row of black Cadillac Escalades", { caption: "Infinity chauffeurs · Cadillac Escalade" }),
     quotePreset: { service_type: "Airport Transfer", airport_direction: "From Airport" },
     meetBoard: true,
+    placeMap: "hub",
     review: { author: "Jessica Teel", excerpt: "I have used Infinity Limo Car the past 3 years for airport transportation for my family of four. The service is phenomenal, from instant responses when you reach out via email or phone to all chauffeurs arriving early before their designated time." },
     lead:
       "Private airport car service to and from Reagan National, Dulles and BWI, with flight tracking, a chauffeur holding a name sign when you book meet & greet, and room for your luggage.",
@@ -59,6 +87,17 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
         FACT_OFFICE,
       ],
     },
+    placeMap: "DCA",
+    terminals: {
+      title: "Terminals & where we meet",
+      lead: "Reagan National has two terminals, connected inside. Your airline and flight decide which one.",
+      items: [
+        { title: "Terminal 2", text: "The main terminal, formerly Terminals B and C. Baggage claim is one level below the walkways to the garages and Metrorail." },
+        { title: "Terminal 1", text: "The historic terminal, formerly Terminal A, linked to Terminal 2. Curbside pickup there is at ground level." },
+        { title: "Meet & greet", text: "The chauffeur waits at baggage claim in your terminal, with a name sign." },
+        { title: "Curbside", text: "Following the pickup instructions in your confirmation." },
+      ],
+    },
     review: { author: "Larry Furrer", excerpt: "[Our chauffeur] was right on time to pick me up at Reagan. He was helpful with my bags. He quickly figured the fastest way to my destination." },
     lead:
       "Private car service to and from Ronald Reagan Washington National Airport, minutes from downtown, Capitol Hill, Arlington and Alexandria.",
@@ -89,6 +128,8 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
       { question: "Are early-morning and late-night DCA pickups available?", answer: "Yes. Service runs 24/7." },
       { question: "Do you track my flight?", answer: "Yes. The pickup time follows the actual arrival, early or delayed." },
       { question: "What vehicles are available at DCA?", answer: "Sedans, the Mercedes-Benz S-Class, luxury SUVs including the all-electric Cadillac Escalade IQL, Sprinters and larger group vehicles." },
+      { question: "Which terminal will I arrive at?", answer: "Terminal 1 or Terminal 2, depending on your airline and flight. Send the flight number and the pickup is planned at the right terminal." },
+      { question: "Can you pick me up at Terminal 1?", answer: "Yes. With meet & greet the chauffeur waits at Terminal 1 baggage claim; curbside pickup there is at ground level." },
       { question: "What affects the price of a DCA ride?", answer: "The vehicle, the distance to your pickup or drop-off, and any stops or wait time." },
     ],
   },
@@ -105,6 +146,17 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
         FACT_FLIGHT,
         { title: "We track the flight", text: "Domestic or international, the pickup follows the actual arrival and leaves time for customs and baggage." },
         FACT_OFFICE,
+      ],
+    },
+    placeMap: "IAD",
+    terminals: {
+      title: "Terminals & where we meet",
+      lead: "Dulles has one Main Terminal and midfield concourses. Every arrival ends in the Main Terminal, at baggage claim.",
+      items: [
+        { title: "Main Terminal", text: "Baggage claim and the arrivals hall, where the chauffeur waits." },
+        { title: "Concourses A, B, C and D", text: "The gates. The AeroTrain links the Main Terminal with the A, B and C gates; mobile lounges run to concourses A and D." },
+        { title: "International arrivals", text: "After U.S. Customs at Dulles, passengers exit by the International Arrivals area, near Baggage Claim 15. Precleared flights exit with domestic arrivals." },
+        { title: "Meet & greet", text: "In the arrivals hall with a name sign, at the exit that matches your flight." },
       ],
     },
     review: { author: "DANIEL PAULINO", excerpt: "Superb service. [Our chauffeur] arrived early and assisted with all of our family’s needs. The ride was smooth and transfer at Dulles was flawless." },
@@ -136,6 +188,8 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
       { question: "Do you track international flights?", answer: "Yes. Arrival timing is followed and the pickup accounts for customs and baggage." },
       { question: "Where do you take travelers from IAD?", answer: "Anywhere in the region: Tysons, Reston, Herndon, Ashburn, Loudoun County, Washington DC and Maryland." },
       { question: "Can a group arriving on different flights be coordinated?", answer: "Yes. Share each flight and we group pickups or assign separate vehicles." },
+      { question: "How do I get from the gate to the arrivals hall?", answer: "Dulles gates are in midfield concourses. The AeroTrain or a mobile lounge takes you to the Main Terminal, where baggage claim and the arrivals hall are." },
+      { question: "Where do international passengers come out at Dulles?", answer: "Passengers who clear U.S. Customs at Dulles exit by the International Arrivals area, near Baggage Claim 15. Flights precleared abroad exit with domestic arrivals. Send the flight and the chauffeur waits at the right exit." },
       { question: "How early should my IAD departure pickup be?", answer: "We plan backward from your flight time, origin and preferred airport arrival window, allowing for traffic." },
     ],
   },
@@ -152,6 +206,17 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
         FACT_FLIGHT,
         { title: "We track the flight", text: "The pickup follows the actual landing, which matters on the longer drives from BWI into DC and Virginia." },
         FACT_OFFICE,
+      ],
+    },
+    placeMap: "BWI",
+    terminals: {
+      title: "Terminals & where we meet",
+      lead: "BWI Marshall has one terminal with concourses A to E, so every arrival meets in the same baggage claim area.",
+      items: [
+        { title: "Concourses A to E", text: "The gates. International flights use Concourse E, with its own baggage claim." },
+        { title: "Baggage claim, lower level", text: "Carousels are on the terminal's lower level, reachable from every concourse and next to the pickup lane." },
+        { title: "Meet & greet", text: "At baggage claim with a name sign." },
+        { title: "Curbside", text: "On the Arrivals (lower level) roadway, following the pickup instructions in your confirmation." },
       ],
     },
     review: { author: "jack anderson", excerpt: "My driver was great. He was at the Dulles airport on time, and was clear in the pickup location instructions. He also dropped me off right at my vehicle at the BWI airport parking garage. Excellent service." },
@@ -183,6 +248,8 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
       { question: "Do you provide meet & greet at BWI?", answer: "Yes. The chauffeur meets you at baggage claim with a name sign, helps with luggage and walks you to the vehicle." },
       { question: "Do you track my flight?", answer: "Yes. Pickup time adjusts to early, delayed or on-time arrivals." },
       { question: "Can you handle both pickups and drop-offs?", answer: "Yes. Departures are timed from your flight; arrivals follow the flight." },
+      { question: "Where is baggage claim at BWI?", answer: "On the terminal's lower level, reachable from every concourse. With meet & greet, that's where the chauffeur waits." },
+      { question: "Do you serve international arrivals at BWI?", answer: "Yes. International flights use Concourse E. Send the flight and the pickup follows the actual arrival." },
       { question: "What affects the price of a BWI ride?", answer: "The vehicle, the distance between BWI and your address, and any stops or wait time." },
     ],
   },
@@ -240,6 +307,16 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
     archetype: "arrival",
     hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-union-station-0425.webp", "Black Mercedes-Benz Sprinter vans lined up at a city curb"),
     quotePreset: { service_type: "Point-to-Point", pickup: AIRPORT_PLACES.WAS },
+    placeMap: "WAS",
+    terminals: {
+      title: "The station & where we meet",
+      lead: "Washington Union Station is at 50 Massachusetts Avenue NE, north of the U.S. Capitol.",
+      items: [
+        { title: "Trains", text: "Amtrak, plus MARC and VRE commuter trains. Metro also stops at the station." },
+        { title: "Pick-up & drop-off", text: "Amtrak lists pick-up and drop-off by the Massachusetts Avenue exit." },
+        { title: "Where we meet", text: "The meeting point is in your confirmation, set from your train, party and bags." },
+      ],
+    },
     meetPoint: {
       code: "WAS",
       where: "Meeting point sent with your confirmation",
@@ -268,6 +345,8 @@ export const AIRPORTS_CONTENT: Record<string, ServiceContent> = {
     faq: [
       { question: "Can you guarantee pickup the moment the train arrives?", answer: "Arrival and readiness differ. Follow the confirmed meeting plan and contact the chauffeur once you've left the platform with your bags." },
       { question: "Can Union Station service connect to an airport?", answer: "Yes. Share the train and flight details so the transfer window is realistic." },
+      { question: "Where is Union Station?", answer: "50 Massachusetts Avenue NE, north of the U.S. Capitol on Capitol Hill." },
+      { question: "Which trains arrive at Union Station?", answer: "Amtrak, plus MARC and VRE commuter trains. Metro also stops at the station." },
       { question: "Should I book point-to-point or hourly?", answer: "Point-to-point for a direct transfer; hourly if the day continues with meetings or several stops." },
       { question: "Can a larger party be accommodated?", answer: "Yes. Tell us passengers and bags so we can assign an SUV, Sprinter or several vehicles." },
     ],
