@@ -66,6 +66,17 @@ export interface Photo {
   crop?: "top" | "center" | "bottom" | "left" | "right";
   /** Low-resolution source: shown framed at ≤ 480px, never bled (spec §6.4). */
   small?: boolean;
+  /** Legal attribution of a third-party photo (CC BY / BY-SA), shown small on
+   *  the hero. Public-domain / CC0 photos need none. */
+  credit?: PhotoCredit;
+}
+
+export interface PhotoCredit {
+  author: string;
+  /** Short license name, e.g. "CC BY-SA 4.0". */
+  license: string;
+  /** The photo's source page (author, license and file history). */
+  href: string;
 }
 
 export interface ServiceContent {

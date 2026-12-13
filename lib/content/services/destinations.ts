@@ -1,5 +1,5 @@
 import { DESTINATIONS, REGION_HUB, REGION_LABEL, destinationPath, type Destination } from "@/lib/data/destinations";
-import { photo } from "./shared";
+import { destinationPhoto } from "./destination-photos";
 import type { FaqItem, Item, ServiceContent } from "./types";
 
 /**
@@ -8,14 +8,10 @@ import type { FaqItem, Item, ServiceContent } from "./types";
  * frame is shared on purpose (how coordinated service works is the same in
  * every city); the place facts change per page.
  *
- * Photo: the worldwide hub's fleet photo, framed small. It shows Infinity's
- * own cars and no place, so it never suggests an office or fleet abroad.
+ * Photo: a real, licensed photo of the place (destination-photos.ts); airports
+ * show the city they serve. Places only, never cars, so no page suggests an
+ * office or a fleet of our own abroad.
  */
-const HERO = photo(
-  "infinity-limo-washington-dc-luxury-vehicle-fleet-0667.webp",
-  "Black Mercedes-Benz S-Class, Cadillac Escalade and Mercedes-Benz EQ SUV parked in a row under trees",
-  { small: true }
-);
 
 /** Same steps everywhere; an airport page's first fragment is the flight, a city's the route. */
 function process(d: Destination): ServiceContent["process"] {
@@ -104,7 +100,7 @@ function build(d: Destination): ServiceContent {
   return {
     archetype: "index",
     eyebrow: `${REGION_LABEL[d.region]} · Through vetted affiliates`,
-    hero: HERO,
+    hero: destinationPhoto(d.slug),
     quotePreset: { service_type: "Point-to-Point" },
     lead: lead(d),
     intro: intro(d),
