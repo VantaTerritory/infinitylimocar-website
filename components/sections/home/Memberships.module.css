@@ -180,6 +180,19 @@
   }
 }
 @media (min-width: 1100px) {
+  /* Desktop: larger marks, and the gap grows with the viewport so one copy
+     of the row (6 logos ≈ 820px at 80px tall + 6 gaps) spans the full width:
+     the same logo never shows twice on screen. */
+  .loop {
+    --gap: max(72px, calc((100vw - 800px) / 6));
+  }
+  .logo {
+    height: 88px;
+  }
+  .logoImg {
+    height: 80px;
+    max-width: 240px;
+  }
   .top {
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     align-items: center;

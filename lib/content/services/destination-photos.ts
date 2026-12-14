@@ -7,8 +7,8 @@ import type { Photo } from "./types";
  * modification allowed (CC0, CC BY, CC BY-SA; no NC / ND). Converted to black
  * and white in the file, like the site's other heroes.
  *
- * CC BY / BY-SA require attribution: those carry a `credit`, rendered small on
- * the hero (ServiceHero). CC0 photos need none; their source is kept here.
+ * CC BY / BY-SA require attribution: those carry a `credit`, kept as the image
+ * title on the hero (ServiceHero). CC0 photos need none; source kept here.
  * Airports show the city they serve; country and region hubs an iconic city.
  *
  * Media in /public is cached for 30 days without hashing: a replaced photo

@@ -186,7 +186,7 @@ export default function QuoteWidget({ variant = "home", preset = {}, tone = "dar
           <Cell error={errors.pickup_date} errorId={idOf("pickup_date-error")}>
             <label className={styles.field} htmlFor={idOf("pickup_date")}>
               <span className={styles.label}>
-                Pickup date <span className={styles.hint}>(MM/DD/YYYY)</span>
+                Pickup date
               </span>
               <DateInput
                 id={idOf("pickup_date")}
@@ -205,7 +205,7 @@ export default function QuoteWidget({ variant = "home", preset = {}, tone = "dar
           <Cell error={errors.pickup_time} errorId={idOf("pickup_time-error")}>
             <label className={styles.field} htmlFor={idOf("pickup_time")}>
               <span className={styles.label}>
-                Pickup time <span className={styles.hint}>(DC time)</span>
+                Pickup time <span className="srOnly">(Washington, DC time)</span>
               </span>
               <TimeSelect
                 id={idOf("pickup_time")}

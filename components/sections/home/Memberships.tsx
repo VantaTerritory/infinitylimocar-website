@@ -63,7 +63,7 @@ export default function Memberships() {
                       alt={`${m.name} (opens in a new tab)`}
                       width={m.logo!.width}
                       height={m.logo!.height}
-                      sizes="200px"
+                      sizes="(min-width: 1100px) 240px, 200px"
                       className={styles.logoImg}
                     />
                   </a>

@@ -76,6 +76,7 @@ export default function ServiceHero({
           <Image
             src={photo.src}
             alt={photo.alt}
+            title={photo.credit ? `Photo: ${photo.credit.author}, ${photo.credit.license}` : undefined}
             fill
             preload
             loading="eager"
@@ -84,14 +85,6 @@ export default function ServiceHero({
             data-parallax="top"
           />
         </div>
-        {photo.credit && !framed ? (
-          <figcaption className={styles.credit}>
-            <a href={photo.credit.href} target="_blank" rel="noopener noreferrer">
-              Photo: {photo.credit.author}, {photo.credit.license}
-              <span className="srOnly"> (opens in a new tab)</span>
-            </a>
-          </figcaption>
-        ) : null}
       </figure>
 
       <div className={cn("container", styles.inner)}>

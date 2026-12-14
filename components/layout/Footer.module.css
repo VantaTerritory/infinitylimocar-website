@@ -161,32 +161,12 @@
   }
 }
 
-/* ─── Credentials: one raised rounded panel ─── */
-.trust {
-  display: grid;
-  gap: 6px;
-  margin-top: clamp(32px, 4vw, 48px);
-  padding: 16px 20px;
-  border: 1px solid var(--border-on-dark);
-  border-radius: var(--radius-card);
-  background: var(--surface-dark-raised);
-  font-size: 12px;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-on-dark-muted);
-}
-.trustLabel {
-  margin-right: 6px;
-  font-weight: 600;
-  color: var(--accent-on-dark);
-}
-
 .legal {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-top: 20px;
+  margin-top: clamp(32px, 4vw, 48px);
   font-size: 12px;
   color: var(--text-on-dark-muted);
 }

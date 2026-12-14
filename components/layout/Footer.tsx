@@ -11,11 +11,11 @@ import styles from "./Footer.module.css";
 /**
  * Footer band (home v3): onyx, full width. Brand + address, sitemap columns,
  * and a contact column (phone / email rows, review and social icons, and a
- * small gold quote card hidden on the quote flow itself). Then credentials and memberships in text
- * (official logo files pending) and the legal line.
+ * small gold quote card hidden on the quote flow itself). Then the legal line
+ * (credentials and memberships live in the page sections, not here).
  */
 export default function Footer() {
-  const { address, phone, email, credentials, memberships } = siteConfig;
+  const { address, phone, email } = siteConfig;
   return (
     <footer className={styles.footer} data-tone="onyx">
       <div className="container">
@@ -77,15 +77,6 @@ export default function Footer() {
               </Link>
             </FooterCta>
           </div>
-        </div>
-
-        <div className={styles.trust}>
-          <p>
-            <span className={styles.trustLabel}>Operating authority</span> {credentials.list.join(" · ")}
-          </p>
-          <p>
-            <span className={styles.trustLabel}>Member of</span> {memberships.map((m) => m.short).join(" · ")}
-          </p>
         </div>
 
         <div className={styles.legal}>

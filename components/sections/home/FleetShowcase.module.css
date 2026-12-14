@@ -35,6 +35,10 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  /* Mobile: cards rest on the same left gutter as the text. The infinite
+     loop keeps copies to the left, so only the snap offset moves (no padding,
+     which would skew the per-copy width used to recentre). */
+  scroll-padding-inline-start: var(--gutter);
   scrollbar-width: none;
 }
 .rail::-webkit-scrollbar {
@@ -222,6 +226,7 @@
 @media (min-width: 700px) {
   .rail {
     grid-auto-columns: clamp(280px, 40vw, 340px);
+    scroll-padding-inline-start: 0;
   }
 }
 @media (min-width: 900px) {

@@ -391,13 +391,6 @@
   gap: 6px;
   min-width: 0;
 }
-.hint {
-  font-weight: 500;
-  color: var(--text-on-light-muted);
-}
-.page.dark .hint {
-  color: var(--text-on-dark-muted);
-}
 
 /* Errors: oxblood ring; focus keeps the gold ring on top. Placed last and
    one class stronger than the variant field rules. */
@@ -412,13 +405,6 @@
 .page .invalid .field input:focus,
 .page .invalid .field select:focus {
   box-shadow: inset 0 0 0 2px var(--color-gold-deep);
-}
-/* Mobile: date and time sit side by side; the hint takes its own line in
-   both so the two controls stay aligned. */
-@media (max-width: 699px) {
-  .hint {
-    display: block;
-  }
 }
 
 /* Places suggestions: the input sits inside the padded field, so the panel
