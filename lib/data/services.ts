@@ -19,7 +19,7 @@
  * Sports has no page of its own: on the live WordPress the Commanders/Ravens
  * landing IS /event-transportation-washington-dc/ (checked 4-dec-2026).
  *
- * `featured`: spans two columns on desktop (one per grid). Photos: real
+ * `featured`: spans two columns on desktop (Wine tours and Proms: 3 + 3 + 3 + 3 slots). Photos: real
  * session photos only.
  */
 export interface ServiceCard {
@@ -82,6 +82,24 @@ export const SERVICE_CARDS: readonly ServiceCard[] = [
     fact: "Arrivals and waits timed with your planner",
     href: "/wedding-transportation-in-washington-dc",
     photo: { src: `${S}infinity-limo-washington-dc-professional-chauffeur-service-0798.webp`, alt: "Bride and groom walking toward a black SUV" },
+  },
+  // Feedback 17-dec: Quinceañeras and Proms. Provisional vehicle-only photos
+  // (no people): the client has not sent quince/prom photos yet. Quinceañeras
+  // has no landing of its own: the card opens the quote with the event set.
+  {
+    name: "Quinceañeras",
+    fact: "The arrival, the family and the guests, on one timeline",
+    href: "/get-a-quote?service_type=Meetings%20%26%20Events&event_details=Quincea%C3%B1era",
+    photo: { src: `${S}stretch-limo-mkt-interior-infinity-limo-car.webp`, alt: "Stretch limousine cabin with leather seating and a lit bar", className: "bw" },
+  },
+  {
+    name: "Proms",
+    fact: "Stretch limousines, SUVs and Sprinters, with a clear plan for parents",
+    href: "/prom-services-in-washington-dc",
+    // Double-width slot (second featured card, last row). Not the white jet-door
+    // stretch: it shows another operator's sign (Skyhawk Limousine).
+    photo: { src: `${S}stretch-limo-mkt-exterior-infinity-limo-car.webp`, alt: "Black Lincoln stretch limousine in profile", className: "bw" },
+    featured: true,
   },
 ];
 

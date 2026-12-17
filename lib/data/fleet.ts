@@ -96,7 +96,7 @@ export const FLEET: Vehicle[] = [
     passengers: "2–14",
     bags: "12",
     text: "Teams, families and wedding parties that need to arrive together, bags included.",
-    image: "/images/photos/session/infinity-limo-washington-dc-sprinter-van-transportation-exterior-0527.webp",
+    image: "/images/photos/session/infinity-limo-washington-dc-sprinter-van-transportation-exterior-0137.webp",
     quoteCategory: "Sprinter Van",
   },
   {

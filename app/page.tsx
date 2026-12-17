@@ -6,6 +6,7 @@ import Hero from "@/components/sections/home/Hero";
 import HomeBooking from "@/components/sections/home/HomeBooking";
 import MeetPoints from "@/components/sections/home/MeetPoints";
 import ServiceIndex from "@/components/sections/home/ServiceIndex";
+import Worldwide from "@/components/sections/home/Worldwide";
 import Section from "@/components/ui/Section";
 import { SERVICE_CARDS } from "@/lib/data/services";
 import { pageMetadata } from "@/lib/seo/pages";
@@ -14,13 +15,15 @@ export const metadata = pageMetadata("/");
 
 /** Home v3: hero film → ivory sheet with the booking card and stats (notch
  *  badge), credentials card under the quote card (feedback 7 dic) → services (order: lib/data/services.ts) + areas → fleet cards →
- *  airports → chauffeurs → closing. */
+ *  airports → worldwide → chauffeurs → closing.
+ *  Section ids (#services, #locations, #fleet, #airports, #worldwide) are the
+ *  targets of the header items (feedback 17-dec). */
 export default function HomePage() {
   return (
     <main>
       <Hero />
       <HomeBooking />
-      <Section tone="quiet" aria-labelledby="services-title">
+      <Section id="services" tone="quiet" aria-labelledby="services-title">
         <ServiceIndex
           kicker="Our services"
           title="Where we drive you"
@@ -29,11 +32,14 @@ export default function HomePage() {
         />
         <AreaCards />
       </Section>
-      <Section tone="onyx" aria-labelledby="fleet-title">
+      <Section id="fleet" tone="onyx" aria-labelledby="fleet-title">
         <FleetShowcase />
       </Section>
-      <Section tone="oxblood" aria-labelledby="airports-title">
+      <Section id="airports" tone="oxblood" aria-labelledby="airports-title">
         <MeetPoints />
+      </Section>
+      <Section id="worldwide" tone="quiet" aria-labelledby="worldwide-title">
+        <Worldwide />
       </Section>
       <Section tone="ivory" aria-labelledby="chauffeurs-title">
         <Chauffeurs />

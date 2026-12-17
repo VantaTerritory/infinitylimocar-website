@@ -151,7 +151,7 @@ async function handle(body: Record<string, unknown>, submissionId: string, ip: s
     if (captcha.reason === "not_configured") console.error("[api/quote] reCAPTCHA keys missing in production: RECAPTCHA_SECRET_KEY / NEXT_PUBLIC_RECAPTCHA_SITE_KEY");
     return captcha.reason === "not_configured" || captcha.reason === "unavailable" ? fail(503, MSG.unavailable) : fail(403, MSG.verify);
   }
-  if (captcha.skipped) console.warn("[api/quote] reCAPTCHA bypassed (development, no keys)");
+  if (captcha.skipped) console.warn("[api/quote] reCAPTCHA off (no keys set)");
 
   // Honeypot: delivered to the office flagged (autofill can reach hidden
   // fields; a lost lead costs more than a spam email), no customer copy.

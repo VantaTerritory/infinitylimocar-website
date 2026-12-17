@@ -296,11 +296,12 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
 
   "/prom-services-in-washington-dc": {
     archetype: "occasion",
-    hero: photo("stretch-limo-escalade-jet-door-exterior.webp", "White stretch SUV limousine with its jet door open, parked by a brick building", { bw: true, caption: "Stretch SUV limousine · through a partner operator" }),
+    // Not the white jet-door stretch exterior: it shows another operator's sign (Skyhawk Limousine).
+    hero: photo("stretch-limo-mkt-exterior-infinity-limo-car.webp", "Black Lincoln stretch limousine in profile", { bw: true, caption: "Stretch limousine · through a partner operator" }),
     quotePreset: { service_type: "Meetings & Events", event_details: "Prom" },
     gallery: [
       photo("infinity-limo-luxury-suv-tall-0696.webp", "Black Lincoln Navigator, front view, on a tree-lined road"),
-      photo("stretch-limo-mkt-exterior-infinity-limo-car.webp", "Black Lincoln stretch limousine in profile", { bw: true, caption: "Stretch limousine · through a partner operator" }),
+      photo("stretch-limo-escalade-jet-door-interior-bar.webp", "Stretch SUV limousine cabin with a lit bar", { bw: true, caption: "Stretch SUV limousine · through a partner operator" }),
       photo("stretch-limo-mkt-interior-infinity-limo-car.webp", "Stretch limousine interior with long side bench seating", { bw: true }),
     ],
     lead:

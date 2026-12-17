@@ -43,7 +43,7 @@ Responses (`Cache-Control: no-store`):
 | 413 / 415 | `{ ok: false, message }` | Body too large / not JSON. |
 | 429 | `{ ok: false, message }` | More than 6 valid new submissions per IP in 10 min. |
 | 502 | `{ ok: false, message }` | Resend refused or failed the office email. |
-| 503 | `{ ok: false, message }` | Production without reCAPTCHA keys or without email env (fails closed), or Google siteverify unreachable. |
+| 503 | `{ ok: false, message }` | Production without email env, or with only ONE of the two reCAPTCHA keys (fails closed), or Google siteverify unreachable. |
 
 Server rules:
 
@@ -57,8 +57,8 @@ Server rules:
 
 Emails:
 
-- **Office** (`QUOTE_TO_EMAIL`): subject `Quote request ILC-…: <service> · <date time> · <name>`, all review sections, `Reply-To` = customer.
-- **Customer**: "We received your quote request (ILC-…)", trip summary (no contact block), next steps, "not a confirmed reservation", office phone. `Reply-To` = `QUOTE_REPLY_TO_EMAIL` or the first office address.
+- **Office** (`QUOTE_TO_EMAIL`): subject `New Quote Request | ILC-… | <name>` (same pattern as WP form 4), all review sections, `Reply-To` = customer.
+- **Customer**: "Your Quote Request | ILC-… | Infinity Limo Car", trip summary (no contact block), next steps, "not a confirmed reservation", office phone. `Reply-To` = `QUOTE_REPLY_TO_EMAIL` or the first office address.
 
 ## dataLayer events (for the performance team / GTM)
 
@@ -111,7 +111,8 @@ Evidence (Playwright, local, 4-dec-2026): exactly one `quote_review_viewed` and 
 Behaviour without keys:
 
 - Development (`NODE_ENV !== "production"`): no reCAPTCHA secret → explicit bypass (logged); no `RESEND_API_KEY` → dry run (logged, nothing mailed, `delivered: false`). The flow reaches `/thank-you/`.
-- Production: missing reCAPTCHA keys or any email variable → `503` and the form shows "Your request was not sent… call 703-310-6160". Fails closed on purpose.
+- reCAPTCHA is **off when neither key is set** (dev and prod; decision 17-dec-2026: launch without it, like the WordPress form). Honeypot and rate limit still apply. Only one key set in production → `503`.
+- Production: any missing email variable → `503` and the form shows "Your request was not sent… call 703-310-6160". Fails closed on purpose.
 
 ## reCAPTCHA: v3, why and how
 

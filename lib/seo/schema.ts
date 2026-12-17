@@ -50,7 +50,7 @@ export function organizationJsonLd() {
       { "@type": "ContactPoint", contactType: "customer service", telephone: tollFree.tel, contactOption: "TollFree", areaServed: "US" },
     ],
     areaServed: AREAS_SERVED,
-    sameAs: [social.facebook, social.instagram, social.x, social.pinterest, reviews.google, reviews.yelp, reviews.tripadvisor],
+    sameAs: [social.facebook, social.instagram, social.x, social.pinterest, social.youtube, social.tiktok, reviews.google, reviews.yelp, reviews.tripadvisor].filter(Boolean),
   };
 }
 

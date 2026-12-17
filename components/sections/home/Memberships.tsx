@@ -57,16 +57,18 @@ export default function Memberships() {
             >
               {LOGOS.map((m) => (
                 <li key={m.short}>
-                  <a href={m.href} target="_blank" rel="noopener noreferrer" className={styles.logo} title={m.name}>
+                  {/* No external link on the home (feedback 17-dec: keep visitors on the
+                      site); the verifiable listings live on /memberships-affiliations. */}
+                  <span className={styles.logo} title={m.name}>
                     <Image
                       src={m.logo!.src}
-                      alt={`${m.name} (opens in a new tab)`}
+                      alt={m.name}
                       width={m.logo!.width}
                       height={m.logo!.height}
                       sizes="(min-width: 1100px) 240px, 200px"
                       className={styles.logoImg}
                     />
-                  </a>
+                  </span>
                 </li>
               ))}
             </ul>

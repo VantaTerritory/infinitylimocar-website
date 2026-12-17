@@ -1,0 +1,176 @@
+.layout {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 48px);
+}
+.head {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.title {
+  max-width: 16ch;
+  font-weight: var(--weight-compact);
+  letter-spacing: var(--tracking-compact);
+  line-height: 1.06;
+}
+.lead {
+  max-width: 46ch;
+  font-size: var(--type-lead);
+  color: var(--text-on-light-muted);
+}
+.cta {
+  margin-top: 6px;
+}
+
+.body {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+/* ─── Map (decorative) ─── */
+.map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.land {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.routeLine {
+  fill: none;
+  stroke: var(--color-gold-deep);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+/* A short dash travels each route, DC → city. */
+.routeFlight {
+  fill: none;
+  stroke: var(--color-gold-deep);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 6 94;
+  stroke-dashoffset: 100;
+  animation: flight 3.6s linear infinite;
+}
+.route:nth-child(3n) .routeFlight {
+  animation-delay: -1.2s;
+}
+.route:nth-child(3n + 1) .routeFlight {
+  animation-delay: -2.4s;
+}
+@keyframes flight {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.city {
+  fill: var(--color-gold-deep);
+  stroke: var(--surface-light);
+  stroke-width: 1.5;
+}
+.cityLabel,
+.hubLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text-on-light-muted);
+  paint-order: stroke;
+  stroke: var(--surface-light);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.hubLabel {
+  fill: var(--text-on-light);
+}
+.hub {
+  fill: var(--color-onyx);
+  stroke: var(--color-gold);
+  stroke-width: 2.5;
+}
+.hubPulse {
+  fill: none;
+  stroke: var(--color-gold-deep);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub 2.4s var(--ease-out) infinite;
+}
+@keyframes hub {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routeFlight,
+  .hubPulse {
+    animation: none;
+  }
+  .routeFlight {
+    display: none;
+  }
+}
+
+/* ─── Regions ─── */
+.regions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(16px, 2vw, 32px);
+  border-top: 1px solid var(--border-on-light);
+  padding-top: clamp(20px, 2.4vw, 32px);
+}
+.region {
+  min-width: 0;
+}
+.regionTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: var(--type-dispatch);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.regionTitle a {
+  color: var(--text-on-light);
+  text-decoration: none;
+}
+.regionTitle a:hover {
+  color: var(--accent-on-light);
+}
+.places {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.places a {
+  color: var(--text-on-light-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+.places a:hover {
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .regions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+  .regions {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

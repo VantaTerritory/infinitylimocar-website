@@ -218,8 +218,15 @@ export const SHARE_IMAGE = {
   alt: "Infinity Limo Car fleet in the Washington DC area: Lincoln Navigator and executive sedans",
 };
 
+export interface ShareImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 /** Metadata for a registered route: `export const metadata = pageMetadata("/fleet")`. */
-export function pageMetadata(path: string): Metadata {
+export function pageMetadata(path: string, image: ShareImage = SHARE_IMAGE): Metadata {
   const page = getPage(path);
   return {
     title: page.title,
@@ -233,13 +240,13 @@ export function pageMetadata(path: string): Metadata {
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: [SHARE_IMAGE.url],
+      images: [image.url],
     },
   };
 }

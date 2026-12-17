@@ -4,8 +4,8 @@
    Page-level SEO (titles/descriptions) lives in lib/seo/pages.ts.
    ============================================================ */
 
-/** One review figure across the site: Google, checked 27-nov-2026. */
-const GOOGLE_REVIEWS = { rating: "5.0", count: 297 } as const;
+/** One review figure across the site: Google, checked 17-dec-2026 (Places API). */
+const GOOGLE_REVIEWS = { rating: "5.0", count: 299 } as const;
 
 export const siteConfig = {
   name: "Infinity Limo Car",
@@ -69,6 +69,12 @@ export const siteConfig = {
     { short: "VLA", label: "Virginia Limousine Association", logo: "/images/memberships/vla.webp", width: 202, height: 200, href: "https://virginialimousineassociation.org/" },
     { short: "MLA", label: "Maryland Livery Association", logo: "/images/memberships/mla.webp", width: 206, height: 200, href: "https://marylandliveryassociation.org/" },
     { short: "PAX", label: "PAX Chauffeur Training", logo: "/images/memberships/pax.svg", width: 221, height: 221, href: "https://paxtraining.com/" },
+    // Feedback 17-dec. Official files from hawdc.com and dcwaca.org (largest
+    // published: HAWDC 200 px, no vector). BBB is not here on purpose: Infinity
+    // is rated A+ but NOT BBB Accredited, and BBB only lets accredited
+    // businesses use its seal/name as a mark (bbb.org/hyperlinking).
+    { short: "HAWDC", label: "Hotel Association of Washington, DC", logo: "/images/memberships/hawdc.webp", width: 200, height: 200, href: "https://hawdc.com/about-us/allied-members/" },
+    { short: "WACA", label: "Washington Area Concierge Association", logo: "/images/memberships/waca.webp", width: 200, height: 200, href: "https://www.dcwaca.org/" },
   ],
 
   // Operating authority (Intake, question 1.2). MWAA: no permit number given
@@ -103,9 +109,11 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/infinitylimocar",
     pinterest: "https://www.pinterest.com/infinitylimocar/",
     x: "https://x.com/infinitylimocar",
-    // Pending from client: TikTok and YouTube URLs. The icon shows once set.
+    // TikTok pending from the client (no @infinitylimocar account exists).
+    // The icon shows once set. YouTube checked 17-dec-2026 (channel lists the
+    // office phone and infinitylimocar.com).
     tiktok: "",
-    youtube: "",
+    youtube: "https://www.youtube.com/@infinitylimocar",
     // Main business line on WhatsApp. Confirm the number is on WhatsApp.
     whatsapp: "https://wa.me/17033106160",
   },

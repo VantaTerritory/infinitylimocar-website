@@ -55,10 +55,10 @@
   align-items: center;
 }
 
-.logoDesktop {
-  display: none;
+.logo {
+  display: block;
   width: auto;
-  height: 52px;
+  height: 42px;
 }
 
 /* ─── Menu ─── */
@@ -112,8 +112,31 @@
   background: var(--color-gold);
   color: var(--color-onyx);
 }
-.caret {
+/* Item with a menu: link to its section + caret button that opens the panel. */
+.itemSplit {
+  gap: 0;
+  padding-inline: 0;
+}
+.itemLink {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 14px;
+  padding-right: 4px;
+  border-radius: var(--radius-pill);
+  color: inherit;
+}
+.caretBtn {
+  display: inline-grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 12px 0 2px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
   font-size: 9px;
+  cursor: pointer;
 }
 
 /* ─── Right side ─── */
@@ -323,6 +346,34 @@
   text-align: left;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
+/* Mobile row: the label navigates, the chevron opens the group. */
+.sheetRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sheetRow .sheetTrigger {
+  flex: 1;
+}
+.sheetToggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+}
+.sheetToggle:hover,
+.sheetToggle[aria-expanded="true"] {
+  background: rgba(243, 238, 228, 0.06);
+}
+.sheetToggle:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
 .sheetTrigger:hover,
 .sheetTrigger[aria-expanded="true"] {
   background: rgba(243, 238, 228, 0.06);
@@ -403,11 +454,8 @@
 }
 
 @media (min-width: 1100px) {
-  .logoDesktop {
-    display: block;
-  }
-  .logoMobile {
-    display: none;
+  .logo {
+    height: 46px;
   }
   .menu,
   .phone,

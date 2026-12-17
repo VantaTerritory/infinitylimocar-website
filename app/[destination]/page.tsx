@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import ServicePage from "@/components/sections/service/ServicePage";
 import { DESTINATIONS, findDestination } from "@/lib/data/destinations";
+import { destinationShareImage } from "@/lib/content/services/destination-photos";
 import { pageMetadata } from "@/lib/seo/pages";
 
 /**
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/[destination]">) {
   const { destination } = await props.params;
-  return findDestination(destination) ? pageMetadata(`/${destination}`) : {};
+  return findDestination(destination) ? pageMetadata(`/${destination}`, destinationShareImage(destination)) : {};
 }
 
 export default async function Page(props: PageProps<"/[destination]">) {

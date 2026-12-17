@@ -148,3 +148,15 @@ export function destinationPhoto(slug: string): Photo {
     ...(p.author && p.license ? { credit: { author: p.author, license: p.license, href: p.source } } : {}),
   };
 }
+
+/** Share image (og:image) of a destination page: its own place photo, cut to
+ *  1200×630 JPG in public/images/og/places/ (same base name as the hero). The
+ *  site default shows the DC fleet, wrong for Miami or Paris (feedback 17-dec).
+ *  Regenerate with ffmpeg when a hero photo changes:
+ *  scale=1200:-2,crop=1200:630 on the hero webp. */
+export function destinationShareImage(slug: string) {
+  const key = BY_SLUG[slug];
+  if (!key) throw new Error(`destination-photos: no place photo for "${slug}"`);
+  const p = PLACES[key];
+  return { url: `/images/og/places/${p.file.replace(/\.webp$/, ".jpg")}`, width: 1200, height: 630, alt: p.alt };
+}

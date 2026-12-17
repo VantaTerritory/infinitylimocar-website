@@ -68,15 +68,15 @@ export const CHILD_SEATS = ["None", "1", "2", "3", "More (describe below)"] as c
 const LEGACY_VEHICLE_VALUES: Record<string, string> = { Sedan: "Executive Sedan", SUV: "Executive SUV" };
 
 export const QUOTE_VEHICLES = [
-  { value: "Executive Sedan", models: "Continental · S90 · Nautilus", passengers: "Up to 2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "Executive SUV", models: "Expedition · Suburban · Yukon", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
+  { value: "Executive Sedan", models: "Continental · S90 · Nautilus or similar", passengers: "Up to 2 passengers", bags: "1 checked + 1 carry-on" },
+  { value: "Executive SUV", models: "Expedition · Suburban · Yukon or similar", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
   { value: "Mercedes S-Class", models: "Mercedes-Benz S-Class", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "Luxury SUV", models: "Navigator · Escalade · Escalade IQL", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
+  { value: "Luxury SUV", models: "Navigator · Escalade · Escalade IQL or similar", passengers: "5 passengers", bags: "3 checked + 3 carry-on" },
   { value: "Sprinter Van", models: "Mercedes-Benz Sprinter", passengers: "14 passengers", bags: "Up to 14 bags total" },
-  { value: "Mercedes-Maybach", models: "Through a partner operator", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
-  { value: "Stretch Limo", models: "Through partner operators", passengers: "8 to 14 passengers", bags: "Configuration dependent" },
-  { value: "Minibus", models: "Through partner operators", passengers: "22 to 38 passengers", bags: "Luggage depends on configuration" },
-  { value: "Motorcoach", models: "Through partner operators", passengers: "55 passengers", bags: "Up to 55 standard suitcases" },
+  { value: "Mercedes-Maybach", models: "", passengers: "2 passengers", bags: "1 checked + 1 carry-on" },
+  { value: "Stretch Limo", models: "", passengers: "8 to 14 passengers", bags: "Configuration dependent" },
+  { value: "Minibus", models: "", passengers: "22 to 38 passengers", bags: "Luggage depends on configuration" },
+  { value: "Motorcoach", models: "", passengers: "55 passengers", bags: "Up to 55 standard suitcases" },
 ] as const;
 
 // ─── Steps ───────────────────────────────────────────────────

@@ -286,3 +286,9 @@ button {
 :target {
   scroll-margin-top: calc(var(--nav-h) + 32px);
 }
+/* Header items land on home sections (#services, #worldwide…) through client
+   navigation, where :target does not update: clear the fixed bar anyway. */
+main > section[id],
+#locations {
+  scroll-margin-top: var(--nav-h);
+}

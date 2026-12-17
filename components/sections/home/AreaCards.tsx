@@ -23,7 +23,7 @@ const AREAS = [
  */
 export default function AreaCards() {
   return (
-    <div className={styles.wrap}>
+    <div id="locations" className={styles.wrap}>
       <Heading level="h3" as="h3" id="areas-title" className={styles.title}>
         Main service areas
       </Heading>

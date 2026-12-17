@@ -27,6 +27,10 @@ const link = (path: string): NavLink => {
 
 
 /**
+ * Top items land on their home section (#services, #airports, #locations,
+ * #worldwide, #fleet; feedback 17-dec); About opens the About page. The hub
+ * pages stay one click away as the first column title of each mega panel.
+ *
  * Header menu = the mega menu of the client's redesign
  * (infinitylimocarnewwebsite.kinsta.cloud), same items, groups and URLs.
  * U.S., Canada and worldwide destinations are built from
@@ -37,7 +41,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/", columns: [] },
   {
     label: "Services",
-    href: "/services",
+    href: "/#services",
     columns: [
       {
         title: { label: "Services Overview", href: "/services" },
@@ -76,7 +80,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Airports",
-    href: "/airport-pick-and-drop-in-washington-dc",
+    href: "/#airports",
     columns: [
       {
         title: { label: "Washington DC Airports", href: "/airport-pick-and-drop-in-washington-dc" },
@@ -127,7 +131,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Locations",
-    href: "/areas",
+    href: "/#locations",
     columns: [
       {
         title: { label: "Washington DC & DMV", href: "/areas" },
@@ -166,7 +170,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Worldwide",
-    href: "/nationwide-worldwide-chauffeured-transportation",
+    href: "/#worldwide",
     columns: [
       {
         title: { label: "Europe", href: "/europe-private-driver-chauffeur-planning" },
@@ -204,7 +208,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Fleet",
-    href: "/fleet",
+    href: "/#fleet",
     columns: [
       {
         title: { label: "Fleet Overview", href: "/fleet" },

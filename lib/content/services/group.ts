@@ -55,7 +55,7 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
 
   "/hotel-event-shuttle-service": {
     archetype: "business",
-    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-exterior-0335.webp", "Black Mercedes-Benz Sprinter passenger van, front three-quarter view, in a lot"),
+    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-union-station-0425.webp", "Black Mercedes-Benz Sprinter vans lined up at a hotel entrance near Union Station"),
     quotePreset: { service_type: "Group Transportation" },
     lead:
       "Scheduled shuttle loops between hotels, venues and receptions, with clear departure times and pickup points for every guest.",
@@ -94,7 +94,7 @@ export const GROUP_CONTENT: Record<string, ServiceContent> = {
 
   "/shuttle-service-and-contract-services-in-washington-dc": {
     archetype: "business",
-    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-exterior-0527.webp", "Black Mercedes-Benz Sprinter van, front three-quarter view, in a vehicle lot"),
+    hero: photo("infinity-limo-washington-dc-sprinter-van-transportation-exterior-0079.webp", "Black Mercedes-Benz Sprinter van in profile"),
     quotePreset: { service_type: "Group Transportation" },
     lead:
       "Ongoing shuttle and contract transportation for companies, hotels, campuses and organizations that need reliable service on a recurring schedule.",

@@ -17,13 +17,19 @@ interface SiteVerify {
 
 /**
  * reCAPTCHA v3 check against Google's siteverify endpoint.
- * - Production without keys: fails closed (`not_configured`).
- * - Development without the secret: explicit bypass (`skipped: true`).
+ * - No keys at all (dev or prod): off, explicit bypass (`skipped: true`).
+ * - Only one of the two keys in production: fails closed (`not_configured`).
  * - Google unreachable / timeout: `unavailable` (fails closed as well).
  */
 export async function verifyRecaptcha(token: string): Promise<CaptchaResult> {
   const secret = recaptchaSecret();
-  if (!secret || !recaptchaSiteKey()) {
+  const siteKey = recaptchaSiteKey();
+  // No keys at all: reCAPTCHA is off (17-dec decision: launch without it, like
+  // the WordPress form, which had 0 spam; the honeypot and the per-IP rate
+  // limit still apply). Only ONE of the two set is a misconfiguration: fail
+  // closed in production so a half-configured key never silently disables it.
+  if (!secret && !siteKey) return { ok: true, skipped: true };
+  if (!secret || !siteKey) {
     if (!isProduction()) return { ok: true, skipped: true };
     return { ok: false, reason: "not_configured" };
   }

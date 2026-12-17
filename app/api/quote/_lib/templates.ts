@@ -1,4 +1,10 @@
-import { displayWhen, reviewSections, type QuoteValues, type ReviewSection } from "@/lib/data/quote";
+import {
+  CONTACT_CONSENT_TEXT,
+  SERVICE_TIME_ZONE,
+  reviewSections,
+  type QuoteValues,
+  type ReviewSection,
+} from "@/lib/data/quote";
 import { siteConfig } from "@/lib/site-config";
 
 /** Subject lines and the two email bodies (office notification, customer
@@ -38,12 +44,37 @@ export interface Meta {
   suspect: boolean;
 }
 
+/** "2026-12-17T20:04:00.000Z" → "Thu, Dec 17, 2026, 3:04 PM EST" (office wall clock). */
+function receivedEastern(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: SERVICE_TIME_ZONE,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(date);
+}
+
+/** Office copy: every review section plus the consent the customer ticked
+ *  (required, so always present on an accepted request), so the office keeps
+ *  a record of it as it did with the WordPress form submission. */
 export function officeEmail(v: QuoteValues, meta: Meta) {
-  const sections = reviewSections(v);
-  const subject = header(
-    `${meta.suspect ? "[Possible spam] " : ""}Quote request ${meta.reference}: ${v.service_type} · ${displayWhen(v.pickup_date, v.pickup_time)} · ${fullName(v)}`
+  const sections = reviewSections(v).map((s) =>
+    s.title === "Contact" && v.contact_consent === "Yes"
+      ? { ...s, rows: [...s.rows, ["Contact consent", CONTACT_CONSENT_TEXT] as [string, string]] }
+      : s
   );
-  const footer = `Reference ${meta.reference} · received ${meta.receivedAt} · ${siteConfig.url}/get-a-quote/`;
+  const subject = header(
+    // Same pattern as the WordPress form 4 notification ("V2 — Admin Quote
+    // Request", read 17-dec-2026), so the office's inbox rules keep working.
+    `${meta.suspect ? "[Possible spam] " : ""}New Quote Request | ${meta.reference} | ${fullName(v)}`
+  );
+  const footer = `Reference ${meta.reference} · received ${receivedEastern(meta.receivedAt)} · ${siteConfig.url}/get-a-quote/`;
   const html =
     `<div style="${FONT};color:#15120f">` +
     `<h2 style="${FONT};font-size:18px;margin:0 0 4px">New quote request ${escapeHtml(meta.reference)}</h2>` +
@@ -58,7 +89,8 @@ export function officeEmail(v: QuoteValues, meta: Meta) {
 export function customerEmail(v: QuoteValues, meta: Meta) {
   const sections = reviewSections(v).filter((s) => s.title !== "Contact");
   const { name, phone } = siteConfig;
-  const subject = header(`We received your quote request (${meta.reference})`);
+  // WordPress form 4 "V2 — Customer Acknowledgment" pattern.
+  const subject = header(`Your Quote Request | ${meta.reference} | ${name}`);
   const steps = [
     "We review your trip: route, timing, passengers and luggage.",
     "We contact you to confirm vehicle availability, flight details and your quote.",

@@ -32,7 +32,7 @@ const getScrolled = () => window.scrollY > 24;
  * (home) the bar is transparent over the media and turns onyx 92% after 24px
  * of scroll; elsewhere it is a solid ivory bar.
  * Each menu item is a link to its hub plus a mega panel (hover on desktop,
- * click/keyboard via the same button). Mobile: mark + the same "Get a quote" button as desktop + burger,
+ * click/keyboard via the same button). Mobile: full logo + the same "Get a quote" button as desktop + burger,
  * floating dark panel under the bar with the same tree (accordion), in the
  * site's tokens; tap outside, Escape or the burger closes it.
  */
@@ -102,8 +102,8 @@ export default function Nav() {
       <div className="container">
         <div className={styles.bar} onMouseLeave={leave}>
           <Link href="/" className={styles.brand} aria-label={`${siteConfig.name}, home`}>
-            <Logo variant="legacy" onDark={dark} priority className={styles.logoDesktop} />
-            <Logo variant="mark" className={styles.logoMobile} />
+            {/* Full original lockup everywhere (feedback 17-dec: no short mark on mobile). */}
+            <Logo variant="legacy" onDark={dark} priority className={styles.logo} />
           </Link>
 
           <nav aria-label="Main" className={styles.menu}>
@@ -114,18 +114,23 @@ export default function Nav() {
                 return (
                   <li key={item.label} onMouseEnter={() => enter(item.label)}>
                     {item.columns.length > 0 ? (
-                      <button
-                        type="button"
-                        className={cn(styles.item, (isOpen || isCurrent) && styles.itemActive)}
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => setOpen(isOpen ? null : item.label)}
-                      >
-                        {item.label}
-                        <span className={styles.caret} aria-hidden="true">
-                          ▾
-                        </span>
-                      </button>
+                      // The label goes to the item's home section (or page);
+                      // hover or the caret opens its mega panel.
+                      <span className={cn(styles.item, styles.itemSplit, (isOpen || isCurrent) && styles.itemActive)}>
+                        <Link href={item.href} className={styles.itemLink} onClick={() => setOpen(null)}>
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          className={styles.caretBtn}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          aria-label={`${item.label} menu`}
+                          onClick={() => setOpen(isOpen ? null : item.label)}
+                        >
+                          <span aria-hidden="true">▾</span>
+                        </button>
+                      </span>
                     ) : (
                       <Link
                         href={item.href}
@@ -210,14 +215,22 @@ export default function Nav() {
                   <li key={item.label}>
                     {item.columns.length > 0 ? (
                       <>
-                        <button
-                          type="button"
+                        <div className={styles.sheetRow}>
+                        <Link
+                          href={item.href}
                           className={cn(styles.sheetTrigger, isCurrent && styles.sheetCurrent)}
-                          aria-expanded={expanded}
-                          aria-controls={subId}
-                          onClick={() => setMobileSection(expanded ? null : item.label)}
+                          onClick={() => setMobileOpen(false)}
                         >
                           {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          className={styles.sheetToggle}
+                          aria-expanded={expanded}
+                          aria-controls={subId}
+                          aria-label={`${item.label} menu`}
+                          onClick={() => setMobileSection(expanded ? null : item.label)}
+                        >
                           <svg
                             className={cn(styles.chevron, expanded && styles.chevronOpen)}
                             viewBox="0 0 24 24"
@@ -229,6 +242,7 @@ export default function Nav() {
                             <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                         </button>
+                        </div>
                         {expanded ? (
                           <div id={subId} className={styles.sheetSub}>
                             {item.columns.map((col) => (
