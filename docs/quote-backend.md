@@ -94,9 +94,9 @@ Evidence (Playwright, local, 4-dec-2026): exactly one `quote_review_viewed` and 
 
 | Variable | Scope | Who provides it |
 | --- | --- | --- |
-| `RESEND_API_KEY` | server | Resend account owned by the client (Access/Infinity), sending-only key for the verified domain. |
-| `QUOTE_FROM_EMAIL` | server | Address on the domain verified in Resend (e.g. `quotes@infinitylimocar.com`). DNS records (SPF/DKIM on a `send` subdomain) by whoever manages infinitylimocar.com DNS. |
-| `QUOTE_TO_EMAIL` | server | Infinity: inbox(es) that should receive requests (public address today: admin@infinitylimocar.com; confirm with the client). Comma separated. |
+| `RESEND_API_KEY` | server | Resend account of the agency (Territory), same pattern as the Resto Experience sites: mail leaves from an agency domain and lands in the client's inbox. |
+| `QUOTE_FROM_EMAIL` | server | `Infinity Limo Car <forms@territoryco.com>` (territoryco.com is verified in the agency account; no DNS change on infinitylimocar.com). Replies still go to the customer / the office through Reply-To. |
+| `QUOTE_TO_EMAIL` | server | Infinity: inbox(es) that should receive requests (admin@infinitylimocar.com, same recipient as WP form 4). Comma separated. |
 | `QUOTE_REPLY_TO_EMAIL` | server, optional | Infinity, if replies should go elsewhere. |
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | public, build time | Google reCAPTCHA (see below). |
 | `RECAPTCHA_SECRET_KEY` | server | Same key pair. |

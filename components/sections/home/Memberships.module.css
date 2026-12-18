@@ -50,10 +50,6 @@
   padding: 2px 0;
   color: var(--text-on-light);
 }
-.authority:focus-visible {
-  box-shadow: var(--focus-ring);
-  border-radius: 8px;
-}
 .agency {
   font-size: var(--type-caption);
   font-weight: 700;
@@ -68,12 +64,6 @@
   letter-spacing: var(--tracking-heading);
   line-height: 1.15;
   white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-@media (hover: hover) {
-  .authority:hover .value {
-    color: var(--accent-on-light);
-  }
 }
 
 /* ─── Member of: endless logo loop, full viewport width ─── */

@@ -83,22 +83,23 @@ export const SERVICE_CARDS: readonly ServiceCard[] = [
     href: "/wedding-transportation-in-washington-dc",
     photo: { src: `${S}infinity-limo-washington-dc-professional-chauffeur-service-0798.webp`, alt: "Bride and groom walking toward a black SUV" },
   },
-  // Feedback 17-dec: Quinceañeras and Proms. Provisional vehicle-only photos
-  // (no people): the client has not sent quince/prom photos yet. Quinceañeras
-  // has no landing of its own: the card opens the quote with the event set.
+  // Feedback 17-dec: Quinceañeras and Proms. Client photos of 18-dec (Drive
+  // "20261218_Infinity_Prom_y_Quinceaneras", IMG_5830 / IMG_5832), cropped
+  // below the faces: the guests are minors and no consent is on file.
+  // Quinceañeras has no landing of its own: the card opens the quote with the
+  // event set.
   {
     name: "Quinceañeras",
     fact: "The arrival, the family and the guests, on one timeline",
     href: "/get-a-quote?service_type=Meetings%20%26%20Events&event_details=Quincea%C3%B1era",
-    photo: { src: `${S}stretch-limo-mkt-interior-infinity-limo-car.webp`, alt: "Stretch limousine cabin with leather seating and a lit bar", className: "bw" },
+    photo: { src: `${S}quinceanera-white-dress-hummer-limousine.webp`, alt: "Quinceañera in a white high-low dress beside a white stretch Hummer limousine", className: "bw" },
   },
   {
     name: "Proms",
     fact: "Stretch limousines, SUVs and Sprinters, with a clear plan for parents",
     href: "/prom-services-in-washington-dc",
-    // Double-width slot (second featured card, last row). Not the white jet-door
-    // stretch: it shows another operator's sign (Skyhawk Limousine).
-    photo: { src: `${S}stretch-limo-mkt-exterior-infinity-limo-car.webp`, alt: "Black Lincoln stretch limousine in profile", className: "bw" },
+    // Double-width slot (second featured card, last row).
+    photo: { src: `${S}prom-navy-gown-hummer-limousine.webp`, alt: "Prom guest in a navy beaded gown stepping into a white stretch limousine", className: "bw" },
     featured: true,
   },
 ];

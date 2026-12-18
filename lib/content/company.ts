@@ -186,21 +186,25 @@ export const MEMBERSHIPS = {
       short: "FMCSA",
       name: "FMCSA MC-61190-C",
       text: "Our interstate operating authority docket with the Federal Motor Carrier Safety Administration.",
+      href: "https://www.fmcsa.dot.gov/",
     },
     {
       short: "WMATC",
       name: "WMATC #2932",
       text: "Our Washington Metropolitan Area Transit Commission number. WMATC is the regional regulator, not an association.",
+      href: "https://www.wmatc.gov/",
     },
     {
       short: "VA DMV",
       name: "Virginia DMV Operating Authority #1101",
       text: "Operating authority for passenger carriers issued by the Virginia Department of Motor Vehicles.",
+      href: "https://www.dmv.virginia.gov/",
     },
     {
       short: "MWAA",
       name: "MWAA permitted",
       text: "Permitted by the Metropolitan Washington Airports Authority, which runs Reagan National and Dulles.",
+      href: "https://www.mwaa.com/",
     },
   ] satisfies Membership[],
   groups: [
@@ -238,6 +242,7 @@ export const MEMBERSHIPS = {
           short: "GBTA",
           name: "Global Business Travel Association",
           text: "The business travel community where corporate travel managers meet their suppliers.",
+          href: "https://www.gbta.org/",
         },
         {
           short: "MPI",
@@ -249,6 +254,7 @@ export const MEMBERSHIPS = {
           short: "PCMA",
           name: "PCMA Capital Chapter",
           text: "The local business events community in the DC region.",
+          href: "https://capital.pcma.org/",
         },
         {
           short: "SGMP",
@@ -299,6 +305,7 @@ export const MEMBERSHIPS = {
           short: "WACA",
           name: "Washington Area Concierge Association",
           text: "The hotel and corporate concierges who arrange guest transportation in the region.",
+          href: "https://www.dcwaca.org/",
         },
         {
           short: "Virginia",
@@ -335,6 +342,7 @@ export const MEMBERSHIPS = {
           short: "PAX",
           name: "PAX Chauffeur Training",
           text: "Industry chauffeur-training program that supports our onboarding and professional development.",
+          href: "https://paxtraining.com/",
         },
       ],
     },

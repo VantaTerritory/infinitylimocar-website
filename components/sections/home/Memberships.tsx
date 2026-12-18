@@ -30,13 +30,13 @@ export default function Memberships() {
         <ul className={styles.authorities} aria-label={AUTHORITY.title}>
           {AUTHORITY.items.map((a) => (
             <li key={a.short}>
-              <a href={a.href} target="_blank" rel="noopener noreferrer" className={styles.authority} title={a.name}>
+              {/* Feedback 18-dec: no outbound links on home (licenses included);
+                  the verifiable links live on /memberships-affiliations. */}
+              <span className={styles.authority} title={a.name}>
                 <span className={styles.agency}>{a.short}</span>
                 <span className={styles.value}>{a.value}</span>
-                <span className="srOnly">
-                  , {a.name} (opens the agency&rsquo;s site in a new tab)
-                </span>
-              </a>
+                <span className="srOnly">, {a.name}</span>
+              </span>
             </li>
           ))}
         </ul>
