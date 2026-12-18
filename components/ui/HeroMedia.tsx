@@ -100,16 +100,19 @@ export default function HeroMedia({
     return () => window.clearInterval(id);
   }, [video, stills.length, playing, inView, loaded]);
 
-  // Video: pick one source, then play/pause with the same state.
+  // Video: pick one source, then play/pause with the same state. The source
+  // is set only after window `load`: on mobile the 2 MB file otherwise competes
+  // with the page's own CSS/JS/fonts and pushed LCP to ~4 s (Lighthouse,
+  // 18-dec). The poster (still 0) covers the wait.
   useEffect(() => {
     const el = videoRef.current;
-    if (!video || !el) return;
+    if (!video || !el || !loaded) return;
     if (!el.getAttribute("src")) {
       el.src = window.matchMedia("(min-width: 900px)").matches ? video.desktop : video.mobile;
     }
     if (playing && inView) el.play().catch(() => undefined);
     else el.pause();
-  }, [video, playing, inView]);
+  }, [video, playing, inView, loaded]);
 
   const active = stills[video ? 0 : index];
 
