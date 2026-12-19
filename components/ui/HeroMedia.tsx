@@ -141,7 +141,9 @@ export default function HeroMedia({
             playsInline
             loop
             preload="metadata"
-            poster={stills[0]?.src}
+            // No `poster`: it fetched the raw 1920 px still at high priority
+            // on top of the next/image copy underneath (Lighthouse 18-dec). A
+            // video with no frame yet is transparent, so still 0 shows through.
           />
         ) : null}
         {video ? <span className={styles.grain} /> : null}

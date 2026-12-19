@@ -62,7 +62,7 @@ const ENTRIES: Entry[] = [
   // ─── Core ───
   ["/", "Home", "Luxury Car Service & Chauffeur Service",
     "Luxury car service, airport transfers and group transportation in Washington DC, Virginia and Maryland, with a 24/7 office and nationwide service via affiliates.", "core",
-    { title: `Luxury Car Service & Chauffeur Service in Washington DC | ${brand}` }],
+    { title: `Washington DC Chauffeur & Luxury Car Service | ${brand}` }],
   ["/get-a-quote", "Get a Quote", "Request a Quote",
     "Request a quote for airport transfers, hourly chauffeur service, corporate travel and group transportation in Washington DC. Our office replies 24/7.", "core"],
   ["/thank-you", "Thank You", "Thank you for your quote request",
@@ -86,7 +86,10 @@ const ENTRIES: Entry[] = [
   ["/wine-tour-services-in-washington-dc", "Wine Tours", "Wine Tours from Washington DC",
     "Private chauffeured wine tours from Washington DC to Virginia and Maryland wineries, in a sedan, SUV or Sprinter, with your chauffeur for the whole day.", "services"],
   ["/arlington-cemetery-professional-funeral-transportation-in-washington-dc", "Funeral & Memorial", "Funeral & Memorial Transportation",
-    "Private transportation for families and guests attending a funeral or memorial at Arlington National Cemetery. Plan hotel, airport and return trips.", "services"],
+    "Private transportation for families and guests attending a funeral or memorial at Arlington National Cemetery. Plan hotel, airport and return trips.", "services",
+    // SEO audit 18-dec: the WP title ranked on "Arlington National Cemetery
+    // Transportation"; keep that keyword in the title (the H1 stays).
+    { title: `Arlington National Cemetery Funeral Transportation | ${brand}` }],
   ["/event-transportation-washington-dc", "Events & Sports", "Event Transportation in Washington DC",
     "Private rides in Washington DC for Commanders and Ravens games, concerts, galas and holiday parties, with group pickups and return trips planned ahead.", "services"],
 
@@ -116,7 +119,9 @@ const ENTRIES: Entry[] = [
 
   // ─── Airports ───
   ["/airport-pick-and-drop-in-washington-dc", "Airport", "Airport Car Service at DCA, IAD & BWI",
-    "Book private airport pickup and drop-off for DCA, IAD and BWI. Chauffeured transfers with flight tracking across Washington DC, Virginia and Maryland.", "airports"],
+    "Book private airport pickup and drop-off for DCA, IAD and BWI. Chauffeured transfers with flight tracking across Washington DC, Virginia and Maryland.", "airports",
+    // SEO audit 18-dec: WP title was "Washington DC Airport Transportation".
+    { title: `Washington DC Airport Car Service: DCA, IAD & BWI | ${brand}` }],
   ["/dca-airport-limousine-car-service", "DCA (Washington National)", "DCA Airport Limo & Car Service",
     "DCA airport car and limo service to and from Reagan National Airport, with flight tracking, meet and greet at baggage claim or curbside pickup.", "airports"],
   ["/iad-airport-limo-car-service", "IAD (Washington Dulles)", "IAD Airport Limo & Car Service",

@@ -12,7 +12,6 @@
  * Slugs that still exist here need no redirect (they were kept on purpose).
  * City pages: interim permanent redirects to the state hub until Tupac's
  * redirect map arrives (or the city template is built and the slugs return).
- * Pending: the blog posts.
  */
 const VIRGINIA_CITIES = ["arlington", "alexandria", "mclean", "reston", "fairfax", "centreville", "ashburn", "quantico", "triangle"];
 const MARYLAND_CITIES = [
